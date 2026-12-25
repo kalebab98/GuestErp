@@ -1,3 +1,4 @@
+import { isDemoMode } from '@/lib/supabase';
 import React, { useState, useEffect, useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { tokenService } from '@/lib/tokenService';
@@ -44,11 +45,18 @@ export const MyRequestsPage: React.FC = () => {
       if (activeToken) {
         const res = await tokenService.validateToken(activeToken);
         if (res.valid && res.session) {
+          if (!isDemoMode) await Promise.all([requestService.syncFromSupabase(), portalConfigService.syncFromSupabase()]);
           activeReservationRef = res.session.reservationRef;
           setSession(res.session);
           setRequests(requestService.listRequests({ reservationRef: res.session.reservationRef }));
           return;
         }
+      }
+
+      if (!isDemoMode) {
+        sessionStorage.removeItem('guestcare_token');
+        navigate('/portal');
+        return;
       }
 
       // Support unit-based QR sessions (e.g., ?unit=2B) stored by GuestPortalPage
@@ -78,18 +86,35 @@ export const MyRequestsPage: React.FC = () => {
     return () => unsubscribe();
   }, [navigate, session?.reservationRef]);
 
+  useEffect(() => {
+    if (isDemoMode || !session) return;
+    const timer = window.setInterval(async () => {
+      const token = sessionStorage.getItem('guestcare_token');
+      const result = token ? await tokenService.validateToken(token) : { valid: false };
+      if (!result.valid) {
+        sessionStorage.removeItem('guestcare_token');
+        setSession(null);
+        setRequests([]);
+        navigate('/portal', { replace: true });
+      }
+    }, 30000);
+    return () => window.clearInterval(timer);
+  }, [session, navigate]);
+
   const handleSendReply = async (requestId: string) => {
     const text = replyText[requestId];
     if (!text || !text.trim() || !session) return;
 
-    await requestService.addComment({
+    try {
+      await requestService.addComment({
       requestId,
       authorType: 'guest',
       authorName: session.guestName,
       content: text.trim(),
     });
 
-    setReplyText(prev => ({ ...prev, [requestId]: '' }));
+      setReplyText(prev => ({ ...prev, [requestId]: '' }));
+    } catch (error) { window.alert(error instanceof Error ? error.message : 'Could not send reply.'); }
   };
 
   const handleConfirmResolution = async (satisfied: boolean, notesOrReason?: string) => {

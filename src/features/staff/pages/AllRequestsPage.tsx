@@ -90,7 +90,7 @@ export const AllRequestsPage: React.FC<AllRequestsPageProps> = ({
         <Button
           size="sm"
           variant="outline"
-          onClick={loadData}
+          onClick={() => { void requestService.syncFromSupabase(); }}
           className="gap-1.5 text-xs rounded-full self-start sm:self-auto"
         >
           <RefreshCw className="h-3.5 w-3.5 text-[#0F4C40]" />
@@ -310,7 +310,7 @@ export const AllRequestsPage: React.FC<AllRequestsPageProps> = ({
 
       {/* Request Details Drawer */}
       <RequestDetailDrawer
-        request={selectedRequest}
+        request={requests.find(r => r.id === selectedRequest?.id) || null}
         onClose={() => setSelectedRequest(null)}
         onOpenAssign={req => setAssignModalReq(req)}
         onOpenStatusChange={req => setStatusModalReq(req)}

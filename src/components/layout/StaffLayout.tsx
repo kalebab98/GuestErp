@@ -1,3 +1,6 @@
+import { requestService } from '@/features/requests/requestService';
+import { mockPMSAdapter } from '@/features/pms/mockAdapter';
+import { signOutStaff } from '@/lib/staffAuth';
 import React, { useState, useEffect } from 'react';
 import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { notificationService } from '@/features/notifications/notificationService';
@@ -76,6 +79,10 @@ export const StaffLayout: React.FC = () => {
     };
     updateNotifs();
     updateConfig();
+    void notificationService.syncFromSupabase();
+    void requestService.syncFromSupabase();
+    void portalConfigService.syncFromSupabase();
+    void mockPMSAdapter.syncFromSupabase();
     const unsubN = notificationService.subscribe(updateNotifs);
     const unsubC = portalConfigService.subscribe(updateConfig);
     return () => {
@@ -188,9 +195,9 @@ export const StaffLayout: React.FC = () => {
         </a>
         <button
           type="button"
-          onClick={() => {
-            sessionStorage.removeItem('guestcare_staff_session');
-            navigate('/');
+          onClick={async () => {
+            try { await signOutStaff(); window.location.assign('/'); }
+            catch (error) { window.alert(error instanceof Error ? error.message : 'Sign-out failed.'); }
           }}
           className="flex w-full items-center justify-center gap-1.5 rounded-xl px-3 py-2 text-xs font-medium text-slate-500 hover:bg-rose-50 hover:text-rose-600 transition-colors"
         >
@@ -284,7 +291,7 @@ export const StaffLayout: React.FC = () => {
                     <span className="text-xs font-semibold text-slate-900">Activity Notifications</span>
                     <button
                       type="button"
-                      onClick={() => notificationService.clearAll()}
+                      onClick={() => { void notificationService.clearAll().catch(() => window.alert('Could not dismiss notifications.')); }}
                       className="text-[11px] text-[#0F4C40] hover:underline font-semibold"
                     >
                       Clear all

@@ -14,6 +14,8 @@ import {
   GuestHealthRecord,
   RequestedItemPayload,
 } from '@/types/guestcare';
+import { isDemoMode } from '@/lib/supabase';
+import { backendStatus } from '@/lib/backendStatus';
 import { notificationService } from '@/features/notifications/notificationService';
 import { GuestHealthEngine } from '@/features/health/healthEngine';
 import { portalConfigService } from '@/features/config/portalConfigService';
@@ -23,7 +25,12 @@ import {
   insertCommentToSupabase,
   insertFeedbackToSupabase,
   fetchLiveRequestsFromSupabase,
+  fetchLiveCategoriesFromSupabase,
+  fetchLiveGuestHealthFromSupabase,
   fetchLiveFeedbackFromSupabase,
+  canUseLiveSupabase,
+  insertFeedbackActionToSupabase,
+  fetchFeedbackActionsFromSupabase,
   subscribeToGuestCareRealtime,
 } from '@/lib/supabaseSync';
 
@@ -158,6 +165,7 @@ const FEEDBACK_STORAGE_KEY = 'guestcare_feedback_v2';
 const ACTIONS_STORAGE_KEY = 'guestcare_feedback_actions_v2';
 
 function loadStored<T>(key: string, defaultValue: T): T {
+  if (!isDemoMode) return [] as T;
   try {
     if (typeof localStorage !== 'undefined') {
       const data = localStorage.getItem(key);
@@ -170,6 +178,7 @@ function loadStored<T>(key: string, defaultValue: T): T {
 }
 
 function saveStored<T>(key: string, value: T): void {
+  if (!isDemoMode) return;
   try {
     if (typeof localStorage !== 'undefined') {
       localStorage.setItem(key, JSON.stringify(value));
@@ -345,6 +354,9 @@ class RequestService {
   private feedbackActions: FeedbackAction[] = loadStored(ACTIONS_STORAGE_KEY, []);
   private listeners: Array<() => void> = [];
   private ticketCounter = 4;
+  private syncGeneration = 0;
+  private healthRecords: GuestHealthRecord[] = [];
+  private categories: Category[] = isDemoMode ? BASE_CATEGORIES : [];
 
   constructor() {
     void this.syncFromSupabase();
@@ -355,25 +367,28 @@ class RequestService {
   }
 
   async syncFromSupabase(): Promise<void> {
-    const [remoteReqs, remoteFb] = await Promise.all([
+    if (!canUseLiveSupabase()) return;
+    const generation = ++this.syncGeneration;
+    const [remoteReqs, remoteFb, remoteActions, categories, health] = await Promise.all([
       fetchLiveRequestsFromSupabase(),
       fetchLiveFeedbackFromSupabase(),
+      fetchFeedbackActionsFromSupabase(),
+      fetchLiveCategoriesFromSupabase(),
+      fetchLiveGuestHealthFromSupabase(),
     ]);
-
-    let updated = false;
-    if (remoteReqs && remoteReqs.length > 0) {
-      this.requests = remoteReqs;
-      updated = true;
+    if (generation !== this.syncGeneration) return;
+    if (health !== null) this.healthRecords = health;
+    if (categories !== null) this.categories = categories;
+    if (remoteReqs !== null) this.requests = remoteReqs;
+    else if (location.pathname.startsWith('/portal')) this.requests = [];
+    if (remoteFb !== null) this.feedback = remoteFb;
+    if (remoteActions !== null) this.feedbackActions = remoteActions;
+    if (remoteReqs === null || remoteFb === null || remoteActions === null || categories === null || health === null) {
+      backendStatus.fail('requests', 'Unable to synchronize service requests or feedback. Data may not be current.');
+    } else {
+      backendStatus.clear('requests');
     }
-    if (remoteFb && remoteFb.length > 0) {
-      this.feedback = remoteFb;
-      updated = true;
-    }
-    if (updated) {
-      saveStored(REQUESTS_STORAGE_KEY, this.requests);
-      saveStored(FEEDBACK_STORAGE_KEY, this.feedback);
-      this.listeners.forEach(l => l());
-    }
+    this.listeners.forEach(l => l());
   }
 
   subscribe(listener: () => void): () => void {
@@ -384,6 +399,7 @@ class RequestService {
   }
 
   private notify(): void {
+    this.syncGeneration++;
     saveStored(REQUESTS_STORAGE_KEY, this.requests);
     saveStored(FEEDBACK_STORAGE_KEY, this.feedback);
     saveStored(ACTIONS_STORAGE_KEY, this.feedbackActions);
@@ -395,7 +411,7 @@ class RequestService {
    */
   getCategories(includeHidden = false): Category[] {
     const overrides = portalConfigService.getCategoryOverrides();
-    return BASE_CATEGORIES.map(cat => {
+    return this.categories.map(cat => {
       const ov = overrides[cat.code];
       return {
         ...cat,
@@ -410,7 +426,7 @@ class RequestService {
   }
 
   getCategoryById(id: string): Category | undefined {
-    const base = BASE_CATEGORIES.find(c => c.id === id || c.code === id);
+    const base = this.categories.find(c => c.id === id || c.code === id);
     if (!base) return undefined;
     const ov = portalConfigService.getCategoryOverrides()[base.code];
     return {
@@ -497,7 +513,8 @@ class RequestService {
     }>;
   }): Promise<GuestRequest> {
     const cat = this.getCategoryById(input.categoryId);
-    const category = cat || this.getCategories()[0];
+    if (!cat || !cat.isActive) throw new Error('Select an available service category.');
+    const category = cat;
 
     const todayStr = new Date().toISOString().slice(0, 10).replace(/-/g, '');
     const ticketSeq = String(this.ticketCounter++).padStart(4, '0');
@@ -554,9 +571,9 @@ class RequestService {
       statusHistory: [initialHistory],
     };
 
-    this.requests.unshift(newRequest);
+    const savedRequest = await insertRequestToSupabase(newRequest, category.code);
+    this.requests = [savedRequest, ...this.requests.filter(r => r.id !== savedRequest.id)];
     this.notify();
-    void insertRequestToSupabase(newRequest, category.code);
 
     await notificationService.enqueue({
       recipientType: 'department',
@@ -569,7 +586,7 @@ class RequestService {
       idempotencyKey: `new-req-${newReqId}`,
     });
 
-    return newRequest;
+    return savedRequest;
   }
 
   // --- Update Request Status ---
@@ -583,11 +600,19 @@ class RequestService {
     actorType?: 'guest' | 'staff' | 'system';
     changeReason?: string;
   }): Promise<GuestRequest> {
-    const req = this.requests.find(r => r.id === params.requestId);
-    if (!req) throw new Error('Request not found');
+    return this.applyStatus(params);
+  }
 
-    const oldStatus = req.status;
-    if (oldStatus === params.newStatus) return req;
+  private async applyStatus(params: {
+    requestId: string; newStatus: RequestStatus; resolutionNotes?: string;
+    changedByName?: string; changedById?: string;
+    actorType?: 'guest' | 'staff' | 'system'; changeReason?: string;
+  }, patch: Partial<GuestRequest> = {}): Promise<GuestRequest> {
+    const original = this.requests.find(r => r.id === params.requestId);
+    if (!original) throw new Error('Request not found');
+    const req = { ...original, ...patch, statusHistory: [...(original.statusHistory || [])] };
+    const oldStatus = original.status;
+    if (oldStatus === params.newStatus && Object.keys(patch).length === 0) return req;
 
     const now = new Date().toISOString();
     req.status = params.newStatus;
@@ -615,10 +640,16 @@ class RequestService {
     };
 
     if (!req.statusHistory) req.statusHistory = [];
-    req.statusHistory.push(historyEntry);
-
+    if (oldStatus !== req.status) req.statusHistory.push(historyEntry);
+    let saved: GuestRequest;
+    try {
+      saved = await updateRequestInSupabase(req, original.updatedAt);
+    } catch (error) {
+      void this.syncFromSupabase();
+      throw error;
+    }
+    this.requests = this.requests.map(r => r.id === saved.id ? saved : r);
     this.notify();
-    void updateRequestInSupabase(req);
 
     if (params.newStatus === 'resolved') {
       await notificationService.enqueue({
@@ -632,7 +663,7 @@ class RequestService {
       });
     }
 
-    return req;
+    return saved;
   }
 
   // --- Assign Request ---
@@ -648,23 +679,17 @@ class RequestService {
     const req = this.requests.find(r => r.id === params.requestId);
     if (!req) throw new Error('Request not found');
 
-    req.assignedDepartment = params.department;
-    req.assignedStaffId = params.staffId;
-    req.assignedStaffName = params.staffName;
-    req.updatedAt = new Date().toISOString();
-
-    if (['new', 'acknowledged'].includes(req.status)) {
-      await this.updateStatus({
-        requestId: req.id,
-        newStatus: 'assigned',
-        changedByName: params.assignedBy || 'Dispatcher',
-        changeReason: `Assigned to ${params.staffName || params.department}`,
-      });
-    } else {
-      this.notify();
-    }
-
-    return req;
+    return this.applyStatus({
+      requestId: req.id,
+      newStatus: ['new', 'acknowledged'].includes(req.status) ? 'assigned' : req.status,
+      changedByName: params.assignedBy || 'Dispatcher',
+      changeReason: `Assigned to ${params.staffName || params.department}`,
+    }, {
+      assignedDepartment: params.department,
+      assignedStaffId: params.staffId,
+      assignedStaffName: params.staffName,
+      assignmentNotes: params.notes,
+    });
   }
 
   // --- Add Comment ---
@@ -681,7 +706,7 @@ class RequestService {
     if (!req) throw new Error('Request not found');
 
     const comment: RequestComment = {
-      id: `cmt-${Date.now()}`,
+      id: crypto.randomUUID(),
       requestId: req.id,
       authorType: params.authorType,
       authorId: params.authorId,
@@ -691,12 +716,11 @@ class RequestService {
       createdAt: new Date().toISOString(),
     };
 
-    if (!req.comments) req.comments = [];
-    req.comments.push(comment);
-    req.updatedAt = new Date().toISOString();
-
+    if (!comment.content) throw new Error('Enter a comment.');
+    const savedComment = await insertCommentToSupabase(comment);
+    this.requests = this.requests.map(r => r.id === req.id
+      ? { ...r, comments: [...(r.comments || []).filter(c => c.id !== savedComment.id), savedComment] } : r);
     this.notify();
-    void insertCommentToSupabase(comment);
 
     if (params.authorType === 'guest') {
       await notificationService.enqueue({
@@ -710,7 +734,7 @@ class RequestService {
       });
     }
 
-    return comment;
+    return savedComment;
   }
 
   // --- Confirm Resolution ---
@@ -724,43 +748,20 @@ class RequestService {
     const req = this.requests.find(r => r.id === params.requestId);
     if (!req) throw new Error('Request not found');
 
-    const now = new Date().toISOString();
-    req.guestConfirmedAt = now;
-    req.guestSatisfaction = params.satisfied ? 'satisfied' : 'unsatisfied';
-
-    if (params.satisfied) {
-      await this.updateStatus({
-        requestId: req.id,
-        newStatus: 'closed',
-        actorType: 'guest',
-        changedByName: params.guestName,
-        changeReason: params.notesOrReason || 'Guest confirmed satisfactory resolution',
-      });
-    } else {
-      req.reopenCount += 1;
-      req.reopenReason = params.notesOrReason || 'Guest reported issue is unresolved.';
-      req.priority = 'urgent';
-
-      await this.updateStatus({
-        requestId: req.id,
-        newStatus: 'reopened',
-        actorType: 'guest',
-        changedByName: params.guestName,
-        changeReason: `REOPENED BY GUEST: ${req.reopenReason}`,
-      });
-
-      await notificationService.enqueue({
-        recipientType: 'staff',
-        recipientId: 'reception',
-        channel: 'in_app',
-        title: `URGENT: Request Reopened by Guest`,
-        message: `${req.apartmentRef} reported issue was NOT resolved: "${req.reopenReason}"`,
-        referenceType: 'request',
-        referenceId: req.id,
-      });
-    }
-
-    return req;
+    if (req.status !== 'resolved') throw new Error('Only a resolved request can be confirmed.');
+    const reason = params.notesOrReason || 'Guest reported issue is unresolved.';
+    const saved = await this.applyStatus({
+      requestId: req.id,
+      newStatus: params.satisfied ? 'closed' : 'reopened',
+      actorType: 'guest',
+      changedByName: params.guestName,
+      changeReason: params.satisfied ? (params.notesOrReason || 'Guest confirmed satisfactory resolution') : reason,
+    }, {
+      guestConfirmedAt: new Date().toISOString(),
+      guestSatisfaction: params.satisfied ? 'satisfied' : 'unsatisfied',
+      ...(params.satisfied ? {} : { reopenCount: req.reopenCount + 1, reopenReason: reason, priority: 'urgent' as const }),
+    });
+    return saved;
   }
 
   // --- In-Stay Guest Feedback ---
@@ -778,7 +779,7 @@ class RequestService {
   }): Promise<GuestFeedback> {
     const now = new Date().toISOString();
     const fb: GuestFeedback = {
-      id: `fb-${Date.now()}`,
+      id: crypto.randomUUID(),
       reservationRef: input.reservationRef,
       apartmentRef: input.apartmentRef,
       guestName: input.isAnonymous ? 'Anonymous Guest' : input.guestName,
@@ -793,9 +794,9 @@ class RequestService {
       updatedAt: now,
     };
 
-    this.feedback.unshift(fb);
+    const savedFeedback = await insertFeedbackToSupabase(fb);
+    this.feedback = [savedFeedback, ...this.feedback.filter(f => f.id !== savedFeedback.id)];
     this.notify();
-    void insertFeedbackToSupabase(fb);
 
     if (input.overallRating <= 2) {
       await notificationService.enqueue({
@@ -805,11 +806,11 @@ class RequestService {
         title: `Low Guest Rating Alert (${input.overallRating}/5)`,
         message: `${input.apartmentRef} submitted low satisfaction feedback: "${input.comments || 'No comment'}"`,
         referenceType: 'feedback',
-        referenceId: fb.id,
+        referenceId: savedFeedback.id,
       });
     }
 
-    return fb;
+    return savedFeedback;
   }
 
   listFeedback(): GuestFeedback[] {
@@ -827,7 +828,7 @@ class RequestService {
     if (!fb) throw new Error('Feedback not found');
 
     const action: FeedbackAction = {
-      id: `act-${Date.now()}`,
+      id: crypto.randomUUID(),
       feedbackId: params.feedbackId,
       staffId: params.staffId,
       staffName: params.staffName,
@@ -836,12 +837,11 @@ class RequestService {
       createdAt: new Date().toISOString(),
     };
 
-    this.feedbackActions.push(action);
-    fb.status = 'actioned';
-    fb.updatedAt = new Date().toISOString();
-
+    const saved = await insertFeedbackActionToSupabase(action);
+    this.feedbackActions = [...this.feedbackActions.filter(a => a.id !== saved.id), saved];
+    this.feedback = this.feedback.map(f => f.id === fb.id ? { ...f, status: 'actioned', updatedAt: saved.createdAt } : f);
     this.notify();
-    return action;
+    return saved;
   }
 
   getFeedbackActions(feedbackId: string): FeedbackAction[] {
@@ -868,6 +868,7 @@ class RequestService {
   }
 
   listAllGuestHealth(): GuestHealthRecord[] {
+    if (!isDemoMode) return [...this.healthRecords].sort((a,b) => a.score-b.score);
     const resMap = new Map<string, { apartmentRef: string; guestName: string }>();
 
     this.requests.forEach(r => {

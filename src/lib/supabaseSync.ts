@@ -1,20 +1,30 @@
 // Live Supabase Synchronization & Storage Layer for GuestCare
 // Syncs settings, requests, comments, feedback, and photo uploads with schema `guestcare`
 
-import { supabase, isSupabaseConfigured } from './supabase';
-import { GuestRequest, RequestComment, GuestFeedback, PortalSession } from '@/types/guestcare';
+import { supabase, isSupabaseConfigured, isDemoMode } from './supabase';
+import { Category, GuestRequest, RequestComment, GuestFeedback, FeedbackAction, GuestHealthRecord, PortalSession } from '@/types/guestcare';
 
-const isTestEnv = typeof import.meta !== 'undefined' && (import.meta as any).env?.MODE === 'test';
+
 
 export function canUseLiveSupabase(): boolean {
-  return isSupabaseConfigured && !isTestEnv && typeof window !== 'undefined';
+  return isSupabaseConfigured && !isDemoMode && typeof window !== 'undefined';
 }
+
+// Guest pages always use the validated QR credential, even in a staff browser.
+function isStaffPage() { return window.location.pathname.startsWith('/staff'); }
+function guestToken() { return sessionStorage.getItem('guestcare_token'); }
 
 // --- Settings / Portal Config Sync (guestcare.settings) ---
 
 export async function fetchAllSettingsFromSupabase(): Promise<Record<string, any> | null> {
   if (!canUseLiveSupabase()) return null;
   try {
+    if (!isStaffPage()) {
+      const token = guestToken();
+      if (!token) return {};
+      const { data, error } = await supabase.rpc('guest_settings', { token });
+      return error ? null : data;
+    }
     const { data, error } = await supabase.from('settings').select('key, value');
     if (error || !data) return null;
     const map: Record<string, any> = {};
@@ -27,21 +37,16 @@ export async function fetchAllSettingsFromSupabase(): Promise<Record<string, any
   }
 }
 
-export async function upsertSettingToSupabase(key: string, value: any, description?: string): Promise<void> {
+export async function upsertSettingToSupabase(key: string, value: unknown, description?: string,
+  expected?: { exists: boolean; value: unknown }): Promise<void> {
   if (!canUseLiveSupabase()) return;
-  try {
-    await supabase.from('settings').upsert(
-      {
-        key,
-        value,
-        description: description || `GuestCare portal setting: ${key}`,
-        updated_at: new Date().toISOString(),
-      },
-      { onConflict: 'key' }
-    );
-  } catch {
-    // Graceful fallback if table/network unavailable
-  }
+  if (!expected) throw new Error('Settings are still loading. Try again shortly.');
+  const { data, error } = await supabase.rpc('staff_save_setting', {
+    setting_key: key, setting_value: value, expected_exists: expected.exists,
+    expected_value: expected.value ?? null, setting_description: description || `GuestCare portal setting: ${key}`,
+  });
+  assertSuccess(error);
+  if (data !== true) throw new Error('Another staff member changed this setting. Refresh and try again.');
 }
 
 // --- Categories ID Resolution (maps app category codes to live DB UUIDs) ---
@@ -59,23 +64,42 @@ export async function resolveCategoryUuid(categoryCode: string): Promise<string 
         categoryCodeToUuidCache![row.code] = row.id;
       });
     }
-    return categoryCodeToUuidCache[categoryCode] || Object.values(categoryCodeToUuidCache)[0] || null;
+    return categoryCodeToUuidCache[categoryCode] || null;
   } catch {
     return null;
   }
 }
 
+export async function fetchLiveCategoriesFromSupabase(): Promise<Category[] | null> {
+  if (!canUseLiveSupabase()) return null;
+  try {
+    const { data, error } = await supabase.from('categories').select('*').order('display_order');
+    if (error || !data) return null;
+    return data.map(c => ({
+      id: c.id, code: c.code, name: c.name, shortName: c.short_name || c.name,
+      tagline: c.tagline || c.description || '', description: c.description || '',
+      defaultDepartment: c.default_department, defaultPriority: c.default_priority,
+      slaMinutes: c.sla_minutes, iconName: c.icon_name, displayOrder: c.display_order,
+      isActive: c.is_active, createdAt: c.created_at,
+    }));
+  } catch { return null; }
+}
+
 // --- Requests & Comments Sync (guestcare.requests, guestcare.comments) ---
 
-export async function insertRequestToSupabase(req: GuestRequest, categoryCode: string): Promise<void> {
-  if (!canUseLiveSupabase()) return;
-  try {
-    const categoryUuid = await resolveCategoryUuid(categoryCode);
-    if (!categoryUuid) return;
+// Confirm every mutation with the database; never fabricate a successful response.
+function assertSuccess(error: { message: string } | null): void {
+  if (error) throw new Error(error.message);
+}
 
-    await supabase.from('requests').insert({
+export async function insertRequestToSupabase(req: GuestRequest, categoryCode: string): Promise<GuestRequest> {
+  if (!canUseLiveSupabase()) return req;
+  const categoryUuid = await resolveCategoryUuid(categoryCode);
+  if (!categoryUuid) throw new Error('Selected service category is not configured in the database.');
+  const { data, error } = await supabase.rpc('guest_create_request', {
+    token: guestToken(),
+    payload: {
       id: req.id,
-      ticket_number: req.ticketNumber,
       reservation_ref: req.reservationRef,
       apartment_ref: req.apartmentRef,
       guest_name: req.guestName,
@@ -83,79 +107,122 @@ export async function insertRequestToSupabase(req: GuestRequest, categoryCode: s
       title: req.title,
       description: req.description,
       priority: req.priority,
-      status: req.status,
       assigned_department: req.assignedDepartment,
+      subcategory_id: req.subcategoryId || null,
+      subcategory_name: req.subcategoryName || null,
+      requested_items: req.requestedItems || [],
+      preferred_time_window: req.preferredTimeWindow || null,
+      room_access_permission: req.roomAccessPermission ?? null,
+      attachments: req.attachments || [],
+    },
+  });
+  assertSuccess(error);
+  if (!data) throw new Error('The request was not confirmed by the database.');
+  return { ...req, ticketNumber: data.ticket_number, createdAt: data.created_at, updatedAt: data.updated_at };
+}
+
+export async function updateRequestInSupabase(req: GuestRequest, expectedUpdatedAt: string): Promise<GuestRequest> {
+  if (!canUseLiveSupabase()) return req;
+  if (!isStaffPage()) {
+    const { data, error } = await supabase.rpc('guest_confirm_resolution', {
+      token: guestToken(), request_id: req.id, satisfied: req.guestSatisfaction === 'satisfied',
+      reason: req.reopenReason || null, expected_updated_at: expectedUpdatedAt,
+    });
+    assertSuccess(error);
+    if (!data) throw new Error('Confirmation was not saved.');
+    return { ...req, updatedAt: data.updated_at, guestConfirmedAt: data.guest_confirmed_at };
+  }
+  const { data, error } = await supabase.from('requests')
+    .update({
+      status: req.status,
+      priority: req.priority,
+      assigned_department: req.assignedDepartment,
+      assigned_staff_id: req.assignedStaffId || null,
       assigned_staff_name: req.assignedStaffName || null,
+      assignment_notes: req.assignmentNotes || null,
+      resolution_notes: req.resolutionNotes || null,
+      resolved_at: req.resolvedAt || null,
+      closed_at: req.closedAt || null,
+      guest_confirmed_at: req.guestConfirmedAt || null,
+      guest_satisfaction: req.guestSatisfaction || null,
       reopen_count: req.reopenCount,
-      created_at: req.createdAt,
+      reopen_reason: req.reopenReason || null,
       updated_at: req.updatedAt,
+    })
+    .eq('id', req.id).eq('updated_at', expectedUpdatedAt)
+    .select('updated_at').maybeSingle();
+  assertSuccess(error);
+  if (!data) throw new Error('This request changed on another device. Refresh and try again.');
+  return { ...req, updatedAt: data.updated_at };
+}
+
+export async function insertCommentToSupabase(comment: RequestComment): Promise<RequestComment> {
+  if (!canUseLiveSupabase()) return comment;
+  if (!isStaffPage()) {
+    const { data, error } = await supabase.rpc('guest_add_comment', {
+      token: guestToken(), request_id: comment.requestId, content: comment.content,
     });
-  } catch {
-    // Graceful offline fallback
+    assertSuccess(error);
+    if (!data) throw new Error('Comment was not saved.');
+    return { ...comment, id: data.id, createdAt: data.created_at };
+  }
+  const { data, error } = await supabase.from('comments').insert({
+    request_id: comment.requestId,
+    author_type: comment.authorType,
+    author_name: comment.authorName,
+    content: comment.content,
+    is_internal: comment.isInternal,
+  }).select('id, created_at, author_id, author_name, author_type').single();
+  assertSuccess(error);
+  if (!data) throw new Error('Comment was not saved.');
+  return { ...comment, id: data.id, createdAt: data.created_at, authorId: data.author_id, authorName: data.author_name, authorType: data.author_type };
+}
+
+export async function insertFeedbackToSupabase(fb: GuestFeedback): Promise<GuestFeedback> {
+  if (!canUseLiveSupabase()) return fb;
+  const { data, error } = await supabase.rpc('guest_submit_feedback', { token: guestToken(), payload: {
+    reservation_ref: fb.reservationRef,
+    apartment_ref: fb.apartmentRef,
+    guest_name: fb.guestName,
+    overall_rating: fb.overallRating,
+    cleanliness_rating: fb.cleanlinessRating || null,
+    staff_rating: fb.staffRating || null,
+    comfort_rating: fb.comfortRating || null,
+    comments: fb.comments || null,
+    is_anonymous: fb.isAnonymous,
+    status: fb.status,
+  } });
+  assertSuccess(error);
+  if (!data) throw new Error('Feedback was not saved.');
+  return { ...fb, id: data.id, createdAt: data.created_at, updatedAt: data.updated_at };
+}
+
+// Read in bounded pages; avoid silently dropping historical records due to
+// PostgREST's default maximum row count. Tables use stable UUID tie-breaks.
+async function readAllRows(table: string, sort = 'created_at', ascending = true): Promise<{ data: any[]; error: any }> {
+  const data: any[] = [];
+  const pageSize = 300;
+  for (let start = 0; ; start += pageSize) {
+    const page = await supabase.from(table).select('*').order(sort, { ascending })
+      .order('id', { ascending: true }).range(start, start + pageSize - 1);
+    if (page.error || !page.data) return { data: [], error: page.error || new Error('Missing data') };
+    data.push(...page.data);
+    if (page.data.length < pageSize) return { data, error: null };
   }
 }
 
-export async function updateRequestInSupabase(req: GuestRequest): Promise<void> {
-  if (!canUseLiveSupabase()) return;
+export async function fetchLiveGuestHealthFromSupabase(): Promise<GuestHealthRecord[] | null> {
+  if (!canUseLiveSupabase()) return null;
+  if (!isStaffPage()) return [];
   try {
-    await supabase
-      .from('requests')
-      .update({
-        status: req.status,
-        priority: req.priority,
-        assigned_department: req.assignedDepartment,
-        assigned_staff_name: req.assignedStaffName || null,
-        resolution_notes: req.resolutionNotes || null,
-        resolved_at: req.resolvedAt || null,
-        closed_at: req.closedAt || null,
-        guest_confirmed_at: req.guestConfirmedAt || null,
-        guest_satisfaction: req.guestSatisfaction || null,
-        reopen_count: req.reopenCount,
-        reopen_reason: req.reopenReason || null,
-        updated_at: req.updatedAt,
-      })
-      .eq('id', req.id);
-  } catch {
-    // Graceful offline fallback
-  }
-}
-
-export async function insertCommentToSupabase(comment: RequestComment): Promise<void> {
-  if (!canUseLiveSupabase()) return;
-  try {
-    await supabase.from('comments').insert({
-      request_id: comment.requestId,
-      author_type: comment.authorType,
-      author_name: comment.authorName,
-      content: comment.content,
-      is_internal: comment.isInternal,
-      created_at: comment.createdAt,
-    });
-  } catch {
-    // Graceful offline fallback
-  }
-}
-
-export async function insertFeedbackToSupabase(fb: GuestFeedback): Promise<void> {
-  if (!canUseLiveSupabase()) return;
-  try {
-    await supabase.from('feedback').insert({
-      reservation_ref: fb.reservationRef,
-      apartment_ref: fb.apartmentRef,
-      guest_name: fb.guestName,
-      overall_rating: fb.overallRating,
-      cleanliness_rating: fb.cleanlinessRating || null,
-      staff_rating: fb.staffRating || null,
-      comfort_rating: fb.comfortRating || null,
-      comments: fb.comments || null,
-      is_anonymous: fb.isAnonymous,
-      status: fb.status,
-      created_at: fb.createdAt,
-      updated_at: fb.updatedAt,
-    });
-  } catch {
-    // Graceful offline fallback
-  }
+    const { data, error } = await readAllRows('guest_health', 'last_calculated_at', false);
+    if (error || !data) return null;
+    return data.map(r => ({
+      id: r.id, reservationRef: r.reservation_ref, apartmentRef: r.apartment_ref,
+      guestName: r.guest_name, status: r.status, score: r.score, reasons: r.reasons,
+      lastCalculatedAt: r.last_calculated_at, updatedAt: r.updated_at,
+    }));
+  } catch { return null; }
 }
 
 // --- Live Hydration (Requests, Comments, Status History, Feedback) ---
@@ -163,14 +230,27 @@ export async function insertFeedbackToSupabase(fb: GuestFeedback): Promise<void>
 export async function fetchLiveRequestsFromSupabase(): Promise<GuestRequest[] | null> {
   if (!canUseLiveSupabase()) return null;
   try {
-    const [reqRes, cmtRes, histRes, catRes] = await Promise.all([
-      supabase.from('requests').select('*').order('created_at', { ascending: false }).limit(200),
-      supabase.from('comments').select('*').order('created_at', { ascending: true }).limit(500),
-      supabase.from('status_history').select('*').order('created_at', { ascending: true }).limit(500),
-      supabase.from('categories').select('id, code'),
-    ]);
-
-    if (reqRes.error || !reqRes.data) return null;
+    let reqRes: any, cmtRes: any, histRes: any, catRes: any, attRes: any;
+    if (!isStaffPage()) {
+      const token = guestToken();
+      if (!token) return [];
+      const { data, error } = await supabase.rpc('guest_requests', { token });
+      if (error || !data) return null;
+      reqRes = { data: data.requests };
+      cmtRes = { data: data.comments };
+      histRes = { data: data.history };
+      catRes = { data: data.categories };
+      attRes = { data: [] };
+    } else {
+      [reqRes, cmtRes, histRes, catRes, attRes] = await Promise.all([
+        readAllRows('requests', 'created_at', false),
+        readAllRows('comments'),
+        readAllRows('status_history'),
+        supabase.from('categories').select('id, code'),
+        readAllRows('attachments'),
+      ]);
+    }
+    if ([reqRes, cmtRes, histRes, catRes, attRes].some(r => r.error) || !reqRes.data) return null;
 
     const catUuidToCode: Record<string, string> = {};
     (catRes.data || []).forEach((c: any) => {
@@ -215,6 +295,16 @@ export async function fetchLiveRequestsFromSupabase(): Promise<GuestRequest[] | 
       apartmentRef: r.apartment_ref,
       guestName: r.guest_name,
       categoryId: catUuidToCode[r.category_id] || r.category_id,
+      subcategoryId: r.subcategory_id || undefined,
+      subcategoryName: r.subcategory_name || undefined,
+      requestedItems: r.requested_items || [],
+      preferredTimeWindow: r.preferred_time_window || undefined,
+      roomAccessPermission: r.room_access_permission ?? undefined,
+      attachments: (attRes.data || []).filter((a: any) => a.request_id === r.id).map((a: any) => ({
+        id: a.id, requestId: a.request_id, fileName: a.file_name,
+        filePath: a.file_path, fileSize: a.file_size, mimeType: a.mime_type,
+        uploadedBy: a.uploaded_by, createdAt: a.created_at,
+      })),
       title: r.title,
       description: r.description,
       priority: r.priority,
@@ -222,6 +312,7 @@ export async function fetchLiveRequestsFromSupabase(): Promise<GuestRequest[] | 
       assignedDepartment: r.assigned_department,
       assignedStaffId: r.assigned_staff_id || undefined,
       assignedStaffName: r.assigned_staff_name || undefined,
+      assignmentNotes: r.assignment_notes || undefined,
       resolutionNotes: r.resolution_notes || undefined,
       resolvedAt: r.resolved_at || undefined,
       closedAt: r.closed_at || undefined,
@@ -241,12 +332,9 @@ export async function fetchLiveRequestsFromSupabase(): Promise<GuestRequest[] | 
 
 export async function fetchLiveFeedbackFromSupabase(): Promise<GuestFeedback[] | null> {
   if (!canUseLiveSupabase()) return null;
+  if (!isStaffPage()) return [];
   try {
-    const { data, error } = await supabase
-      .from('feedback')
-      .select('*')
-      .order('created_at', { ascending: false })
-      .limit(100);
+    const { data, error } = await readAllRows('feedback','created_at',false);
     if (error || !data) return null;
     return data.map((f: any) => ({
       id: f.id,
@@ -268,6 +356,32 @@ export async function fetchLiveFeedbackFromSupabase(): Promise<GuestFeedback[] |
   }
 }
 
+export async function fetchFeedbackActionsFromSupabase(): Promise<FeedbackAction[] | null> {
+  if (!canUseLiveSupabase()) return null;
+  if (!isStaffPage()) return [];
+  try {
+    const { data, error } = await readAllRows('feedback_actions');
+    if (error || !data) return null;
+    return data.map(a => ({
+      id: a.id, feedbackId: a.feedback_id, staffId: a.staff_id || undefined,
+      staffName: a.staff_name, actionType: a.action_type, notes: a.notes, createdAt: a.created_at,
+    }));
+  } catch { return null; }
+}
+
+export async function insertFeedbackActionToSupabase(action: FeedbackAction): Promise<FeedbackAction> {
+  if (!canUseLiveSupabase()) return action;
+  const { data, error } = await supabase.rpc('record_feedback_action', {
+    payload: {
+      feedback_id: action.feedbackId, staff_name: action.staffName,
+      action_type: action.actionType, notes: action.notes,
+    },
+  });
+  assertSuccess(error);
+  if (!data) throw new Error('Feedback action was not saved.');
+  return { ...action, id: data.id, createdAt: data.created_at, staffId: data.staff_id, staffName: data.staff_name };
+}
+
 // --- Photo Upload to Private Supabase Storage Bucket (guestcare-attachments) ---
 
 export async function uploadAttachmentToSupabase(file: File, folder = 'requests'): Promise<string | null> {
@@ -287,17 +401,29 @@ export async function uploadAttachmentToSupabase(file: File, folder = 'requests'
 
 // --- Realtime Subscription Helper ---
 
+let channelCount = 0;
 export function subscribeToGuestCareRealtime(onUpdate: () => void): () => void {
   if (!canUseLiveSupabase()) return () => {};
   try {
     const channel = supabase
-      .channel('guestcare-live-sync')
+      .channel(`guestcare-live-sync-${++channelCount}`)
       .on('postgres_changes', { event: '*', schema: 'guestcare', table: 'requests' }, onUpdate)
       .on('postgres_changes', { event: '*', schema: 'guestcare', table: 'settings' }, onUpdate)
       .on('postgres_changes', { event: '*', schema: 'guestcare', table: 'comments' }, onUpdate)
+      .on('postgres_changes', { event: '*', schema: 'guestcare', table: 'feedback' }, onUpdate)
+      .on('postgres_changes', { event: '*', schema: 'guestcare', table: 'status_history' }, onUpdate)
+      .on('postgres_changes', { event: '*', schema: 'guestcare', table: 'feedback_actions' }, onUpdate)
+      .on('postgres_changes', { event: '*', schema: 'guestcare', table: 'attachments' }, onUpdate)
+      .on('postgres_changes', { event: '*', schema: 'guestcare', table: 'notifications' }, onUpdate)
+      .on('postgres_changes', { event: '*', schema: 'guestcare', table: 'categories' }, onUpdate)
+      .on('postgres_changes', { event: '*', schema: 'guestcare', table: 'guest_health' }, onUpdate)
       .subscribe();
 
+    const polling = window.setInterval(() => { if (!document.hidden) onUpdate(); }, 10000);
+    window.addEventListener('focus', onUpdate);
     return () => {
+      window.clearInterval(polling);
+      window.removeEventListener('focus', onUpdate);
       supabase.removeChannel(channel);
     };
   } catch {
@@ -310,8 +436,7 @@ export function subscribeToGuestCareRealtime(onUpdate: () => void): () => void {
 
 export async function insertPortalSessionToSupabase(session: PortalSession): Promise<void> {
   if (!canUseLiveSupabase()) return;
-  try {
-    await supabase.from('portal_sessions').insert({
+  const { data, error } = await supabase.from('portal_sessions').insert({
       id: session.id,
       reservation_ref: session.reservationRef,
       apartment_ref: session.apartmentRef,
@@ -324,10 +449,21 @@ export async function insertPortalSessionToSupabase(session: PortalSession): Pro
       expires_at: session.expiresAt,
       last_active_at: session.lastActiveAt,
       created_at: session.createdAt,
-    });
-  } catch {
-    // Graceful fallback
-  }
+    }).select('id').single();
+  assertSuccess(error);
+  if (!data) throw new Error('Portal session could not be saved.');
+}
+
+export async function validateGuestTokenInSupabase(token: string): Promise<PortalSession | null> {
+  if (!canUseLiveSupabase()) return null;
+  const { data, error } = await supabase.rpc('validate_guest_session', { token });
+  if (error || !data) return null;
+  return {
+    id: data.id, reservationRef: data.reservation_ref, apartmentRef: data.apartment_ref,
+    guestName: data.guest_name, tokenHash: '', checkInDate: data.check_in_date,
+    checkOutDate: data.check_out_date, expiresAt: data.expires_at,
+    lastActiveAt: data.last_active_at, createdAt: data.created_at,
+  };
 }
 
 export async function findPortalSessionByHashInSupabase(tokenHash: string): Promise<PortalSession | null> {
@@ -377,23 +513,19 @@ export async function updatePortalSessionLastActiveInSupabase(sessionId: string)
 
 export async function revokePortalSessionInSupabase(sessionId: string, reason: string): Promise<void> {
   if (!canUseLiveSupabase()) return;
-  try {
-    await supabase
+  const { error } = await supabase
       .from('portal_sessions')
       .update({
         revoked_at: new Date().toISOString(),
         revocation_reason: reason,
       })
       .eq('id', sessionId);
-  } catch {
-    // Ignore
-  }
+  assertSuccess(error);
 }
 
 export async function revokeReservationSessionsInSupabase(reservationRef: string, reason: string): Promise<void> {
   if (!canUseLiveSupabase()) return;
-  try {
-    await supabase
+  const { error } = await supabase
       .from('portal_sessions')
       .update({
         revoked_at: new Date().toISOString(),
@@ -401,7 +533,5 @@ export async function revokeReservationSessionsInSupabase(reservationRef: string
       })
       .eq('reservation_ref', reservationRef)
       .is('revoked_at', null);
-  } catch {
-    // Ignore
-  }
+  assertSuccess(error);
 }

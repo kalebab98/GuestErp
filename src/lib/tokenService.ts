@@ -1,11 +1,13 @@
 // Token Service & Session Management
 // Cryptographic token validation, SHA-256 hashing, cross-device Supabase sync, expiration, and revocation
 
+import { isDemoMode } from './supabase';
 import { generateSecureToken, hashToken } from './crypto';
 import { pmsService } from '@/features/pms/pmsService';
 import { rateLimiter } from './rateLimit';
 import { PortalSession } from '@/types/guestcare';
 import {
+  validateGuestTokenInSupabase,
   insertPortalSessionToSupabase,
   findPortalSessionByHashInSupabase,
   updatePortalSessionLastActiveInSupabase,
@@ -30,6 +32,7 @@ const STORAGE_KEY = 'guestcare_portal_sessions';
 const UNIT_TOKENS_KEY = 'guestcare_unit_qr_tokens_v1';
 
 function loadStoredSessions(): PortalSession[] {
+  if (!isDemoMode) return [];
   try {
     if (typeof localStorage !== 'undefined') {
       const data = localStorage.getItem(STORAGE_KEY);
@@ -42,6 +45,7 @@ function loadStoredSessions(): PortalSession[] {
 }
 
 function saveStoredSessions(sessions: PortalSession[]): void {
+  if (!isDemoMode) return;
   try {
     if (typeof localStorage !== 'undefined') {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(sessions));
@@ -112,9 +116,9 @@ class TokenService {
     };
 
     // Persist locally AND to live Supabase database so ANY mobile device can scan the QR
+    await insertPortalSessionToSupabase(newSession);
     this.inMemorySessions.push(newSession);
     saveStoredSessions(this.inMemorySessions);
-    await insertPortalSessionToSupabase(newSession);
 
     const baseUrl = typeof window !== 'undefined' ? window.location.origin : 'http://localhost:3000';
     const portalUrl = `${baseUrl}/portal?token=${rawToken}&unit=${encodeURIComponent(res.apartment.unitNumber)}`;
@@ -151,10 +155,9 @@ class TokenService {
       const syncedUrl = `${baseUrl}/portal?token=${existing.rawToken}&unit=${encodeURIComponent(unitNumber)}`;
       // Ensure session exists in Supabase as well
       const inDb = await findPortalSessionByHashInSupabase(existing.tokenHash);
-      if (!inDb) {
-        await insertPortalSessionToSupabase(existing.session);
+      if (isDemoMode || (inDb && !inDb.revokedAt && new Date(inDb.expiresAt) > new Date())) {
+        return { ...existing, portalUrl: syncedUrl };
       }
-      return { ...existing, portalUrl: syncedUrl };
     }
 
     const created = await this.createPortalSession(reservationId);
@@ -180,12 +183,19 @@ class TokenService {
       };
     }
 
+    if (!isDemoMode) {
+      try {
+        const session = await validateGuestTokenInSupabase(rawToken.trim());
+        return session ? { valid: true, session } : { valid: false, error: 'Invalid, revoked or expired access pass.' };
+      } catch { return { valid: false, error: 'Could not verify the access pass. Try again.' }; }
+    }
+
     const calculatedHash = await hashToken(rawToken.trim());
 
     // 1. Check local cache first, 2. Fall back to live Supabase (for cross-device mobile QR scans!)
-    let session: PortalSession | null | undefined = this.inMemorySessions.find(
+    let session: PortalSession | null | undefined = isDemoMode ? this.inMemorySessions.find(
       s => s.tokenHash === calculatedHash
-    );
+    ) : null;
     if (!session) {
       session = await findPortalSessionByHashInSupabase(calculatedHash);
       if (session) {

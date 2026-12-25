@@ -4,11 +4,14 @@
 // Deliverable Items, Presets, and Local Directory) is 100% editable from the Staff Command Center
 // and synced live to Supabase `guestcare.settings`.
 
+import { isDemoMode } from '@/lib/supabase';
+import { backendStatus } from '@/lib/backendStatus';
 import { CategoryCode, FAQItem, LocalServiceProvider, PresetServiceItem } from '@/types/guestcare';
 import {
   fetchAllSettingsFromSupabase,
   upsertSettingToSupabase,
   subscribeToGuestCareRealtime,
+  canUseLiveSupabase,
 } from '@/lib/supabaseSync';
 
 const STORAGE_KEYS = {
@@ -342,6 +345,19 @@ const DEFAULT_PROVIDERS: LocalServiceProvider[] = [
 ];
 
 function load<T>(key: string, fallback: T): T {
+  if (!isDemoMode) {
+    if (Array.isArray(fallback)) return [] as T;
+    // Keep neutral UI labels and numeric settings, not fictitious property/contact values.
+    if (key === STORAGE_KEYS.WIFI || key === STORAGE_KEYS.CONTACT) {
+      return Object.fromEntries(Object.entries(fallback as object).map(([k, v]) => [k, typeof v === 'string' ? '' : v])) as T;
+    }
+    if (key === STORAGE_KEYS.BRANDING) return {
+      portalBrandName: 'GuestCare', heroHeadline: 'Guest services',
+      heroSubtitle: '', heroCtaLabel: 'Explore Services', directorySectionTitle: 'Local directory',
+      directoryCardTitle: 'Local services', directoryCardDescription: '', noticeBanner: '',
+    } as T;
+    return structuredClone(fallback);
+  }
   try {
     if (typeof localStorage !== 'undefined') {
       const raw = localStorage.getItem(key);
@@ -354,6 +370,7 @@ function load<T>(key: string, fallback: T): T {
 }
 
 function save<T>(key: string, value: T): void {
+  if (!isDemoMode) return;
   try {
     if (typeof localStorage !== 'undefined') {
       localStorage.setItem(key, JSON.stringify(value));
@@ -376,6 +393,9 @@ class PortalConfigService {
     STORAGE_KEYS.CATEGORIES,
     {}
   );
+  private writing = false;
+  private remoteSettings: Record<string, unknown> | null = null;
+  private syncGeneration = 0;
   private listeners: Array<() => void> = [];
 
   constructor() {
@@ -386,8 +406,17 @@ class PortalConfigService {
   }
 
   async syncFromSupabase(): Promise<void> {
+    if (!canUseLiveSupabase() || this.writing) return;
+    const generation = ++this.syncGeneration;
     const remote = await fetchAllSettingsFromSupabase();
-    if (!remote) return;
+    if (generation !== this.syncGeneration || this.writing) return;
+    if (!remote) {
+      backendStatus.fail('config', 'Portal settings could not be synchronized.');
+      return;
+    }
+    backendStatus.clear('config');
+    this.remoteSettings = remote;
+    const before = JSON.stringify([this.faqs, this.items, this.presets, this.providers, this.wifi, this.contact, this.branding, this.popularServices, this.categoryOverrides]);
     let changed = false;
     if (Array.isArray(remote.portal_faqs)) {
       this.faqs = remote.portal_faqs;
@@ -425,7 +454,7 @@ class PortalConfigService {
       this.categoryOverrides = remote.portal_category_overrides;
       changed = true;
     }
-    if (changed) {
+    if (changed && before !== JSON.stringify([this.faqs, this.items, this.presets, this.providers, this.wifi, this.contact, this.branding, this.popularServices, this.categoryOverrides])) {
       this.saveLocalOnly();
       this.listeners.forEach(l => l());
     }
@@ -450,39 +479,23 @@ class PortalConfigService {
     };
   }
 
-  private emit(syncKey?: string): void {
-    this.saveLocalOnly();
-
-    // Sync asynchronously to live Supabase `guestcare.settings`
-    if (!syncKey || syncKey === 'portal_faqs') {
-      void upsertSettingToSupabase('portal_faqs', this.faqs, 'Guest portal FAQs');
+  private async commit<T>(key: string, value: T, apply: () => void): Promise<void> {
+    if (this.writing) throw new Error('Another setting is saving. Please try again.');
+    this.writing = true;
+    this.syncGeneration++;
+    try {
+      const expected = this.remoteSettings ? {
+        exists: Object.prototype.hasOwnProperty.call(this.remoteSettings, key),
+        value: this.remoteSettings[key],
+      } : undefined;
+      await upsertSettingToSupabase(key, value, undefined, expected);
+      if (this.remoteSettings) this.remoteSettings[key] = value;
+      apply();
+      this.saveLocalOnly();
+      this.listeners.forEach(l => l());
+    } finally {
+      this.writing = false;
     }
-    if (!syncKey || syncKey === 'portal_deliverable_items') {
-      void upsertSettingToSupabase('portal_deliverable_items', this.items, 'Guest portal deliverable items');
-    }
-    if (!syncKey || syncKey === 'portal_presets') {
-      void upsertSettingToSupabase('portal_presets', this.presets, 'Guest portal quick presets');
-    }
-    if (!syncKey || syncKey === 'portal_providers') {
-      void upsertSettingToSupabase('portal_providers', this.providers, 'Local directory & Ethiopia ride numbers');
-    }
-    if (!syncKey || syncKey === 'wifi_config') {
-      void upsertSettingToSupabase('wifi_config', this.wifi, 'Apartment Wi-Fi credentials');
-    }
-    if (!syncKey || syncKey === 'contact_info') {
-      void upsertSettingToSupabase('contact_info', this.contact, 'Building contact numbers & medical store info');
-    }
-    if (!syncKey || syncKey === 'portal_branding') {
-      void upsertSettingToSupabase('portal_branding', this.branding, 'Guest portal hero text, branding & notices');
-    }
-    if (!syncKey || syncKey === 'portal_popular_services') {
-      void upsertSettingToSupabase('portal_popular_services', this.popularServices, 'Popular one-tap request cards');
-    }
-    if (!syncKey || syncKey === 'portal_category_overrides') {
-      void upsertSettingToSupabase('portal_category_overrides', this.categoryOverrides, 'Editable service category labels & visibility');
-    }
-
-    this.listeners.forEach(l => l());
   }
 
   // --- Portal Branding, Hero & Directory Copy ---
@@ -490,9 +503,9 @@ class PortalConfigService {
     return { ...this.branding };
   }
 
-  updateBranding(patch: Partial<PortalBrandingConfig>): void {
-    this.branding = { ...this.branding, ...patch };
-    this.emit('portal_branding');
+  async updateBranding(patch: Partial<PortalBrandingConfig>): Promise<void> {
+    const next = { ...this.branding, ...patch };
+    await this.commit('portal_branding', next, () => { this.branding = next; });
   }
 
   // --- Popular Request Cards ---
@@ -500,25 +513,25 @@ class PortalConfigService {
     return onlyActive ? this.popularServices.filter(p => p.isActive) : [...this.popularServices];
   }
 
-  addPopularService(input: Omit<PopularServiceConfig, 'id'>): PopularServiceConfig {
+  async addPopularService(input: Omit<PopularServiceConfig, 'id'>): Promise<PopularServiceConfig> {
     const item: PopularServiceConfig = {
       ...input,
       id: `pop-${Date.now()}`,
       isActive: input.isActive !== false,
     };
-    this.popularServices.push(item);
-    this.emit('portal_popular_services');
+    const next = [...this.popularServices, item];
+    await this.commit('portal_popular_services', next, () => { this.popularServices = next; });
     return item;
   }
 
-  updatePopularService(id: string, patch: Partial<Omit<PopularServiceConfig, 'id'>>): void {
-    this.popularServices = this.popularServices.map(p => (p.id === id ? { ...p, ...patch } : p));
-    this.emit('portal_popular_services');
+  async updatePopularService(id: string, patch: Partial<Omit<PopularServiceConfig, 'id'>>): Promise<void> {
+    const next = this.popularServices.map(p => (p.id === id ? { ...p, ...patch } : p));
+    await this.commit('portal_popular_services', next, () => { this.popularServices = next; });
   }
 
-  deletePopularService(id: string): void {
-    this.popularServices = this.popularServices.filter(p => p.id !== id);
-    this.emit('portal_popular_services');
+  async deletePopularService(id: string): Promise<void> {
+    const next = this.popularServices.filter(p => p.id !== id);
+    await this.commit('portal_popular_services', next, () => { this.popularServices = next; });
   }
 
   // --- Service Category Overrides ---
@@ -526,12 +539,12 @@ class PortalConfigService {
     return { ...this.categoryOverrides };
   }
 
-  updateCategoryOverride(code: CategoryCode, patch: Partial<CategoryOverride>): void {
-    this.categoryOverrides = {
+  async updateCategoryOverride(code: CategoryCode, patch: Partial<CategoryOverride>): Promise<void> {
+    const next = {
       ...this.categoryOverrides,
       [code]: { ...(this.categoryOverrides[code] || {}), ...patch },
     };
-    this.emit('portal_category_overrides');
+    await this.commit('portal_category_overrides', next, () => { this.categoryOverrides = next; });
   }
 
   // --- Contact, Phone Numbers & Building Info ---
@@ -539,23 +552,9 @@ class PortalConfigService {
     return { ...this.contact };
   }
 
-  updateContact(patch: Partial<ContactAndBuildingConfig>): void {
-    this.contact = { ...this.contact, ...patch };
-    // Keep Ground Floor Medical Store directory entry aligned automatically
-    const medIdx = this.providers.findIndex(p => p.id === 'prov-medical-ground');
-    if (medIdx >= 0) {
-      const prev = this.providers[medIdx];
-      this.providers[medIdx] = {
-        ...prev,
-        name: this.contact.medicalStoreName || prev.name,
-        phone: this.contact.medicalStorePhone || prev.phone,
-        hours: this.contact.medicalStoreHours || prev.hours,
-        description: this.contact.medicalStoreDescription || prev.description,
-      };
-      this.emit();
-      return;
-    }
-    this.emit('contact_info');
+  async updateContact(patch: Partial<ContactAndBuildingConfig>): Promise<void> {
+    const next = { ...this.contact, ...patch };
+    await this.commit('contact_info', next, () => { this.contact = next; });
   }
 
   // --- Wi-Fi Info ---
@@ -563,9 +562,9 @@ class PortalConfigService {
     return { ...this.wifi };
   }
 
-  updateWifi(patch: Partial<WifiConfig>): void {
-    this.wifi = { ...this.wifi, ...patch };
-    this.emit('wifi_config');
+  async updateWifi(patch: Partial<WifiConfig>): Promise<void> {
+    const next = { ...this.wifi, ...patch };
+    await this.commit('wifi_config', next, () => { this.wifi = next; });
   }
 
   // --- FAQs ---
@@ -573,26 +572,26 @@ class PortalConfigService {
     return onlyActive ? this.faqs.filter(f => f.isActive) : [...this.faqs];
   }
 
-  addFaq(question: string, answer: string): FAQItem {
+  async addFaq(question: string, answer: string): Promise<FAQItem> {
     const item: FAQItem = {
       id: `faq-${Date.now()}`,
       question: question.trim(),
       answer: answer.trim(),
       isActive: true,
     };
-    this.faqs.push(item);
-    this.emit('portal_faqs');
+    const next = [...this.faqs, item];
+    await this.commit('portal_faqs', next, () => { this.faqs = next; });
     return item;
   }
 
-  updateFaq(id: string, patch: Partial<Omit<FAQItem, 'id'>>): void {
-    this.faqs = this.faqs.map(f => (f.id === id ? { ...f, ...patch } : f));
-    this.emit('portal_faqs');
+  async updateFaq(id: string, patch: Partial<Omit<FAQItem, 'id'>>): Promise<void> {
+    const next = this.faqs.map(f => (f.id === id ? { ...f, ...patch } : f));
+    await this.commit('portal_faqs', next, () => { this.faqs = next; });
   }
 
-  deleteFaq(id: string): void {
-    this.faqs = this.faqs.filter(f => f.id !== id);
-    this.emit('portal_faqs');
+  async deleteFaq(id: string): Promise<void> {
+    const next = this.faqs.filter(f => f.id !== id);
+    await this.commit('portal_faqs', next, () => { this.faqs = next; });
   }
 
   // --- Deliverable Items ---
@@ -607,26 +606,26 @@ class PortalConfigService {
     return list;
   }
 
-  addDeliverableItem(input: Omit<PresetServiceItem, 'id'>): PresetServiceItem {
+  async addDeliverableItem(input: Omit<PresetServiceItem, 'id'>): Promise<PresetServiceItem> {
     const item: PresetServiceItem = {
       ...input,
       id: `item-${Date.now()}`,
       isActive: input.isActive !== false,
       maxQty: input.maxQty || 6,
     };
-    this.items.push(item);
-    this.emit('portal_deliverable_items');
+    const next = [...this.items, item];
+    await this.commit('portal_deliverable_items', next, () => { this.items = next; });
     return item;
   }
 
-  updateDeliverableItem(id: string, patch: Partial<Omit<PresetServiceItem, 'id'>>): void {
-    this.items = this.items.map(i => (i.id === id ? { ...i, ...patch } : i));
-    this.emit('portal_deliverable_items');
+  async updateDeliverableItem(id: string, patch: Partial<Omit<PresetServiceItem, 'id'>>): Promise<void> {
+    const next = this.items.map(i => (i.id === id ? { ...i, ...patch } : i));
+    await this.commit('portal_deliverable_items', next, () => { this.items = next; });
   }
 
-  deleteDeliverableItem(id: string): void {
-    this.items = this.items.filter(i => i.id !== id);
-    this.emit('portal_deliverable_items');
+  async deleteDeliverableItem(id: string): Promise<void> {
+    const next = this.items.filter(i => i.id !== id);
+    await this.commit('portal_deliverable_items', next, () => { this.items = next; });
   }
 
   // --- Common Presets ---
@@ -641,26 +640,26 @@ class PortalConfigService {
     return list;
   }
 
-  addPreset(categoryCode: CategoryCode, label: string): CategoryPreset {
+  async addPreset(categoryCode: CategoryCode, label: string): Promise<CategoryPreset> {
     const item: CategoryPreset = {
       id: `pre-${Date.now()}`,
       categoryCode,
       label: label.trim(),
       isActive: true,
     };
-    this.presets.push(item);
-    this.emit('portal_presets');
+    const next = [...this.presets, item];
+    await this.commit('portal_presets', next, () => { this.presets = next; });
     return item;
   }
 
-  updatePreset(id: string, patch: Partial<Omit<CategoryPreset, 'id'>>): void {
-    this.presets = this.presets.map(p => (p.id === id ? { ...p, ...patch } : p));
-    this.emit('portal_presets');
+  async updatePreset(id: string, patch: Partial<Omit<CategoryPreset, 'id'>>): Promise<void> {
+    const next = this.presets.map(p => (p.id === id ? { ...p, ...patch } : p));
+    await this.commit('portal_presets', next, () => { this.presets = next; });
   }
 
-  deletePreset(id: string): void {
-    this.presets = this.presets.filter(p => p.id !== id);
-    this.emit('portal_presets');
+  async deletePreset(id: string): Promise<void> {
+    const next = this.presets.filter(p => p.id !== id);
+    await this.commit('portal_presets', next, () => { this.presets = next; });
   }
 
   // --- Local Service Providers & Quick Dial ---
@@ -668,27 +667,28 @@ class PortalConfigService {
     return onlyActive ? this.providers.filter(p => p.isActive) : [...this.providers];
   }
 
-  addProvider(input: Omit<LocalServiceProvider, 'id'>): LocalServiceProvider {
+  async addProvider(input: Omit<LocalServiceProvider, 'id'>): Promise<LocalServiceProvider> {
     const provider: LocalServiceProvider = {
       ...input,
       id: `prov-${Date.now()}`,
     };
-    this.providers.push(provider);
-    this.emit('portal_providers');
+    const next = [...this.providers, provider];
+    await this.commit('portal_providers', next, () => { this.providers = next; });
     return provider;
   }
 
-  updateProvider(id: string, patch: Partial<Omit<LocalServiceProvider, 'id'>>): void {
-    this.providers = this.providers.map(p => (p.id === id ? { ...p, ...patch } : p));
-    this.emit('portal_providers');
+  async updateProvider(id: string, patch: Partial<Omit<LocalServiceProvider, 'id'>>): Promise<void> {
+    const next = this.providers.map(p => (p.id === id ? { ...p, ...patch } : p));
+    await this.commit('portal_providers', next, () => { this.providers = next; });
   }
 
-  deleteProvider(id: string): void {
-    this.providers = this.providers.filter(p => p.id !== id);
-    this.emit('portal_providers');
+  async deleteProvider(id: string): Promise<void> {
+    const next = this.providers.filter(p => p.id !== id);
+    await this.commit('portal_providers', next, () => { this.providers = next; });
   }
 
   resetDefaults(): void {
+    if (!isDemoMode) throw new Error('Resetting live settings to demo values is disabled.');
     this.faqs = [...DEFAULT_FAQS];
     this.items = [...DEFAULT_DELIVERABLE_ITEMS];
     this.presets = [...DEFAULT_PRESETS];
@@ -698,7 +698,8 @@ class PortalConfigService {
     this.branding = { ...DEFAULT_BRANDING };
     this.popularServices = [...DEFAULT_POPULAR_SERVICES];
     this.categoryOverrides = {};
-    this.emit();
+    this.saveLocalOnly();
+    this.listeners.forEach(l => l());
   }
 }
 

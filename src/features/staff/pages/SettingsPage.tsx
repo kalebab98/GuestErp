@@ -53,9 +53,10 @@ export const SettingsPage: React.FC = () => {
 
   const pms = pmsService.getAdapter();
 
-  const handleSave = (e: React.FormEvent) => {
+  const handleSave = async (e: React.FormEvent) => {
     e.preventDefault();
-    portalConfigService.updateContact({
+    try {
+    await portalConfigService.updateContact({
       propertyName: propertyName.trim(),
       frontDeskPhone: frontDeskPhone.trim(),
       frontDeskWhatsapp: frontDeskWhatsapp.trim(),
@@ -69,10 +70,14 @@ export const SettingsPage: React.FC = () => {
       slaLowMinutes: Number(lowSla) || 240,
       tokenGracePeriodHours: Number(graceHours) || 2,
     });
-    portalConfigService.updateWifi({
+    await portalConfigService.updateWifi({
       networkName: wifiNetwork.trim(),
       password: wifiPassword.trim(),
     });
+    } catch (error) {
+      window.alert(error instanceof Error ? error.message : 'Save failed. Please try again.');
+      return;
+    }
     setSaved(true);
     setTimeout(() => setSaved(false), 2500);
   };

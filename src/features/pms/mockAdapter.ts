@@ -4,11 +4,14 @@
 // All apartment labels, guest names, contact details, dates, and stay statuses are editable
 // from the Staff Command Center and synced live to Supabase `guestcare.settings`.
 
+import { isDemoMode } from '@/lib/supabase';
+import { backendStatus } from '@/lib/backendStatus';
 import { IPMSAdapter, PMSApartment, PMSReservation, PMSEligibilityResult, PMSStayStatus } from '@/types/pms';
 import {
   fetchAllSettingsFromSupabase,
   upsertSettingToSupabase,
   subscribeToGuestCareRealtime,
+  canUseLiveSupabase,
 } from '@/lib/supabaseSync';
 
 export const BUILDING_INFO = {
@@ -171,6 +174,7 @@ const STORAGE_KEY_APARTMENTS = 'guestcare_pms_apartments_v1';
 const STORAGE_KEY_RESERVATIONS = 'guestcare_pms_reservations_v1';
 
 function loadLocal<T>(key: string, fallback: T): T {
+  if (!isDemoMode) return [] as T;
   try {
     if (typeof localStorage !== 'undefined') {
       const raw = localStorage.getItem(key);
@@ -183,6 +187,7 @@ function loadLocal<T>(key: string, fallback: T): T {
 }
 
 function saveLocal<T>(key: string, value: T): void {
+  if (!isDemoMode) return;
   try {
     if (typeof localStorage !== 'undefined') {
       localStorage.setItem(key, JSON.stringify(value));
@@ -204,7 +209,7 @@ export interface ApartmentStayUpdateInput {
 
 export class MockPMSAdapter implements IPMSAdapter {
   readonly adapterName = 'GuestCare Building PMS (16 Apartments: 1A–8B)';
-  readonly isMock = true;
+  readonly isMock = isDemoMode;
 
   private apartments: PMSApartment[] = loadLocal(
     STORAGE_KEY_APARTMENTS,
@@ -213,9 +218,12 @@ export class MockPMSAdapter implements IPMSAdapter {
 
   private reservations: PMSReservation[] = loadLocal(
     STORAGE_KEY_RESERVATIONS,
-    createDefaultReservations(this.apartments)
+    isDemoMode ? createDefaultReservations(this.apartments) : []
   );
 
+  private writing = false;
+  private remoteSettings: Record<string, unknown> | null = null;
+  private syncGeneration = 0;
   private listeners: Array<() => void> = [];
 
   constructor() {
@@ -232,55 +240,50 @@ export class MockPMSAdapter implements IPMSAdapter {
     };
   }
 
-  private emit(): void {
-    saveLocal(STORAGE_KEY_APARTMENTS, this.apartments);
-    saveLocal(STORAGE_KEY_RESERVATIONS, this.reservations);
-    void upsertSettingToSupabase(
-      'building_apartments_stays',
-      { apartments: this.apartments, reservations: this.reservations },
-      'Editable 16-apartment directory and guest stay assignments'
-    );
-    this.listeners.forEach(l => l());
-  }
-
   async syncFromSupabase(): Promise<void> {
+    if (!canUseLiveSupabase() || this.writing) return;
+    const generation = ++this.syncGeneration;
     const remote = await fetchAllSettingsFromSupabase();
-    if (!remote || !remote.building_apartments_stays) return;
+    if (generation !== this.syncGeneration || this.writing) return;
+    if (!remote) {
+      backendStatus.fail('pms', 'Apartment and stay records could not be synchronized.');
+      return;
+    }
+    this.remoteSettings = remote;
     const payload = remote.building_apartments_stays;
-    let changed = false;
-    if (Array.isArray(payload.apartments) && payload.apartments.length > 0) {
-      this.apartments = payload.apartments;
-      changed = true;
-    }
-    if (Array.isArray(payload.reservations) && payload.reservations.length > 0) {
-      this.reservations = payload.reservations;
-      changed = true;
-    }
-    if (changed) {
-      saveLocal(STORAGE_KEY_APARTMENTS, this.apartments);
-      saveLocal(STORAGE_KEY_RESERVATIONS, this.reservations);
-      this.listeners.forEach(l => l());
-    }
+    const apartments = Array.isArray(payload?.apartments) ? payload.apartments : [];
+    const reservations = Array.isArray(payload?.reservations) ? payload.reservations : [];
+    const changed = JSON.stringify([apartments, reservations]) !== JSON.stringify([this.apartments, this.reservations]);
+    this.apartments = apartments;
+    this.reservations = reservations;
+    backendStatus.clear('pms');
+    if (changed) this.listeners.forEach(l => l());
   }
 
   /**
    * Allows Staff Command Center to edit any apartment name, guest name/phone/email,
    * stay status, and check-in/check-out dates — immediately synced to Supabase.
    */
-  updateApartmentStay(unitNumber: string, patch: ApartmentStayUpdateInput): void {
+  async updateApartmentStay(unitNumber: string, patch: ApartmentStayUpdateInput): Promise<void> {
+    if (this.writing) throw new Error('Another apartment update is saving.');
+    if (patch.checkInDate && patch.checkOutDate && !(Date.parse(patch.checkOutDate) > Date.parse(patch.checkInDate))) {
+      throw new Error('Check-out must be after check-in.');
+    }
+    const apartments = structuredClone(this.apartments);
+    const reservations = structuredClone(this.reservations);
     const normalized = unitNumber.trim().toUpperCase();
-    const aptIdx = this.apartments.findIndex(a => a.unitNumber.toUpperCase() === normalized);
-    if (aptIdx === -1) return;
+    const aptIdx = apartments.findIndex(a => a.unitNumber.toUpperCase() === normalized);
+    if (aptIdx === -1) throw new Error('Apartment not found.');
 
     if (patch.apartmentName && patch.apartmentName.trim()) {
-      this.apartments[aptIdx] = {
-        ...this.apartments[aptIdx],
+      apartments[aptIdx] = {
+        ...apartments[aptIdx],
         name: patch.apartmentName.trim(),
       };
     }
 
-    const updatedApt = this.apartments[aptIdx];
-    const resIdx = this.reservations.findIndex(
+    const updatedApt = apartments[aptIdx];
+    const resIdx = reservations.findIndex(
       r => r.apartment.unitNumber.toUpperCase() === normalized
     );
 
@@ -290,9 +293,12 @@ export class MockPMSAdapter implements IPMSAdapter {
     const lastName = rest.join(' ') || '';
 
     if (resIdx >= 0) {
-      const existing = this.reservations[resIdx];
-      this.reservations[resIdx] = {
+      const existing = reservations[resIdx];
+      const newStay = Boolean(fullName && fullName !== existing.primaryGuest.fullName)
+        || (existing.stayStatus !== 'checked_in' && patch.stayStatus === 'checked_in');
+      reservations[resIdx] = {
         ...existing,
+        id: newStay ? crypto.randomUUID() : existing.id,
         apartment: updatedApt,
         primaryGuest: {
           ...existing.primaryGuest,
@@ -308,8 +314,8 @@ export class MockPMSAdapter implements IPMSAdapter {
         updatedAt: now,
       };
     } else {
-      this.reservations.push({
-        id: `RES-APT-${normalized}`,
+      reservations.push({
+        id: crypto.randomUUID(),
         apartmentId: updatedApt.id,
         apartment: updatedApt,
         primaryGuest: {
@@ -330,7 +336,20 @@ export class MockPMSAdapter implements IPMSAdapter {
       });
     }
 
-    this.emit();
+    this.writing = true;
+    this.syncGeneration++;
+    try {
+      const key = 'building_apartments_stays';
+      const value = { apartments, reservations };
+      const expected = this.remoteSettings ? { exists: Object.prototype.hasOwnProperty.call(this.remoteSettings,key), value: this.remoteSettings[key] } : undefined;
+      await upsertSettingToSupabase(key, value, undefined, expected);
+      if (this.remoteSettings) this.remoteSettings[key] = value;
+      this.apartments = apartments;
+      this.reservations = reservations;
+      saveLocal(STORAGE_KEY_APARTMENTS, this.apartments);
+      saveLocal(STORAGE_KEY_RESERVATIONS, this.reservations);
+      this.listeners.forEach(l => l());
+    } finally { this.writing = false; }
   }
 
   listAllBuildingApartments(): PMSApartment[] {

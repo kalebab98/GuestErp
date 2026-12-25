@@ -1,3 +1,4 @@
+import { isDemoMode, supabase } from '@/lib/supabase';
 import React, { useState } from 'react';
 import { Department, GuestRequest } from '@/types/guestcare';
 import { Modal } from '@/components/ui/Modal';
@@ -50,6 +51,16 @@ export const AssignStaffModal: React.FC<AssignStaffModalProps> = ({
   const [staffId, setStaffId] = useState<string>('');
   const [notes, setNotes] = useState('');
   const [loading, setLoading] = useState(false);
+  const [roster, setRoster] = useState<Array<{ id: string; name: string; department: Department }>>([]);
+  const [rosterError, setRosterError] = useState(false);
+  React.useEffect(() => {
+    if (!isOpen || isDemoMode) return;
+    let active = true;
+    void supabase.from('staff_directory').select('user_id,display_name,department').eq('is_active', true).then(({data,error}) => {
+      if (active) { setRosterError(Boolean(error)); setRoster((data || []).map(r => ({ id: r.user_id, name: r.display_name, department: r.department }))); }
+    });
+    return () => { active = false; };
+  }, [isOpen]);
 
   React.useEffect(() => {
     if (request) {
@@ -61,23 +72,24 @@ export const AssignStaffModal: React.FC<AssignStaffModalProps> = ({
 
   if (!request) return null;
 
+  const departmentStaff = isDemoMode ? STAFF_MEMBERS[department] : roster.filter(s => s.department === department);
   const currentStaffOptions = [
     { value: '', label: '-- Unassigned (Department Queue) --' },
-    ...STAFF_MEMBERS[department].map(s => ({ value: s.id, label: s.name })),
+    ...departmentStaff.map(s => ({ value: s.id, label: s.name })),
   ];
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
 
-    const selectedStaff = STAFF_MEMBERS[department].find(s => s.id === staffId);
+    const selectedStaff = departmentStaff.find(s => s.id === staffId);
 
     try {
       await onAssign({
         requestId: request.id,
         department,
-        staffId: staffId || undefined,
-        staffName: selectedStaff ? selectedStaff.name.split(' (')[0] : undefined,
+        staffId: selectedStaff?.id,
+        staffName: selectedStaff ? (isDemoMode ? selectedStaff.name.split(' (')[0] : selectedStaff.name) : undefined,
         notes: notes.trim(),
       });
       onClose();
@@ -96,6 +108,7 @@ export const AssignStaffModal: React.FC<AssignStaffModalProps> = ({
       description={`Ticket #${request.ticketNumber} - ${request.apartmentRef}`}
     >
       <form onSubmit={handleSubmit} className="space-y-4 text-left">
+        {rosterError && <p role="alert" className="text-xs text-rose-700">Staff roster unavailable. Department assignment is still available.</p>}
         <Select
           label="Department"
           value={department}

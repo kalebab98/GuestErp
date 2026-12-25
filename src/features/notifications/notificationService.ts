@@ -1,11 +1,15 @@
 // Notification Queue Service
 // Reliable database & in-memory notification queue with retry handling and idempotency
 
+import { backendStatus } from '@/lib/backendStatus';
+import { canUseLiveSupabase, subscribeToGuestCareRealtime } from '@/lib/supabaseSync';
+import { supabase, isDemoMode } from '@/lib/supabase';
 import { NotificationItem, NotificationChannel, NotificationStatus } from '@/types/guestcare';
 
 const NOTIFS_STORAGE_KEY = 'guestcare_notifications';
 
 function loadNotifications(): NotificationItem[] {
+  if (!isDemoMode) return [];
   try {
     if (typeof localStorage !== 'undefined') {
       const data = localStorage.getItem(NOTIFS_STORAGE_KEY);
@@ -18,6 +22,7 @@ function loadNotifications(): NotificationItem[] {
 }
 
 function saveNotifications(items: NotificationItem[]): void {
+  if (!isDemoMode) return;
   try {
     if (typeof localStorage !== 'undefined') {
       localStorage.setItem(NOTIFS_STORAGE_KEY, JSON.stringify(items));
@@ -32,7 +37,10 @@ class NotificationService {
   private listeners: Array<() => void> = [];
 
   constructor() {
-    if (this.notifications.length === 0) {
+    if (!isDemoMode) {
+      subscribeToGuestCareRealtime(() => { void this.syncFromSupabase(); });
+    }
+    if (isDemoMode && this.notifications.length === 0) {
       // Seed initial staff notifications for demo
       this.notifications = [
         {
@@ -68,6 +76,24 @@ class NotificationService {
     }
   }
 
+  async syncFromSupabase() {
+    if (!canUseLiveSupabase() || !window.location.pathname.startsWith('/staff')) return;
+    const { data, error } = await supabase.from('notifications').select('*')
+      .is('dismissed_at', null).order('created_at', { ascending: false }).limit(100);
+    if (error || !data) {
+      backendStatus.fail('notifications', 'Activity notifications are unavailable.');
+      return;
+    }
+    backendStatus.clear('notifications');
+    this.notifications = data.map(n => ({
+      id: n.id, recipientType: n.recipient_type, recipientId: n.recipient_id,
+      channel: n.channel, title: n.title, message: n.message, referenceType: n.reference_type,
+      referenceId: n.reference_id, status: n.status, retryCount: n.retry_count,
+      errorMessage: n.error_message, idempotencyKey: n.idempotency_key, createdAt: n.created_at, sentAt: n.sent_at,
+    }));
+    this.notify();
+  }
+
   subscribe(listener: () => void): () => void {
     this.listeners.push(listener);
     return () => {
@@ -92,7 +118,9 @@ class NotificationService {
     referenceType?: 'request' | 'feedback' | 'health' | 'session';
     referenceId?: string;
     idempotencyKey?: string;
-  }): Promise<NotificationItem> {
+  }): Promise<NotificationItem | undefined> {
+    // In production, database triggers create the real notifications atomically.
+    if (!isDemoMode) return undefined;
     // Idempotency check
     if (params.idempotencyKey) {
       const existing = this.notifications.find(n => n.idempotencyKey === params.idempotencyKey);
@@ -166,7 +194,13 @@ class NotificationService {
     return this.notifications.filter(n => n.status === 'sent').length;
   }
 
-  clearAll(): void {
+  async clearAll(): Promise<void> {
+    if (!isDemoMode) {
+      const ids = this.notifications.map(n => n.id);
+      if (!ids.length) return;
+      const { error } = await supabase.from('notifications').update({ dismissed_at: new Date().toISOString() }).in('id', ids);
+      if (error) throw new Error(error.message);
+    }
     this.notifications = [];
     this.notify();
   }

@@ -50,7 +50,7 @@ export const OverviewPage: React.FC = () => {
   const criticalHealthCount = healthRecords.filter(h => h.status === 'critical' || h.status === 'at_risk').length;
   const confirmedSatisfied = requests.filter(r => r.guestSatisfaction === 'satisfied').length;
   const confirmedTotal = requests.filter(r => r.guestSatisfaction !== undefined).length;
-  const satisfactionRate = confirmedTotal > 0 ? Math.round((confirmedSatisfied / confirmedTotal) * 100) : 100;
+  const satisfactionRate = confirmedTotal > 0 ? Math.round((confirmedSatisfied / confirmedTotal) * 100) : null;
 
   const priorityActionQueue = requests
     .filter(r => r.status === 'reopened' || r.priority === 'urgent' || r.status === 'new')
@@ -214,7 +214,7 @@ export const OverviewPage: React.FC = () => {
           </div>
           <div>
             <p className="text-2xl sm:text-3xl font-bold tracking-[-0.03em] tabular-nums text-emerald-700">
-              {satisfactionRate}%
+              {satisfactionRate === null ? '—' : `${satisfactionRate}%`}
             </p>
             <p className="text-[11px] text-slate-400 mt-0.5">Guest confirmed</p>
           </div>
@@ -448,7 +448,7 @@ export const OverviewPage: React.FC = () => {
 
       {/* Request Details Drawer */}
       <RequestDetailDrawer
-        request={selectedRequest}
+        request={requests.find(r => r.id === selectedRequest?.id) || null}
         onClose={() => setSelectedRequest(null)}
         onOpenAssign={req => setAssignModalReq(req)}
         onOpenStatusChange={req => setStatusModalReq(req)}

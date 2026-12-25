@@ -1,3 +1,4 @@
+import { isDemoMode } from '@/lib/supabase';
 import React, { useState, useEffect } from 'react';
 import {
   portalConfigService,
@@ -157,13 +158,20 @@ export const PortalConfigPage: React.FC = () => {
 
   useEffect(() => {
     loadAll();
-    return portalConfigService.subscribe(loadAll);
+    const unsubscribeConfig = portalConfigService.subscribe(loadAll);
+    const unsubscribeRequests = requestService.subscribe(() => setCategories(requestService.getCategories(true)));
+    return () => { unsubscribeConfig(); unsubscribeRequests(); };
   }, []);
 
+  const saveChange = async (operation: Promise<unknown>): Promise<boolean> => {
+    try { await operation; return true; }
+    catch (error) { window.alert(error instanceof Error ? error.message : 'Save failed. Please try again.'); return false; }
+  };
+
   // Handlers: Branding
-  const handleSaveBranding = (e: React.FormEvent) => {
+  const handleSaveBranding = async (e: React.FormEvent) => {
     e.preventDefault();
-    portalConfigService.updateBranding({
+    if (!await saveChange(portalConfigService.updateBranding({
       portalBrandName: branding.portalBrandName.trim() || 'GuestCare',
       heroHeadline: branding.heroHeadline.trim(),
       heroSubtitle: branding.heroSubtitle.trim(),
@@ -172,7 +180,7 @@ export const PortalConfigPage: React.FC = () => {
       directoryCardTitle: branding.directoryCardTitle.trim(),
       directoryCardDescription: branding.directoryCardDescription.trim(),
       noticeBanner: branding.noticeBanner.trim(),
-    });
+    }))) return;
     setBrandingSaved(true);
     setTimeout(() => setBrandingSaved(false), 2000);
   };
@@ -189,23 +197,23 @@ export const PortalConfigPage: React.FC = () => {
     });
   };
 
-  const saveEditCategory = () => {
+  const saveEditCategory = async () => {
     if (!editingCatCode || !editCatForm.name.trim()) return;
-    portalConfigService.updateCategoryOverride(editingCatCode, {
+    if (!await saveChange(portalConfigService.updateCategoryOverride(editingCatCode, {
       name: editCatForm.name.trim(),
       shortName: editCatForm.shortName.trim() || editCatForm.name.trim(),
       tagline: editCatForm.tagline.trim(),
       description: editCatForm.description.trim(),
       slaMinutes: Math.max(5, Number(editCatForm.slaMinutes) || 30),
-    });
+    }))) return;
     setEditingCatCode(null);
   };
 
   // Handlers: Popular Cards
-  const handleAddPopular = (e: React.FormEvent) => {
+  const handleAddPopular = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!newPopForm.title.trim()) return;
-    portalConfigService.addPopularService({
+    if (!await saveChange(portalConfigService.addPopularService({
       title: newPopForm.title.trim(),
       subtitle: newPopForm.subtitle.trim() || 'Service',
       eta: newPopForm.eta.trim() || '~20 min',
@@ -215,7 +223,7 @@ export const PortalConfigPage: React.FC = () => {
         newPopForm.imageUrl.trim() ||
         'https://images.unsplash.com/photo-1616046229478-9901c5536a45?auto=format&fit=crop&w=600&q=80',
       isActive: true,
-    });
+    }))) return;
     setNewPopForm({
       ...newPopForm,
       title: '',
@@ -235,31 +243,31 @@ export const PortalConfigPage: React.FC = () => {
     });
   };
 
-  const saveEditPopular = () => {
+  const saveEditPopular = async () => {
     if (!editingPopId || !editPopForm.title.trim()) return;
-    portalConfigService.updatePopularService(editingPopId, {
+    if (!await saveChange(portalConfigService.updatePopularService(editingPopId, {
       title: editPopForm.title.trim(),
       subtitle: editPopForm.subtitle.trim(),
       eta: editPopForm.eta.trim(),
       categoryCode: editPopForm.categoryCode,
       presetText: editPopForm.presetText.trim(),
       imageUrl: editPopForm.imageUrl.trim(),
-    });
+    }))) return;
     setEditingPopId(null);
   };
 
   // Handlers: Items
-  const handleAddItem = (e: React.FormEvent) => {
+  const handleAddItem = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!newItemName.trim()) return;
-    portalConfigService.addDeliverableItem({
+    if (!await saveChange(portalConfigService.addDeliverableItem({
       categoryCode: newItemCat,
       name: newItemName.trim(),
       unit: newItemUnit.trim() || 'items',
       maxQty: Math.max(1, Number(newItemMaxQty) || 6),
       priceLabel: newItemPrice.trim() || undefined,
       isActive: true,
-    });
+    }))) return;
     setNewItemName('');
     setNewItemPrice('');
   };
@@ -275,23 +283,23 @@ export const PortalConfigPage: React.FC = () => {
     });
   };
 
-  const saveEditItem = () => {
+  const saveEditItem = async () => {
     if (!editingItemId || !editItemForm.name.trim()) return;
-    portalConfigService.updateDeliverableItem(editingItemId, {
+    if (!await saveChange(portalConfigService.updateDeliverableItem(editingItemId, {
       categoryCode: editItemForm.categoryCode,
       name: editItemForm.name.trim(),
       unit: editItemForm.unit.trim() || 'items',
       maxQty: Math.max(1, Number(editItemForm.maxQty) || 6),
       priceLabel: editItemForm.priceLabel.trim() || undefined,
-    });
+    }))) return;
     setEditingItemId(null);
   };
 
   // Handlers: FAQs
-  const handleAddFaq = (e: React.FormEvent) => {
+  const handleAddFaq = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!newFaqQ.trim() || !newFaqA.trim()) return;
-    portalConfigService.addFaq(newFaqQ, newFaqA);
+    if (!await saveChange(portalConfigService.addFaq(newFaqQ, newFaqA))) return;
     setNewFaqQ('');
     setNewFaqA('');
   };
@@ -302,17 +310,17 @@ export const PortalConfigPage: React.FC = () => {
     setEditFaqA(faq.answer);
   };
 
-  const saveEditFaq = () => {
+  const saveEditFaq = async () => {
     if (!editingFaqId || !editFaqQ.trim() || !editFaqA.trim()) return;
-    portalConfigService.updateFaq(editingFaqId, { question: editFaqQ.trim(), answer: editFaqA.trim() });
+    if (!await saveChange(portalConfigService.updateFaq(editingFaqId, { question: editFaqQ.trim(), answer: editFaqA.trim() }))) return;
     setEditingFaqId(null);
   };
 
   // Handlers: Providers
-  const handleAddProvider = (e: React.FormEvent) => {
+  const handleAddProvider = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!newProvName.trim() || !newProvPhone.trim()) return;
-    portalConfigService.addProvider({
+    if (!await saveChange(portalConfigService.addProvider({
       name: newProvName.trim(),
       category: newProvCat.trim() || 'Local Delivery',
       phone: newProvPhone.trim(),
@@ -321,7 +329,7 @@ export const PortalConfigPage: React.FC = () => {
       description: newProvDesc.trim() || 'Fast delivery directly to guest apartments.',
       itemsOffered: [],
       isActive: true,
-    });
+    }))) return;
     setNewProvName('');
     setNewProvCat('Mini Market & Shop');
     setNewProvPhone('');
@@ -341,30 +349,30 @@ export const PortalConfigPage: React.FC = () => {
     });
   };
 
-  const saveEditProvider = () => {
+  const saveEditProvider = async () => {
     if (!editingProvId || !editProvForm.name.trim() || !editProvForm.phone.trim()) return;
-    portalConfigService.updateProvider(editingProvId, {
+    if (!await saveChange(portalConfigService.updateProvider(editingProvId, {
       name: editProvForm.name.trim(),
       category: editProvForm.category.trim() || 'Local Delivery',
       phone: editProvForm.phone.trim(),
       whatsapp: editProvForm.whatsapp.trim() || undefined,
       hours: editProvForm.hours.trim() || 'Open Daily',
       description: editProvForm.description.trim(),
-    });
+    }))) return;
     setEditingProvId(null);
   };
 
   // Handlers: Presets
-  const handleAddPreset = (e: React.FormEvent) => {
+  const handleAddPreset = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!newPresetLabel.trim()) return;
-    portalConfigService.addPreset(presetCat, newPresetLabel);
+    if (!await saveChange(portalConfigService.addPreset(presetCat, newPresetLabel))) return;
     setNewPresetLabel('');
   };
 
-  const saveEditPreset = () => {
+  const saveEditPreset = async () => {
     if (!editingPresetId || !editPresetLabel.trim()) return;
-    portalConfigService.updatePreset(editingPresetId, { label: editPresetLabel.trim() });
+    if (!await saveChange(portalConfigService.updatePreset(editingPresetId, { label: editPresetLabel.trim() }))) return;
     setEditingPresetId(null);
     setEditPresetLabel('');
   };
@@ -394,11 +402,11 @@ export const PortalConfigPage: React.FC = () => {
             <span>Guest Portal Content & Data</span>
           </h1>
           <p className="text-xs text-slate-500 mt-1">
-            Control 100% of Guest Portal content — every edit saves live to Supabase and pushes immediately to guest devices
+            Edit guest portal content. Changes are published after the database confirms the save.
           </p>
         </div>
 
-        <Button
+        {isDemoMode && <Button
           size="sm"
           variant="outline"
           className="text-xs gap-1.5 rounded-full self-start sm:self-auto"
@@ -410,15 +418,15 @@ export const PortalConfigPage: React.FC = () => {
         >
           <RotateCcw className="h-3.5 w-3.5" />
           <span>Reset Defaults</span>
-        </Button>
+        </Button>}
       </div>
 
       {/* Wi-Fi Credentials shown directly on Guest Portal */}
       <Card className="p-4 bg-white">
         <form
-          onSubmit={e => {
+          onSubmit={async e => {
             e.preventDefault();
-            portalConfigService.updateWifi({ networkName: wifiNetwork.trim(), password: wifiPassword.trim() });
+            if (!await saveChange(portalConfigService.updateWifi({ networkName: wifiNetwork.trim(), password: wifiPassword.trim() }))) return;
             setWifiSaved(true);
             setTimeout(() => setWifiSaved(false), 2000);
           }}
@@ -624,7 +632,7 @@ export const PortalConfigPage: React.FC = () => {
                         variant="ghost"
                         className="h-7 px-2"
                         onClick={() =>
-                          portalConfigService.updateCategoryOverride(cat.code, { isActive: !cat.isActive })
+                          void saveChange(portalConfigService.updateCategoryOverride(cat.code, { isActive: !cat.isActive }))
                         }
                         title={cat.isActive ? 'Hide category from Guest Portal' : 'Show category on Guest Portal'}
                       >
@@ -782,7 +790,7 @@ export const PortalConfigPage: React.FC = () => {
                         size="sm"
                         variant="ghost"
                         className="h-7 px-2"
-                        onClick={() => portalConfigService.updatePopularService(card.id, { isActive: !card.isActive })}
+                        onClick={() => void saveChange(portalConfigService.updatePopularService(card.id, { isActive: !card.isActive }))}
                       >
                         {card.isActive ? <Eye className="h-3.5 w-3.5 text-emerald-600" /> : <EyeOff className="h-3.5 w-3.5 text-slate-400" />}
                       </Button>
@@ -793,7 +801,7 @@ export const PortalConfigPage: React.FC = () => {
                         size="sm"
                         variant="ghost"
                         className="h-7 px-2 text-rose-600 hover:bg-rose-50"
-                        onClick={() => portalConfigService.deletePopularService(card.id)}
+                        onClick={() => void saveChange(portalConfigService.deletePopularService(card.id))}
                       >
                         <Trash2 className="h-3.5 w-3.5" />
                       </Button>
@@ -958,9 +966,9 @@ export const PortalConfigPage: React.FC = () => {
                           variant="ghost"
                           className="h-7 px-2 text-xs"
                           onClick={() =>
-                            portalConfigService.updateDeliverableItem(item.id, {
+                            void saveChange(portalConfigService.updateDeliverableItem(item.id, {
                               isActive: item.isActive === false,
-                            })
+                            }))
                           }
                           title={item.isActive === false ? 'Show on Guest Portal' : 'Hide from Guest Portal'}
                         >
@@ -979,7 +987,7 @@ export const PortalConfigPage: React.FC = () => {
                           size="sm"
                           variant="ghost"
                           className="h-7 px-2 text-rose-600 hover:bg-rose-50"
-                          onClick={() => portalConfigService.deleteDeliverableItem(item.id)}
+                          onClick={() => void saveChange(portalConfigService.deleteDeliverableItem(item.id))}
                           title="Delete Item"
                         >
                           <Trash2 className="h-3.5 w-3.5" />
@@ -1052,7 +1060,7 @@ export const PortalConfigPage: React.FC = () => {
                         size="sm"
                         variant="ghost"
                         className="h-8 px-2"
-                        onClick={() => portalConfigService.updateFaq(faq.id, { isActive: !faq.isActive })}
+                        onClick={() => void saveChange(portalConfigService.updateFaq(faq.id, { isActive: !faq.isActive }))}
                       >
                         {faq.isActive ? <Eye className="h-3.5 w-3.5 text-emerald-600" /> : <EyeOff className="h-3.5 w-3.5 text-slate-400" />}
                       </Button>
@@ -1063,7 +1071,7 @@ export const PortalConfigPage: React.FC = () => {
                         size="sm"
                         variant="ghost"
                         className="h-8 px-2 text-rose-600 hover:bg-rose-50"
-                        onClick={() => portalConfigService.deleteFaq(faq.id)}
+                        onClick={() => void saveChange(portalConfigService.deleteFaq(faq.id))}
                       >
                         <Trash2 className="h-3.5 w-3.5" />
                       </Button>
@@ -1194,7 +1202,7 @@ export const PortalConfigPage: React.FC = () => {
                           size="sm"
                           variant="ghost"
                           className="h-7 px-2"
-                          onClick={() => portalConfigService.updateProvider(p.id, { isActive: !p.isActive })}
+                          onClick={() => void saveChange(portalConfigService.updateProvider(p.id, { isActive: !p.isActive }))}
                           title={p.isActive ? 'Hide from Guest Portal' : 'Show on Guest Portal'}
                         >
                           {p.isActive ? <Eye className="h-3.5 w-3.5 text-emerald-600" /> : <EyeOff className="h-3.5 w-3.5 text-slate-400" />}
@@ -1212,7 +1220,7 @@ export const PortalConfigPage: React.FC = () => {
                           size="sm"
                           variant="ghost"
                           className="h-7 px-2 text-rose-600 hover:bg-rose-50"
-                          onClick={() => portalConfigService.deleteProvider(p.id)}
+                          onClick={() => void saveChange(portalConfigService.deleteProvider(p.id))}
                           title="Delete Contact"
                         >
                           <Trash2 className="h-3.5 w-3.5" />
@@ -1302,7 +1310,7 @@ export const PortalConfigPage: React.FC = () => {
                         <div className="flex items-center gap-1 shrink-0">
                           <button
                             type="button"
-                            onClick={() => portalConfigService.updatePreset(pre.id, { isActive: !pre.isActive })}
+                            onClick={() => void saveChange(portalConfigService.updatePreset(pre.id, { isActive: !pre.isActive }))}
                             className="p-1.5 rounded-lg hover:bg-slate-100"
                             title={pre.isActive ? 'Hide preset' : 'Show preset'}
                           >
@@ -1325,7 +1333,7 @@ export const PortalConfigPage: React.FC = () => {
                           </button>
                           <button
                             type="button"
-                            onClick={() => portalConfigService.deletePreset(pre.id)}
+                            onClick={() => void saveChange(portalConfigService.deletePreset(pre.id))}
                             className="p-1.5 rounded-lg hover:bg-rose-50 text-rose-600"
                             title="Delete preset"
                           >

@@ -1,3 +1,4 @@
+import { isDemoMode } from '@/lib/supabase';
 import React, { useState, useEffect, useCallback } from 'react';
 import { BUILDING_INFO, mockPMSAdapter } from '@/features/pms/mockAdapter';
 import { portalConfigService, ContactAndBuildingConfig } from '@/features/config/portalConfigService';
@@ -86,8 +87,8 @@ export const ApartmentQRCodesPage: React.FC = () => {
         }
       }
 
-      const fallbackUrl = `${baseUrl}/portal?unit=${apt.unitNumber}`;
-      const qrDataUrl = await generateQRCodeDataUrl(fallbackUrl);
+      const fallbackUrl = isDemoMode ? `${baseUrl}/portal?unit=${apt.unitNumber}` : '';
+      const qrDataUrl = fallbackUrl ? await generateQRCodeDataUrl(fallbackUrl) : '';
       return {
         apartment: apt,
         reservationId: res?.id || `UNIT-${apt.unitNumber}`,
@@ -147,7 +148,8 @@ export const ApartmentQRCodesPage: React.FC = () => {
   const handleSaveStay = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!editingUnit) return;
-    mockPMSAdapter.updateApartmentStay(editingUnit, {
+    try {
+      await mockPMSAdapter.updateApartmentStay(editingUnit, {
       apartmentName: editForm.apartmentName,
       guestName: editForm.guestName,
       guestPhone: editForm.guestPhone,
@@ -156,6 +158,10 @@ export const ApartmentQRCodesPage: React.FC = () => {
       checkInDate: new Date(`${editForm.checkInDate}T12:00:00Z`).toISOString(),
       checkOutDate: new Date(`${editForm.checkOutDate}T12:00:00Z`).toISOString(),
     });
+    } catch (error) {
+      window.alert(error instanceof Error ? error.message : 'Apartment update failed.');
+      return;
+    }
     setEditingUnit(null);
   };
 
@@ -169,6 +175,7 @@ export const ApartmentQRCodesPage: React.FC = () => {
     if (!apt) return;
 
     const existing = cards.find(c => c.apartment.unitNumber === unitNumber);
+    try {
     if (existing?.reservationId) {
       await tokenService.revokeAllForReservation(existing.reservationId, 'Manual QR rotation by staff');
     }
@@ -177,6 +184,10 @@ export const ApartmentQRCodesPage: React.FC = () => {
     setCards(prev =>
       prev.map(c => (c.apartment.unitNumber === unitNumber ? refreshed : c))
     );
+    } catch (error) {
+      setCards(prev => prev.map(c => c.apartment.unitNumber === unitNumber ? { ...c, loading: false, qrDataUrl: '', portalUrl: '' } : c));
+      window.alert(error instanceof Error ? error.message : 'Could not rotate QR pass.');
+    }
   };
 
   const handleCopy = (unitNumber: string, url: string) => {
@@ -405,6 +416,8 @@ export const ApartmentQRCodesPage: React.FC = () => {
                     <div className="h-36 w-36 flex items-center justify-center">
                       <RefreshCw className="h-5 w-5 animate-spin text-[#0F4C40]" />
                     </div>
+                  ) : !card.qrDataUrl ? (
+                    <div className="h-36 w-36 flex items-center justify-center text-center text-xs text-slate-500 p-3">No valid QR pass. Check in the guest or regenerate the pass.</div>
                   ) : (
                     <img
                       src={card.qrDataUrl}
@@ -424,6 +437,7 @@ export const ApartmentQRCodesPage: React.FC = () => {
                 <div className="grid grid-cols-4 gap-1.5 pt-0.5 print:hidden">
                   <button
                     type="button"
+                    disabled={!card.qrDataUrl}
                     onClick={() => handleDownload(card.apartment.unitNumber, card.qrDataUrl)}
                     className="flex flex-col items-center justify-center gap-0.5 rounded-xl bg-[#F2F7F5] hover:bg-[#0F4C40] text-[#0F4C40] hover:text-white ring-1 ring-[#0F4C40]/10 py-1.5 text-[10px] font-semibold active:scale-95 transition-all"
                     title="Download PNG"
@@ -434,6 +448,7 @@ export const ApartmentQRCodesPage: React.FC = () => {
 
                   <button
                     type="button"
+                    disabled={!card.portalUrl}
                     onClick={() => handleCopy(card.apartment.unitNumber, card.portalUrl)}
                     className="flex flex-col items-center justify-center gap-0.5 rounded-xl bg-[#F6F8FA] hover:bg-slate-200/70 text-slate-700 ring-1 ring-slate-900/[0.05] py-1.5 text-[10px] font-semibold active:scale-95 transition-all"
                     title="Copy Guest Link"
@@ -447,7 +462,7 @@ export const ApartmentQRCodesPage: React.FC = () => {
                   </button>
 
                   <a
-                    href={card.portalUrl}
+                    href={card.portalUrl || undefined}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="flex flex-col items-center justify-center gap-0.5 rounded-xl bg-[#F6F8FA] hover:bg-slate-200/70 text-slate-700 ring-1 ring-slate-900/[0.05] py-1.5 text-[10px] font-semibold active:scale-95 transition-all"
