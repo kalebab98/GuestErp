@@ -4,6 +4,8 @@ import { backendStatus } from '@/lib/backendStatus';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { HomePage } from './pages/HomePage';
 import { GuestPortalPage } from './features/guest/pages/GuestPortalPage';
+import { GuestMessagesPage } from './features/guest/pages/GuestMessagesPage';
+import { StaffMessagesPage } from './features/staff/pages/StaffMessagesPage';
 import { MyRequestsPage } from './features/guest/pages/MyRequestsPage';
 import { RequireStaff } from './components/layout/RequireStaff';
 import { StaffLayout } from './components/layout/StaffLayout';
@@ -39,11 +41,13 @@ export function App() {
         {/* Guest Mobile Portal Routes */}
         <Route path="/portal" element={<GuestPortalPage />} />
         <Route path="/portal/requests" element={<MyRequestsPage />} />
+        <Route path="/portal/messages" element={<GuestMessagesPage />} />
 
         {/* Staff Management Dashboard Routes */}
         <Route path="/staff" element={<RequireStaff><StaffLayout /></RequireStaff>}>
           <Route index element={<OverviewPage />} />
           <Route path="requests" element={<AllRequestsPage />} />
+          <Route path="messages" element={<StaffMessagesPage />} />
           <Route path="maintenance" element={<MaintenancePage />} />
           <Route path="housekeeping" element={<HousekeepingPage />} />
           <Route path="health" element={<GuestHealthPage />} />

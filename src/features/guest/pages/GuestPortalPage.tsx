@@ -2,7 +2,8 @@ import { isDemoMode } from '@/lib/supabase';
 import React, { useState, useEffect, useMemo } from 'react';
 import { useSearchParams, useNavigate } from 'react-router-dom';
 import { tokenService } from '@/lib/tokenService';
-import { deriveStayAccessToken, normalizeApartmentUnit } from '@/lib/apartmentAccess';
+import { stayMessagingService, StayMessage } from '@/features/messaging/stayMessagingService';
+import { exchangeStayAccessCode, normalizeApartmentUnit } from '@/lib/apartmentAccess';
 import { requestService } from '@/features/requests/requestService';
 import {
   portalConfigService,
@@ -66,6 +67,7 @@ export const GuestPortalPage: React.FC = () => {
 
   const [categories, setCategories] = useState<Category[]>([]);
   const [myRequests, setMyRequests] = useState<GuestRequest[]>([]);
+  const [latestDeskMessage,setLatestDeskMessage] = useState<StayMessage|null>(null);
   const [faqs, setFaqs] = useState<FAQItem[]>([]);
   const [providers, setProviders] = useState<LocalServiceProvider[]>([]);
   const [popularServices, setPopularServices] = useState<PopularServiceConfig[]>(
@@ -177,7 +179,7 @@ export const GuestPortalPage: React.FC = () => {
     setUnlocking(true);
     setAuthError(null);
     try {
-      const token = await deriveStayAccessToken(accessUnit, stayAccessCode);
+      const token = await exchangeStayAccessCode(accessUnit, stayAccessCode);
       const verified = await validateStay(token, accessUnit);
       await rememberStay(token, verified, Boolean(tokenParam));
       setSession(verified);
@@ -231,6 +233,21 @@ export const GuestPortalPage: React.FC = () => {
       unsubCfg();
     };
   }, [session]);
+
+  useEffect(() => {
+    setLatestDeskMessage(null);
+    if (!session) return;
+    let active=true;
+    async function loadLatest() {
+      try {
+        const messages=await stayMessagingService.guestMessages(session!);
+        if(active)setLatestDeskMessage([...messages].reverse().find(m=>m.author_type==='staff')||null);
+      } catch { if(active)setLatestDeskMessage(null); }
+    }
+    void loadLatest();
+    const timer=window.setInterval(()=>{if(!document.hidden)void loadLatest();},12000);
+    return()=>{active=false;window.clearInterval(timer);};
+  },[session]);
 
   const filteredCategories = useMemo(() => {
     if (!searchQuery.trim()) return categories;
@@ -370,17 +387,17 @@ export const GuestPortalPage: React.FC = () => {
                 {accessUnit ? `Welcome to Apartment ${accessUnit}` : 'GuestCare access'}
               </h2>
               <p className="text-sm text-slate-600 leading-relaxed">
-                {accessUnit ? 'Enter the stay access code from reception to open your private guest portal.' : 'Scan the permanent QR label inside your apartment.'}
+                {accessUnit ? 'Enter the four-digit stay code from reception to open your private guest portal.' : 'Scan the permanent QR label inside your apartment.'}
               </p>
             </div>
             {accessUnit && (
               <form className="space-y-3 text-left" onSubmit={unlockStay}>
                 <label htmlFor="stay-access-code" className="block text-sm font-semibold text-slate-700">Stay access code</label>
-                <input id="stay-access-code" value={stayAccessCode} onChange={e => setStayAccessCode(e.target.value.toUpperCase())}
-                  autoComplete="one-time-code" autoCapitalize="characters" spellCheck={false} maxLength={22} required
-                  placeholder="XXXX-XXXX-XXXX" className="w-full rounded-xl border border-slate-300 px-3 py-3 text-center font-mono text-base tracking-wider focus:outline-none focus:ring-2 focus:ring-teal-600" />
+                <input id="stay-access-code" value={stayAccessCode} onChange={e => setStayAccessCode(e.target.value.replace(/[^0-9]/g, '').slice(0,4))}
+                  autoComplete="one-time-code" inputMode="numeric" pattern="[0-9]{4}" spellCheck={false} maxLength={4} required
+                  placeholder="0000" className="w-full rounded-xl border border-slate-300 px-3 py-3 text-center font-mono text-base tracking-wider focus:outline-none focus:ring-2 focus:ring-teal-600" />
                 {authError && <p role="alert" className="rounded-lg bg-rose-50 p-2.5 text-sm text-rose-700">{authError}</p>}
-                <Button type="submit" className="w-full rounded-xl" loading={unlocking}>Unlock Guest Portal</Button>
+                <Button type="submit" className="w-full rounded-xl" loading={unlocking} disabled={stayAccessCode.length!==4}>Unlock Guest Portal</Button>
               </form>
             )}
             {!accessUnit && authError && <p role="alert" className="text-sm text-rose-700">{authError}</p>}
@@ -445,6 +462,7 @@ export const GuestPortalPage: React.FC = () => {
               )}
             </button>
 
+            <button type="button" onClick={() => navigate('/portal/messages')} className="inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 lg:px-5 lg:py-2.5 text-xs lg:text-sm font-semibold text-slate-600 hover:bg-[#F2F7F5] hover:text-[#0F4C40]"><MessageCircle className="h-4 w-4"/> Messages</button>
             <button
               type="button"
               onClick={() => setFeedbackOpen(true)}
@@ -669,6 +687,7 @@ export const GuestPortalPage: React.FC = () => {
 
             {/* One-Tap Native Quick Actions Pill Rail */}
             <div className="no-scrollbar flex lg:hidden items-center gap-2 overflow-x-auto -mx-4 px-4 sm:mx-0 sm:px-0 py-0.5">
+              <button type="button" onClick={()=>navigate('/portal/messages')} className="shrink-0 inline-flex items-center gap-1.5 rounded-full bg-[#ECF5F2] ring-1 ring-[#0F4C40]/15 px-3.5 h-9 text-xs font-semibold text-[#0F4C40]"><MessageCircle className="h-3.5 w-3.5"/> Message desk</button>
               {providers.length > 0 && <button
                 type="button"
                 onClick={() => setDirectoryOpen(true)}
@@ -751,6 +770,8 @@ export const GuestPortalPage: React.FC = () => {
             </Button>
           </div>
         )}
+
+        {latestDeskMessage && !searchQuery && <button type="button" onClick={()=>navigate('/portal/messages')} className="order-3 lg:hidden rounded-2xl bg-white border border-emerald-200 p-3.5 text-left flex items-center gap-3"><MessageCircle className="h-5 w-5 text-[#0F4C40] shrink-0"/><div className="min-w-0 flex-1"><p className="text-xs font-semibold text-[#0F4C40]">Latest front-desk message</p><p className="truncate text-sm text-slate-600">{latestDeskMessage.content}</p></div><ArrowRight className="h-4 w-4 text-[#0F4C40] shrink-0"/></button>}
 
         {/* Active In-Progress Banner */}
         {(activeRequests.length > 0 || latestStaffReply) && resolvedPendingConfirmation.length === 0 && !searchQuery && (
@@ -897,6 +918,8 @@ export const GuestPortalPage: React.FC = () => {
                   <span className="mt-2 inline-flex items-center gap-1 text-xs font-medium text-[#0F4C40]">Open conversation <ArrowRight className="h-3 w-3" /></span>
                 </button>
               )}
+              {latestDeskMessage && <button type="button" onClick={()=>navigate('/portal/messages')} className="block w-full text-left rounded-xl bg-[#F1F7F4] hover:bg-[#E4F1EA] px-3 py-3 mb-3"><span className="block text-xs font-semibold text-[#0F4C40]">Latest front-desk message</span><span className="block text-sm text-slate-800 mt-1 line-clamp-2 break-words">{latestDeskMessage.content}</span></button>}
+              <button type="button" onClick={() => navigate('/portal/messages')} className="flex w-full items-center justify-between gap-2 rounded-xl bg-[#ECF5F2] hover:bg-[#DEF0E9] text-[#0F4C40] px-4 py-3 text-sm font-semibold mb-2"><span className="flex items-center gap-2"><MessageCircle className="h-4 w-4"/> Message front desk</span><ArrowRight className="h-4 w-4"/></button>
               <button type="button" onClick={() => navigate('/portal/requests')} className="flex w-full items-center justify-between gap-2 rounded-xl bg-[#0F4C40] hover:bg-[#0B3B31] text-white px-4 py-3 text-sm font-semibold transition-colors">
                 <span>View my requests</span><ArrowRight className="h-4 w-4" />
               </button>
@@ -1053,6 +1076,7 @@ export const GuestPortalPage: React.FC = () => {
         activeRequestCount={activeRequests.length}
         onNavigateHome={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
         onNavigateRequests={() => navigate('/portal/requests')}
+        onNavigateMessages={() => navigate('/portal/messages')}
         onOpenFeedback={() => setFeedbackOpen(true)}
         onOpenContact={() => {
           window.location.href = `tel:${contact.frontDeskPhone.replace(/\s+/g, '')}`;

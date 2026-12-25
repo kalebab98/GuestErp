@@ -8,6 +8,7 @@ import { PortalSession, GuestRequest } from '@/types/guestcare';
 import { StatusBadge, PriorityBadge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
 import { RequestTimeline } from '../components/RequestTimeline';
+import { RequestPhoto } from '../components/RequestPhoto';
 import { ConfirmResolutionModal } from '../components/ConfirmResolutionModal';
 import { PrivateFeedbackModal } from '../components/PrivateFeedbackModal';
 import { GuestBottomNav } from '../components/GuestBottomNav';
@@ -23,6 +24,7 @@ import {
   Plus,
   Inbox,
   RefreshCw,
+  MessageCircle,
 } from 'lucide-react';
 import { formatDate, formatTimeAgo } from '@/lib/utils';
 
@@ -215,7 +217,8 @@ export const MyRequestsPage: React.FC = () => {
             </p>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
+          <Button variant="secondary" onClick={()=>navigate('/portal/messages')}><MessageCircle className="h-4 w-4"/> Message desk</Button>
           <Button variant="outline" size="md" loading={refreshing} onClick={refreshRequests}>
             <RefreshCw className="h-4 w-4" /> Refresh
           </Button>
@@ -400,22 +403,7 @@ export const MyRequestsPage: React.FC = () => {
                             Attached Photos ({req.attachments.length})
                           </p>
                           <div className="flex flex-wrap gap-2">
-                            {req.attachments.map((att, idx) => (
-                              <div
-                                key={idx}
-                                className="h-16 w-16 rounded-xl overflow-hidden ring-1 ring-slate-900/[0.08] bg-white"
-                              >
-                                <img
-                                  src={
-                                    att.filePath.startsWith('http') || att.filePath.startsWith('data:')
-                                      ? att.filePath
-                                      : 'https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=200&q=80'
-                                  }
-                                  alt={att.fileName}
-                                  className="h-full w-full object-cover"
-                                />
-                              </div>
-                            ))}
+                            {req.attachments.map(att=><RequestPhoto key={att.id} attachment={att}/>) }
                           </div>
                         </div>
                       )}
@@ -531,6 +519,7 @@ export const MyRequestsPage: React.FC = () => {
         activeRequestCount={activeCount}
         onNavigateHome={() => navigate('/portal')}
         onNavigateRequests={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+        onNavigateMessages={() => navigate('/portal/messages')}
         onOpenFeedback={() => setFeedbackOpen(true)}
         onOpenContact={() => {
           const phone = portalConfigService.getContact().frontDeskPhone;

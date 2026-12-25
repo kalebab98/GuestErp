@@ -35,6 +35,7 @@ export const SimpleServiceModal: React.FC<SimpleServiceModalProps> = ({
   const [note, setNote] = useState('');
   const [isUrgent, setIsUrgent] = useState(false);
   const [attachments, setAttachments] = useState<UploadedFile[]>([]);
+  const [photoProcessing,setPhotoProcessing] = useState(false);
   const [providers, setProviders] = useState<LocalServiceProvider[]>([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -89,6 +90,7 @@ export const SimpleServiceModal: React.FC<SimpleServiceModalProps> = ({
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if(photoProcessing||loading)return;
 
     const requestedItems: RequestedItemPayload[] = selectedItems.map(i => ({
       name: i.name,
@@ -136,7 +138,7 @@ export const SimpleServiceModal: React.FC<SimpleServiceModalProps> = ({
   return (
     <Modal
       isOpen={isOpen}
-      onClose={onClose}
+      onClose={()=>{if(!photoProcessing&&!loading)onClose();}}
       title={category.shortName || category.name}
       description={`Estimated response: ~${category.slaMinutes} min`}
       size="md"
@@ -346,9 +348,7 @@ export const SimpleServiceModal: React.FC<SimpleServiceModalProps> = ({
         )}
 
         {/* Compact Photo Attachment */}
-        {(category.code === 'maintenance' || category.code === 'other' || category.code === 'comfort') && (
-          <PhotoUploader files={attachments} onFilesChange={setAttachments} maxFiles={2} />
-        )}
+        <PhotoUploader files={attachments} onFilesChange={setAttachments} maxFiles={2} disabled={loading} onProcessingChange={setPhotoProcessing} />
 
         {/* Urgent Toggle (Maintenance only) */}
         {category.code === 'maintenance' && (
@@ -372,12 +372,13 @@ export const SimpleServiceModal: React.FC<SimpleServiceModalProps> = ({
 
         {/* Submit Footer */}
         <div className="flex items-center justify-end gap-2 pt-3 border-t border-slate-100">
-          <Button type="button" variant="ghost" onClick={onClose} disabled={loading} className="rounded-full text-xs">
+          <Button type="button" variant="ghost" onClick={onClose} disabled={loading||photoProcessing} className="rounded-full text-xs">
             Cancel
           </Button>
           <Button
             type="submit"
             loading={loading}
+            disabled={photoProcessing}
             className="bg-[#0F4C40] hover:bg-[#0B3B31] text-white rounded-full px-5 text-xs font-semibold shadow-[0_2px_10px_-2px_rgba(15,76,64,0.4)]"
           >
             Send Request

@@ -1,125 +1,70 @@
-import React, { useRef } from 'react';
-import { Camera, X } from 'lucide-react';
-import { isDemoMode } from '@/lib/supabase';
-import { uploadAttachmentToSupabase } from '@/lib/supabaseSync';
+import React,{useRef,useState} from 'react';
+import {Camera,X,ImagePlus} from 'lucide-react';
 
 export interface UploadedFile {
-  fileName: string;
-  filePath: string;
-  fileSize: number;
-  mimeType: string;
-  previewUrl: string;
+  fileName:string;
+  filePath:string;
+  fileSize:number;
+  mimeType:string;
+  previewUrl:string;
 }
 
-interface PhotoUploaderProps {
-  files: UploadedFile[];
-  onFilesChange: (files: UploadedFile[]) => void;
-  maxFiles?: number;
+async function compressPhoto(file:File):Promise<UploadedFile>{
+  if(!file.type.startsWith('image/'))throw new Error('Choose an image file.');
+  if(file.size>20*1024*1024)throw new Error('Choose an image under 20 MB.');
+  const url=URL.createObjectURL(file);
+  try{
+    const img=await new Promise<HTMLImageElement>((resolve,reject)=>{
+      const photo=new Image();photo.onload=()=>resolve(photo);photo.onerror=()=>reject(new Error('Could not read this image. Choose a JPG or PNG.'));photo.src=url;
+    });
+    const canvas=document.createElement('canvas');
+    const ctx=canvas.getContext('2d');
+    if(!ctx)throw new Error('Photo processing is unavailable in this browser.');
+    for(const max of [1200,950,720,540]){
+      const ratio=Math.min(1,max/Math.max(img.naturalWidth,img.naturalHeight));
+      canvas.width=Math.max(1,Math.round(img.naturalWidth*ratio));canvas.height=Math.max(1,Math.round(img.naturalHeight*ratio));
+      ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.drawImage(img,0,0,canvas.width,canvas.height);
+      for(const quality of [0.85,0.7,0.55,0.4]){
+        const data=canvas.toDataURL('image/jpeg',quality);
+        const size=Math.ceil((data.length-23)*3/4);
+        if(data.startsWith('data:image/jpeg;base64,')&&size<=295000){
+          return {fileName:file.name.replace(/\.[^.]+$/,'')+'.jpg',filePath:data,fileSize:size,mimeType:'image/jpeg',previewUrl:data};
+        }
+      }
+    }
+    throw new Error('This photo is too large to compress. Try a smaller image.');
+  }finally{URL.revokeObjectURL(url);}
 }
-
-export const PhotoUploader: React.FC<PhotoUploaderProps> = ({
-  files,
-  onFilesChange,
-  maxFiles = 3,
-}) => {
-  const fileInputRef = useRef<HTMLInputElement>(null);
-
-  const handleFileSelect = async (e: React.ChangeEvent<HTMLInputElement>) => {
-    const selected = e.target.files;
-    if (!selected) return;
-
-    const newFiles: UploadedFile[] = [...files];
-
-    for (const file of Array.from(selected)) {
-      if (newFiles.length >= maxFiles) break;
-
-      if (file.size > 10 * 1024 * 1024) {
-        alert(`File ${file.name} exceeds 10MB size limit.`);
-        continue;
+interface PhotoUploaderProps {files:UploadedFile[];onFilesChange:(files:UploadedFile[])=>void;maxFiles?:number;disabled?:boolean;onProcessingChange?:(processing:boolean)=>void;}
+export const PhotoUploader:React.FC<PhotoUploaderProps>=({files,onFilesChange,maxFiles=2,disabled,onProcessingChange})=>{
+  const input=useRef<HTMLInputElement>(null);
+  const camera=useRef<HTMLInputElement>(null);
+  const [processing,setProcessing]=useState(false);
+  const [error,setError]=useState('');
+  async function select(e:React.ChangeEvent<HTMLInputElement>){
+    const selected=Array.from(e.target.files||[]);
+    e.target.value='';
+    if(!selected.length||processing||disabled)return;
+    setProcessing(true);onProcessingChange?.(true);setError('');
+    const next=[...files];
+    try{
+      for(const file of selected.slice(0,maxFiles-files.length)){
+        try{next.push(await compressPhoto(file));}catch(e){setError(e instanceof Error?e.message:'Could not process image.');}
       }
-
-      const previewUrl = URL.createObjectURL(file);
-      const uploadedPath = await uploadAttachmentToSupabase(file, 'requests');
-      if (!uploadedPath && !isDemoMode) {
-        URL.revokeObjectURL(previewUrl);
-        alert('Photo could not be uploaded. Please try again.');
-        continue;
-      }
-      newFiles.push({
-        fileName: file.name,
-        filePath: uploadedPath || `uploads/${Date.now()}-${file.name.replace(/\s+/g, '_')}`,
-        fileSize: file.size,
-        mimeType: file.type || 'image/jpeg',
-        previewUrl,
-      });
-    }
-
-    onFilesChange(newFiles);
-
-    if (fileInputRef.current) {
-      fileInputRef.current.value = '';
-    }
-  };
-
-  const handleRemove = (index: number) => {
-    const updated = files.filter((_, i) => i !== index);
-    onFilesChange(updated);
-  };
-
-  if (!isDemoMode) return <p className="text-xs text-slate-500">Photo uploads are currently unavailable. Describe the issue in your request.</p>;
-
-  return (
-    <div className="space-y-2 text-left">
-      <label className="block text-sm font-medium text-slate-700">
-        Photos / Evidence (Optional)
-      </label>
-
-      {/* Preview thumbnails */}
-      {files.length > 0 && (
-        <div className="flex flex-wrap gap-2.5 mb-2">
-          {files.map((file, idx) => (
-            <div
-              key={idx}
-              className="relative h-20 w-20 rounded-lg overflow-hidden border border-slate-200 bg-slate-100 group shadow-sm"
-            >
-              <img
-                src={file.previewUrl}
-                alt={file.fileName}
-                className="h-full w-full object-cover"
-              />
-              <button
-                type="button"
-                onClick={() => handleRemove(idx)}
-                className="absolute top-1 right-1 rounded-full bg-slate-900/70 p-1 text-white hover:bg-rose-600 transition-colors"
-              >
-                <X className="h-3 w-3" />
-              </button>
-            </div>
-          ))}
-        </div>
-      )}
-
-      {files.length < maxFiles && (
-        <div>
-          <input
-            type="file"
-            ref={fileInputRef}
-            onChange={handleFileSelect}
-            accept="image/*"
-            capture="environment"
-            className="hidden"
-          />
-          <button
-            type="button"
-            onClick={() => fileInputRef.current?.click()}
-            className="flex w-full items-center justify-center gap-2 rounded-lg border-2 border-dashed border-slate-300 py-3.5 px-4 text-sm font-medium text-slate-600 hover:border-teal-600 hover:text-teal-700 hover:bg-teal-50/50 transition-colors"
-          >
-            <Camera className="h-4 w-4 text-slate-500" />
-            <span>Add photo or take picture ({files.length}/{maxFiles})</span>
-          </button>
-        </div>
-      )}
-    </div>
-  );
+      onFilesChange(next);
+    }finally{setProcessing(false);onProcessingChange?.(false);}
+  }
+  return <div className="space-y-2 text-left">
+    <label className="block text-sm font-semibold text-slate-700">Attach photos (optional)</label>
+    <p className="text-xs text-slate-500">Add up to {maxFiles} photos of the issue. Photos are compressed and visible only to your stay and authorized staff.</p>
+    {files.length>0&&<div className="flex flex-wrap gap-2.5">{files.map((file,i)=><div key={i} className="relative h-24 w-24 rounded-xl overflow-hidden border border-slate-200 bg-slate-100"><img src={file.previewUrl} alt={file.fileName} className="h-full w-full object-cover"/><button type="button" disabled={disabled||processing} aria-label={`Remove photo ${i+1}`} onClick={()=>onFilesChange(files.filter((_,j)=>j!==i))} className="absolute top-1 right-1 rounded-full bg-slate-900/80 p-1.5 text-white"><X className="w-3.5 h-3.5"/></button></div>)}</div>}
+    <input ref={input} type="file" accept="image/*" multiple aria-label="Attach request photos" onChange={select} className="sr-only" disabled={disabled||processing}/>
+    <input ref={camera} type="file" accept="image/*" capture="environment" aria-label="Take request photo" onChange={select} className="sr-only" disabled={disabled||processing}/>
+    {files.length<maxFiles&&<div className="grid grid-cols-2 gap-2">
+      <button type="button" disabled={disabled||processing} onClick={()=>input.current?.click()} className="flex items-center justify-center gap-2 rounded-xl border border-dashed border-slate-300 p-3 text-xs font-semibold text-[#0F4C40] hover:bg-[#ECF5F2] disabled:opacity-50"><ImagePlus className="h-4 w-4"/> Choose photos</button>
+      <button type="button" disabled={disabled||processing} onClick={()=>camera.current?.click()} className="flex items-center justify-center gap-2 rounded-xl border border-dashed border-slate-300 p-3 text-xs font-semibold text-[#0F4C40] hover:bg-[#ECF5F2] disabled:opacity-50"><Camera className="h-4 w-4"/> Take photo</button>
+    </div>}
+    {processing&&<p role="status" className="text-xs text-[#0F4C40]">Preparing photos…</p>}
+    {error&&<p role="alert" className="text-xs text-rose-700">{error}</p>}
+  </div>;
 };
-

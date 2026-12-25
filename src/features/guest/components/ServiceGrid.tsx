@@ -1,5 +1,6 @@
 import React from 'react';
 import { Category } from '@/types/guestcare';
+import { CategoryPicture } from './CategoryPicture';
 import {
   Wrench,
   Sparkles,
@@ -115,6 +116,7 @@ export const ServiceGrid: React.FC<ServiceGridProps> = ({
               onClick={() => onSelectCategory(cat)}
               className="porcelain-card group relative flex h-full flex-col justify-between gap-3 rounded-2xl border border-slate-200/75 hover:border-[#0F4C40]/30 p-3.5 sm:p-4 lg:p-5 lg:min-h-[146px] text-left hover:-translate-y-0.5 active:scale-[0.98]"
             >
+              <CategoryPicture src={cat.imageUrl} className="w-full h-24 sm:h-28 lg:h-32 object-cover rounded-xl bg-slate-100" />
               {/* Top Row: Tinted Icon Well + Subtle ETA Pill */}
               <div className="flex items-start justify-between gap-2 w-full">
                 <div

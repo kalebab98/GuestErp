@@ -118,7 +118,8 @@ export async function insertRequestToSupabase(req: GuestRequest, categoryCode: s
   });
   assertSuccess(error);
   if (!data) throw new Error('The request was not confirmed by the database.');
-  return { ...req, ticketNumber: data.ticket_number, createdAt: data.created_at, updatedAt: data.updated_at };
+  return { ...req, ticketNumber: data.ticket_number, createdAt: data.created_at, updatedAt: data.updated_at,
+    attachments:(data.attachments||[]).map((a:any)=>({id:a.id,requestId:a.request_id,fileName:a.file_name,filePath:a.file_path,fileSize:a.file_size,mimeType:a.mime_type,uploadedBy:a.uploaded_by,createdAt:a.created_at})) };
 }
 
 export async function updateRequestInSupabase(req: GuestRequest, expectedUpdatedAt: string): Promise<GuestRequest> {
@@ -240,7 +241,7 @@ export async function fetchLiveRequestsFromSupabase(): Promise<GuestRequest[] | 
       cmtRes = { data: data.comments };
       histRes = { data: data.history };
       catRes = { data: data.categories };
-      attRes = { data: [] };
+      attRes = { data: data.attachments || [] };
     } else {
       [reqRes, cmtRes, histRes, catRes, attRes] = await Promise.all([
         readAllRows('requests', 'created_at', false),

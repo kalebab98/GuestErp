@@ -187,7 +187,7 @@ export const ApartmentQRCodesPage: React.FC = () => {
       const qr = doc.createElement('img'); qr.alt = `Apartment ${card.apartment.unitNumber} QR`;
       const ready = new Promise<void>((resolve) => { qr.onload = () => resolve(); qr.onerror = () => resolve(); });
       qr.src = card.qrDataUrl;
-      const note = doc.createElement('p'); note.textContent = 'Scan for GuestCare services. Enter the access code provided by reception.';
+      const note = doc.createElement('p'); note.textContent = 'Scan for GuestCare services. Enter the four-digit code provided by reception.';
       item.append(title, qr, note); grid.appendChild(item);
       return ready;
     });
@@ -442,14 +442,14 @@ export const ApartmentQRCodesPage: React.FC = () => {
 
                 {isActive && (
                   <div className="print:hidden mb-3 rounded-xl border border-teal-100 bg-teal-50/50 px-3 py-2 text-center">
-                    <p className="text-[10px] font-semibold uppercase tracking-wide text-teal-800">Current stay access code</p>
+                    <p className="text-[10px] font-semibold uppercase tracking-wide text-teal-800">Current four-digit stay code</p>
                     {card.accessCode ? (
                       <button type="button" onClick={() => void navigator.clipboard.writeText(formatStayAccessCode(card.accessCode!))}
                         className="font-mono text-sm font-bold tracking-wider text-slate-900 mt-1" title="Copy stay access code" aria-label={`Copy stay access code for apartment ${card.apartment.unitNumber}`}>
                         {formatStayAccessCode(card.accessCode)}
                       </button>
                     ) : <p role="status" className="text-xs text-amber-800 mt-1">{card.accessError || 'Access code not available yet.'}</p>}
-                    <p className="text-[10px] text-slate-500 mt-1">Share privately at check-in. Do not print the code on the apartment label.</p>
+                    <p className="text-[10px] text-slate-500 mt-1">Share privately at check-in. Five wrong attempts lock the code; use Reset code to unlock.</p>
                   </div>
                 )}
                 {/* Action Buttons */}

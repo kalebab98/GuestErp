@@ -33,5 +33,7 @@ await db.exec("INSERT INTO auth.users(id) VALUES ('abcde000-0000-4000-8000-00000
 try { await db.exec(readFileSync(root+'/tests/production_readiness.sql','utf8')); } catch(e) { console.error('FAIL test',e.message,e.detail,e.where,e.code); process.exit(1); }
 console.log('PASS rollback-only guest isolation and persistence SQL test');
 try { await db.exec(readFileSync(root+'/tests/permanent_apartment_qr.sql','utf8')); } catch(e) { console.error('FAIL permanent QR test',e.message,e.detail,e.where,e.code); process.exit(1); }
-console.log('PASS permanent QR issuance, reuse, apartment isolation, rotation, checkout and replacement');
+console.log('PASS permanent QR issuance, reuse, apartment isolation, rotation, checkout, replacement, direct messaging and unread isolation');
+try { await db.exec(readFileSync(root+'/tests/short_codes_photo_attachments.sql','utf8')); } catch(e) { console.error('FAIL four-digit PIN and photo test',e.message,e.detail,e.where,e.code); process.exit(1); }
+console.log('PASS four-digit PIN issuance, attempt lockout, token rotation, private photo persistence and isolation');
 await db.close();

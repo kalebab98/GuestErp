@@ -1,11 +1,12 @@
 import React from 'react';
-import { Home, ClipboardList, MessageSquareHeart, PhoneCall } from 'lucide-react';
+import { Home, ClipboardList, MessageSquareHeart, PhoneCall, MessageCircle } from 'lucide-react';
 
 interface GuestBottomNavProps {
   activeTab: 'home' | 'requests';
   activeRequestCount?: number;
   onNavigateHome: () => void;
   onNavigateRequests: () => void;
+  onNavigateMessages: () => void;
   onOpenFeedback: () => void;
   onOpenContact: () => void;
 }
@@ -15,6 +16,7 @@ export const GuestBottomNav: React.FC<GuestBottomNavProps> = ({
   activeRequestCount = 0,
   onNavigateHome,
   onNavigateRequests,
+  onNavigateMessages,
   onOpenFeedback,
   onOpenContact,
 }) => {
@@ -24,7 +26,7 @@ export const GuestBottomNav: React.FC<GuestBottomNavProps> = ({
         aria-label="Guest Navigation"
         className="pointer-events-auto mx-auto max-w-md rounded-2xl bg-white/95 backdrop-blur-2xl ring-1 ring-slate-900/[0.08] shadow-[0_12px_32px_-8px_rgba(15,23,42,0.18),0_2px_6px_rgba(15,23,42,0.06)] p-1.5"
       >
-        <div className="grid grid-cols-4 gap-1">
+        <div className="grid grid-cols-5 gap-1">
           {/* Home */}
           <button
             type="button"
@@ -56,6 +58,10 @@ export const GuestBottomNav: React.FC<GuestBottomNavProps> = ({
                 {activeRequestCount}
               </span>
             )}
+          </button>
+
+          <button type="button" onClick={onNavigateMessages} className="flex flex-col items-center justify-center gap-0.5 rounded-xl py-1.5 px-1 text-[10px] font-semibold text-slate-500 hover:text-[#0F4C40] hover:bg-slate-100/70">
+            <MessageCircle className="h-[17px] w-[17px] stroke-[1.75]"/><span>Messages</span>
           </button>
 
           {/* Feedback */}

@@ -3,6 +3,7 @@ import { GuestRequest, Department, RequestStatus } from '@/types/guestcare';
 import { StatusBadge, PriorityBadge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
 import { Textarea } from '@/components/ui/Textarea';
+import { RequestPhoto } from '@/features/guest/components/RequestPhoto';
 import {
   X,
   User,
@@ -218,15 +219,7 @@ export const RequestDetailDrawer: React.FC<RequestDetailDrawerProps> = ({
                 <span>Attachments ({request.attachments.length})</span>
               </h3>
               <div className="flex flex-wrap gap-2.5">
-                {request.attachments.map((att, i) => (
-                  <div key={i} className="h-20 w-20 rounded-lg overflow-hidden border border-slate-200 bg-slate-100 shadow-2xs">
-                    <img
-                      src={att.filePath.startsWith('http') || att.filePath.startsWith('data:') ? att.filePath : 'https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=300&q=80'}
-                      alt={att.fileName}
-                      className="h-full w-full object-cover"
-                    />
-                  </div>
-                ))}
+                {request.attachments.map(att=><RequestPhoto key={att.id} attachment={att} staff />)}
               </div>
             </div>
           )}

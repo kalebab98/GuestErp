@@ -15,6 +15,8 @@ import {
   PresetServiceItem,
 } from '@/types/guestcare';
 import { Card } from '@/components/ui/Card';
+import { uploadCategoryImage, validateCategoryImageUrl } from '@/features/config/categoryImageService';
+import { CategoryPicture } from '@/features/guest/components/CategoryPicture';
 import { Button } from '@/components/ui/Button';
 import { Input } from '@/components/ui/Input';
 import { Textarea } from '@/components/ui/Textarea';
@@ -58,6 +60,11 @@ export const PortalConfigPage: React.FC = () => {
   const [brandingSaved, setBrandingSaved] = useState(false);
 
   const [categories, setCategories] = useState<Category[]>(requestService.getCategories(true));
+  const [categoryPhotoFile,setCategoryPhotoFile] = useState<File|null>(null);
+  const [categoryPhotoPreview,setCategoryPhotoPreview] = useState('');
+  const [savingCategory,setSavingCategory] = useState(false);
+  const [categoryPhotoError,setCategoryPhotoError] = useState('');
+  useEffect(()=>{if(!categoryPhotoFile){setCategoryPhotoPreview('');return;}const url=URL.createObjectURL(categoryPhotoFile);setCategoryPhotoPreview(url);return()=>URL.revokeObjectURL(url);},[categoryPhotoFile]);
   const [editingCatCode, setEditingCatCode] = useState<CategoryCode | null>(null);
   const [editCatForm, setEditCatForm] = useState({
     name: '',
@@ -65,6 +72,7 @@ export const PortalConfigPage: React.FC = () => {
     tagline: '',
     description: '',
     slaMinutes: 30,
+    imageUrl: '',
   });
 
   const [popularCards, setPopularCards] = useState<PopularServiceConfig[]>(
@@ -187,6 +195,7 @@ export const PortalConfigPage: React.FC = () => {
 
   // Handlers: Categories
   const startEditCategory = (cat: Category) => {
+    setCategoryPhotoFile(null);setCategoryPhotoError('');
     setEditingCatCode(cat.code);
     setEditCatForm({
       name: cat.name,
@@ -194,19 +203,26 @@ export const PortalConfigPage: React.FC = () => {
       tagline: cat.tagline || '',
       description: cat.description,
       slaMinutes: cat.slaMinutes,
+      imageUrl: cat.imageUrl || '',
     });
   };
 
   const saveEditCategory = async () => {
-    if (!editingCatCode || !editCatForm.name.trim()) return;
-    if (!await saveChange(portalConfigService.updateCategoryOverride(editingCatCode, {
-      name: editCatForm.name.trim(),
-      shortName: editCatForm.shortName.trim() || editCatForm.name.trim(),
-      tagline: editCatForm.tagline.trim(),
-      description: editCatForm.description.trim(),
-      slaMinutes: Math.max(5, Number(editCatForm.slaMinutes) || 30),
-    }))) return;
-    setEditingCatCode(null);
+    if (!editingCatCode || !editCatForm.name.trim() || savingCategory) return;
+    setSavingCategory(true);setCategoryPhotoError('');
+    try {
+      const imageUrl = categoryPhotoFile ? await uploadCategoryImage(editingCatCode,categoryPhotoFile) : validateCategoryImageUrl(editCatForm.imageUrl);
+      if (!await saveChange(portalConfigService.updateCategoryOverride(editingCatCode, {
+        name: editCatForm.name.trim(),
+        shortName: editCatForm.shortName.trim() || editCatForm.name.trim(),
+        tagline: editCatForm.tagline.trim(),
+        description: editCatForm.description.trim(),
+        slaMinutes: Math.max(5, Number(editCatForm.slaMinutes) || 30),
+        imageUrl,
+      }))) return;
+      setEditingCatCode(null);setCategoryPhotoFile(null);
+    } catch(e) {setCategoryPhotoError(e instanceof Error?e.message:'Could not save category photo.');}
+    finally{setSavingCategory(false);}
   };
 
   // Handlers: Popular Cards
@@ -603,11 +619,20 @@ export const PortalConfigPage: React.FC = () => {
                     value={editCatForm.slaMinutes}
                     onChange={e => setEditCatForm({ ...editCatForm, slaMinutes: Number(e.target.value) })}
                   />
+                  <div className="rounded-xl bg-slate-50 border border-slate-200 p-3 space-y-3">
+                    <label className="block text-sm font-semibold text-slate-800" htmlFor="category-photo">Category picture</label>
+                    <CategoryPicture src={categoryPhotoPreview || editCatForm.imageUrl} className="w-full h-36 object-cover rounded-xl"/>
+                    <input id="category-photo" type="file" accept="image/jpeg,image/png,image/webp" disabled={savingCategory} onChange={e=>{setCategoryPhotoFile(e.target.files?.[0]||null);setCategoryPhotoError('');}} className="block w-full text-xs text-slate-600 file:mr-3 file:rounded-lg file:border-0 file:bg-[#ECF5F2] file:px-3 file:py-2 file:font-semibold file:text-[#0F4C40]"/>
+                    <p className="text-xs text-slate-500">Upload a JPG, PNG or WebP (up to 2 MB), or enter an HTTPS image URL. This picture is public, so use service artwork only.</p>
+                    <Input label="Category image URL" value={editCatForm.imageUrl} disabled={savingCategory} placeholder="https://…" onChange={e=>{setEditCatForm({...editCatForm,imageUrl:e.target.value});setCategoryPhotoFile(null);setCategoryPhotoError('');}}/>
+                    <Button size="sm" variant="outline" disabled={savingCategory} onClick={()=>{setCategoryPhotoFile(null);setEditCatForm({...editCatForm,imageUrl:''});setCategoryPhotoError('');}}>Remove picture</Button>
+                    {categoryPhotoError&&<p role="alert" className="text-xs text-rose-700">{categoryPhotoError}</p>}
+                  </div>
                   <div className="flex items-center gap-2">
-                    <Button size="sm" onClick={saveEditCategory} className="text-xs gap-1">
+                    <Button size="sm" loading={savingCategory} onClick={saveEditCategory} className="text-xs gap-1">
                       <Check className="h-3.5 w-3.5" /> Save Category
                     </Button>
-                    <Button size="sm" variant="outline" onClick={() => setEditingCatCode(null)} className="text-xs gap-1">
+                    <Button size="sm" variant="outline" disabled={savingCategory} onClick={() => {setEditingCatCode(null);setCategoryPhotoFile(null);}} className="text-xs gap-1">
                       <X className="h-3.5 w-3.5" /> Cancel
                     </Button>
                   </div>
@@ -642,11 +667,12 @@ export const PortalConfigPage: React.FC = () => {
                           <EyeOff className="h-3.5 w-3.5 text-slate-400" />
                         )}
                       </Button>
-                      <Button size="sm" variant="ghost" className="h-7 px-2" onClick={() => startEditCategory(cat)}>
+                      <Button size="sm" variant="ghost" className="h-7 px-2" aria-label={'Edit category ' + (cat.shortName || cat.name)} disabled={savingCategory} onClick={() => startEditCategory(cat)}>
                         <Edit2 className="h-3.5 w-3.5 text-slate-600" />
                       </Button>
                     </div>
                   </div>
+                  <CategoryPicture src={cat.imageUrl} className="w-full h-28 object-cover rounded-xl"/>
                   <p className="text-xs text-slate-600">{cat.description}</p>
                 </>
               )}

@@ -84,6 +84,7 @@ export interface Category {
   displayOrder: number;
   isActive: boolean;
   tagline?: string;
+  imageUrl?: string;
   subcategories?: ServiceSubcategory[];
   presetItems?: PresetServiceItem[];
   commonIssues?: string[];

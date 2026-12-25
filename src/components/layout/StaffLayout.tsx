@@ -13,6 +13,7 @@ import {
   Sparkles,
   Activity,
   MessageSquareHeart,
+  MessageCircle,
   QrCode,
   BarChart3,
   Settings,
@@ -24,6 +25,7 @@ import {
   X,
   LogOut,
 } from 'lucide-react';
+import { stayMessagingService } from '@/features/messaging/stayMessagingService';
 import { formatTimeAgo } from '@/lib/utils';
 
 const NAV_GROUPS = [
@@ -32,6 +34,7 @@ const NAV_GROUPS = [
     items: [
       { to: '/staff', label: 'Overview', icon: LayoutDashboard, end: true },
       { to: '/staff/requests', label: 'All Requests', icon: Inbox },
+      { to: '/staff/messages', label: 'Guest Messages', icon: MessageCircle },
       { to: '/staff/maintenance', label: 'Maintenance', icon: Wrench },
       { to: '/staff/housekeeping', label: 'Housekeeping', icon: Sparkles },
     ],
@@ -59,6 +62,8 @@ const ALL_NAV_ITEMS = NAV_GROUPS.flatMap(g => g.items);
 export const StaffLayout: React.FC = () => {
   const location = useLocation();
   const navigate = useNavigate();
+  const [unreadMessages,setUnreadMessages] = useState(0);
+  useEffect(()=>{let active=true;const load=async()=>{try{const t=await stayMessagingService.staffThreads();if(active)setUnreadMessages(t.reduce((sum,x)=>sum+x.unread_count,0));}catch{/* inbox displays errors */}};void load();const timer=window.setInterval(()=>{if(!document.hidden)void load();},10000);return()=>{active=false;window.clearInterval(timer);};},[]);
   const [notifsOpen, setNotifsOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [notifications, setNotifications] = useState<NotificationItem[]>([]);
@@ -172,6 +177,7 @@ export const StaffLayout: React.FC = () => {
                   >
                     <Icon className="h-4 w-4 shrink-0 stroke-[1.7]" />
                     <span className="truncate">{item.label}</span>
+                    {item.to==='/staff/messages' && unreadMessages>0 && <span className="ml-auto text-[10px] font-bold rounded-full bg-rose-500 text-white px-2 py-0.5">{unreadMessages}</span>}
                   </NavLink>
                 );
               })}

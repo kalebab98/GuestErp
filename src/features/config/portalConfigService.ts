@@ -61,6 +61,7 @@ export interface PopularServiceConfig {
 }
 
 export interface CategoryOverride {
+  imageUrl?: string;
   name?: string;
   shortName?: string;
   tagline?: string;
