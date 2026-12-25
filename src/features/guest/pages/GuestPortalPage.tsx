@@ -332,11 +332,16 @@ export const GuestPortalPage: React.FC = () => {
     showToast('Feedback sent directly to management. Thank you!');
   };
 
-  const handleCopyWifi = () => {
-    navigator.clipboard.writeText(wifi.password);
-    setWifiCopied(true);
-    showToast(`Wi-Fi password copied (${wifi.networkName})`);
-    setTimeout(() => setWifiCopied(false), 2000);
+  const handleCopyWifi = async () => {
+    if (!wifi.password) return;
+    try {
+      await navigator.clipboard.writeText(wifi.password);
+      setWifiCopied(true);
+      showToast(`Wi-Fi password copied (${wifi.networkName})`);
+      setTimeout(() => setWifiCopied(false), 2000);
+    } catch {
+      window.alert('Could not copy automatically. Select and copy the password shown on screen.');
+    }
   };
 
   if (loading) {
@@ -394,19 +399,27 @@ export const GuestPortalPage: React.FC = () => {
   const activeRequests = myRequests.filter(r => !['closed', 'cancelled'].includes(r.status));
   const resolvedPendingConfirmation = myRequests.filter(r => r.status === 'resolved');
   const unitLabel = session.apartmentRef.split(' - ')[0];
+  const wifiAvailable = Boolean(wifi.networkName.trim());
+  const wifiCredentialsAvailable = wifiAvailable && Boolean(wifi.password);
+  const staffReplies = myRequests.flatMap(request =>
+    (request.comments || []).filter(comment => !comment.isInternal && comment.authorType === 'staff')
+      .map(comment => ({ ...comment, requestTitle: request.title }))
+  ).sort((a, b) => b.createdAt.localeCompare(a.createdAt));
+  const latestStaffReply = staffReplies[0];
+  const latestReplyPath = latestStaffReply ? `/portal/requests?request=${encodeURIComponent(latestStaffReply.requestId)}` : '/portal/requests';
 
   return (
     <div className="porcelain-canvas min-h-[100dvh] overflow-x-hidden text-slate-900 font-sans pb-28 md:pb-14 antialiased">
       {/* Frosted Porcelain Header Bar */}
       <header className="sticky top-0 z-30 border-b border-slate-200/65 bg-[#F6F8FA]/80 backdrop-blur-xl">
-        <div className="mx-auto flex max-w-5xl items-center justify-between px-4 sm:px-6 h-14 sm:h-16">
+        <div className="mx-auto flex max-w-[1320px] items-center justify-between px-4 sm:px-6 lg:px-10 h-14 sm:h-16 lg:h-[76px]">
           {/* Brand Lockup + Full Word + Live Apt Pill */}
           <div className="flex items-center gap-2.5">
             <span className="flex h-8 w-8 sm:h-9 sm:w-9 shrink-0 items-center justify-center rounded-xl bg-[#0F4C40] text-white font-bold text-[11px] tracking-wider shadow-[inset_0_1px_0_rgba(255,255,255,0.22),0_4px_12px_-4px_rgba(15,76,64,0.5)]">
               GC
             </span>
             <div className="text-left leading-tight">
-              <span className="block text-[14px] sm:text-[15px] font-bold tracking-[-0.02em] text-slate-900">
+              <span className="block text-[14px] sm:text-[15px] lg:text-lg font-bold tracking-[-0.02em] text-slate-900">
                 {branding.portalBrandName || 'GuestCare'}
               </span>
               <span className="inline-flex items-center gap-1 text-[11px] font-medium text-slate-500">
@@ -421,7 +434,7 @@ export const GuestPortalPage: React.FC = () => {
             <button
               type="button"
               onClick={() => navigate('/portal/requests')}
-              className="inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold text-slate-600 hover:bg-[#F2F7F5] hover:text-[#0F4C40] transition-colors"
+              className="inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 lg:px-5 lg:py-2.5 text-xs lg:text-sm font-semibold text-slate-600 hover:bg-[#F2F7F5] hover:text-[#0F4C40] transition-colors"
             >
               <ClipboardList className="h-3.5 w-3.5 text-[#0F4C40]" />
               <span>My Requests</span>
@@ -435,7 +448,7 @@ export const GuestPortalPage: React.FC = () => {
             <button
               type="button"
               onClick={() => setFeedbackOpen(true)}
-              className="inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold text-slate-600 hover:bg-rose-50/70 hover:text-rose-600 transition-colors"
+              className="inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 lg:px-5 lg:py-2.5 text-xs lg:text-sm font-semibold text-slate-600 hover:bg-rose-50/70 hover:text-rose-600 transition-colors"
             >
               <MessageSquareHeart className="h-3.5 w-3.5 text-rose-500" />
               <span>Feedback</span>
@@ -443,14 +456,14 @@ export const GuestPortalPage: React.FC = () => {
           </div>
 
           {/* Crisp Direct Call Front Desk Pill */}
-          <a
+          {contact.frontDeskPhone ? <a
             href={`tel:${contact.frontDeskPhone.replace(/\s+/g, '')}`}
             className="inline-flex items-center gap-1.5 rounded-full bg-white ring-1 ring-slate-900/[0.08] hover:ring-[#0F4C40]/35 px-3 sm:px-3.5 h-8 sm:h-9 text-[11.5px] sm:text-xs font-semibold text-slate-800 hover:text-[#0F4C40] shadow-[0_1px_2px_rgba(15,23,42,0.04)] active:scale-95 transition-all"
             title="Call Front Desk"
           >
             <Phone className="h-3.5 w-3.5 text-[#0F4C40] stroke-[1.75]" />
             <span>Front Desk</span>
-          </a>
+          </a> : <button type="button" onClick={() => navigate('/portal/requests')} className="inline-flex rounded-xl bg-white ring-1 ring-slate-200 px-3 py-2 text-xs font-semibold text-[#0F4C40] md:hidden">My requests</button>}
         </div>
       </header>
 
@@ -485,24 +498,25 @@ export const GuestPortalPage: React.FC = () => {
       )}
 
       {/* Main Content Container */}
-      <main className="mx-auto max-w-5xl px-4 sm:px-6 pt-4 sm:pt-6 space-y-5 sm:space-y-7 text-left">
+      <main className="mx-auto max-w-[1320px] px-4 sm:px-6 lg:px-10 pt-4 sm:pt-6 lg:pt-8 flex flex-col gap-5 sm:gap-7 text-left">
         {/* Optional Staff Live Announcement Banner */}
         {branding.noticeBanner?.trim() && (
-          <div className="flex items-center gap-2.5 rounded-2xl bg-white ring-1 ring-[#0F4C40]/20 px-4 py-2.5 text-xs font-medium text-[#0F4C40] shadow-[0_2px_10px_-4px_rgba(15,76,64,0.12)] animate-fadeIn">
+          <div className="order-0 flex items-center gap-2.5 rounded-2xl bg-white ring-1 ring-[#0F4C40]/20 px-4 py-2.5 text-xs font-medium text-[#0F4C40] shadow-[0_2px_10px_-4px_rgba(15,76,64,0.12)] animate-fadeIn">
             <span className="h-2 w-2 rounded-full bg-emerald-500 shrink-0 animate-pulse" />
             <span className="leading-snug">{branding.noticeBanner}</span>
           </div>
         )}
 
         {/* Spotlight Unified Search Bar */}
-        <div className="relative">
+        <div className="relative order-1 lg:order-2">
           <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400 stroke-[1.75]" />
           <input
             type="text"
-            placeholder="Search towels, laundry, RIDE, pharmacy..."
+            aria-label="Search guest services and information"
+            placeholder="Search for services, local contacts or information..."
             value={searchQuery}
             onChange={e => setSearchQuery(e.target.value)}
-            className="w-full rounded-2xl bg-white pl-10 pr-10 h-11 sm:h-12 text-xs sm:text-[13.5px] text-slate-900 placeholder:text-slate-400 ring-1 ring-slate-900/[0.07] shadow-[0_1px_2px_rgba(15,23,42,0.03),0_6px_18px_-12px_rgba(15,23,42,0.12)] focus:ring-2 focus:ring-[#0F4C40]/35 focus:outline-none transition-all"
+            className="w-full rounded-2xl bg-white pl-10 pr-10 h-11 sm:h-12 lg:h-14 text-xs sm:text-[13.5px] lg:text-base text-slate-900 placeholder:text-slate-400 ring-1 ring-slate-900/[0.07] shadow-[0_1px_2px_rgba(15,23,42,0.03),0_6px_18px_-12px_rgba(15,23,42,0.12)] focus:ring-2 focus:ring-[#0F4C40]/35 focus:outline-none transition-all"
           />
           {searchQuery && (
             <button
@@ -518,10 +532,10 @@ export const GuestPortalPage: React.FC = () => {
 
         {/* Double-Bezel Machined Obsidian-Emerald Hero + Wi-Fi Hardware Card */}
         {!searchQuery && (
-          <div className="animate-section-rise space-y-3">
+          <div className="order-2 lg:order-1 animate-section-rise space-y-3">
             <div className="bezel-shell rounded-[1.75rem] p-1.5">
               <div
-                className="relative overflow-hidden rounded-[1.375rem] bg-[#0B231E] p-5 sm:p-6 md:p-7 text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.14),0_20px_48px_-20px_rgba(11,35,30,0.65)]"
+                className="relative overflow-hidden rounded-[1.375rem] bg-[#0B231E] p-5 sm:p-6 md:p-7 lg:p-9 xl:px-11 xl:py-10 text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.14),0_20px_48px_-20px_rgba(11,35,30,0.65)]"
                 style={{
                   backgroundImage:
                     'radial-gradient(ellipse 70% 80% at 10% 0%, rgba(45, 212, 191, 0.22), transparent 58%), radial-gradient(ellipse 60% 70% at 95% 100%, rgba(16, 185, 129, 0.16), transparent 55%)',
@@ -536,9 +550,9 @@ export const GuestPortalPage: React.FC = () => {
                   }}
                 />
 
-                <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-6 items-center">
+                <div className="relative z-10 grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(300px,36%)] gap-4 lg:gap-10 items-center">
                   {/* Left: Dynamic Time Greeting + Stay Badge + Headline */}
-                  <div className="lg:col-span-7 space-y-2.5">
+                  <div className="min-w-0 space-y-2.5 lg:space-y-4">
                     <div className="flex flex-wrap items-center gap-1.5">
                       <span className="inline-flex items-center gap-1.5 rounded-full bg-white/[0.09] ring-1 ring-white/[0.14] px-2.5 py-0.5 text-[11px] font-medium text-teal-100 backdrop-blur-md">
                         <MapPin className="h-3 w-3 text-teal-300" />
@@ -560,11 +574,11 @@ export const GuestPortalPage: React.FC = () => {
                       )}
                     </div>
 
-                    <h1 className="text-[22px] sm:text-[28px] md:text-[32px] font-bold tracking-[-0.03em] text-white leading-[1.1] [text-wrap:balance]">
+                    <h1 className="text-[22px] sm:text-[28px] md:text-[32px] lg:text-[40px] xl:text-[44px] font-bold tracking-[-0.03em] text-white leading-[1.1] [text-wrap:balance]">
                       {branding.heroHeadline}
                     </h1>
 
-                    <p className="text-xs sm:text-[13.5px] text-teal-100/80 leading-relaxed max-w-lg font-normal">
+                    <p className="text-xs sm:text-[13.5px] lg:text-base text-teal-100/90 leading-relaxed max-w-lg font-normal">
                       {branding.heroSubtitle}
                     </p>
 
@@ -575,7 +589,7 @@ export const GuestPortalPage: React.FC = () => {
                           const target = document.getElementById('service-categories-section');
                           target?.scrollIntoView({ behavior: 'smooth' });
                         }}
-                        className="group inline-flex items-center gap-2 rounded-full bg-white hover:bg-teal-50 text-[#0B231E] font-semibold text-xs px-4 py-2 shadow-[0_6px_20px_-6px_rgba(0,0,0,0.4)] active:scale-95 transition-all"
+                        className="group inline-flex items-center gap-2 rounded-full bg-white hover:bg-teal-50 text-[#0B231E] font-semibold text-xs lg:text-sm px-4 lg:px-5 py-2 lg:py-3 shadow-[0_6px_20px_-6px_rgba(0,0,0,0.4)] active:scale-95 transition-all"
                       >
                         <span>{branding.heroCtaLabel || 'Explore Services'}</span>
                         <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
@@ -584,8 +598,8 @@ export const GuestPortalPage: React.FC = () => {
                   </div>
 
                   {/* Right: Zero-Truncation Machined Smoked-Glass Wi-Fi Card */}
-                  <div className="lg:col-span-5">
-                    <div className="rounded-2xl bg-white/[0.07] backdrop-blur-xl ring-1 ring-white/[0.13] shadow-[inset_0_1px_0_rgba(255,255,255,0.12)] p-3.5 sm:p-4 space-y-2.5">
+                  <div className="min-w-0">
+                    <div className="rounded-2xl bg-white/[0.07] backdrop-blur-xl ring-1 ring-white/[0.13] shadow-[inset_0_1px_0_rgba(255,255,255,0.12)] p-3.5 sm:p-4 lg:p-5 space-y-2.5 lg:space-y-4">
                       {/* Header Row: Wi-Fi Label + QR & Copy Actions */}
                       <div className="flex items-center justify-between gap-2">
                         <div className="flex items-center gap-2 min-w-0">
@@ -597,7 +611,7 @@ export const GuestPortalPage: React.FC = () => {
                           </span>
                         </div>
 
-                        <div className="flex items-center gap-1.5 shrink-0">
+                        {wifiCredentialsAvailable && <div className="flex items-center gap-1.5 shrink-0">
                           <button
                             type="button"
                             onClick={() => setWifiQrOpen(true)}
@@ -629,24 +643,24 @@ export const GuestPortalPage: React.FC = () => {
                               </>
                             )}
                           </button>
-                        </div>
+                        </div>}
                       </div>
 
                       {/* Full Untruncated Network & Password Rows */}
-                      <div className="rounded-xl bg-black/25 ring-1 ring-white/[0.08] divide-y divide-white/[0.07]">
+                      {wifiAvailable ? <div className="rounded-xl bg-black/25 ring-1 ring-white/[0.08] divide-y divide-white/[0.07]">
                         <div className="flex items-center justify-between gap-2 px-3 py-2">
                           <span className="text-[11px] text-teal-200/70 font-medium shrink-0">Network</span>
-                          <span className="font-mono text-[12.5px] font-semibold text-white truncate">
+                          <span className="font-mono text-[12.5px] lg:text-sm font-semibold text-white break-all text-right">
                             {wifi.networkName}
                           </span>
                         </div>
                         <div className="flex items-center justify-between gap-2 px-3 py-2">
                           <span className="text-[11px] text-teal-200/70 font-medium shrink-0">Password</span>
-                          <span className="font-mono tabular-nums text-[12.5px] font-semibold tracking-wide text-white select-all truncate">
-                            {wifi.password}
+                          <span className="font-mono tabular-nums text-[12.5px] lg:text-sm font-semibold tracking-wide text-white select-all break-all text-right">
+                            {wifi.password || 'Not provided'}
                           </span>
                         </div>
-                      </div>
+                      </div> : <p className="text-xs lg:text-sm text-teal-100/90">Wi-Fi details are not available yet. Please contact the front desk.</p>}
                     </div>
                   </div>
                 </div>
@@ -654,15 +668,15 @@ export const GuestPortalPage: React.FC = () => {
             </div>
 
             {/* One-Tap Native Quick Actions Pill Rail */}
-            <div className="no-scrollbar flex items-center gap-2 overflow-x-auto -mx-4 px-4 sm:mx-0 sm:px-0 py-0.5">
-              <button
+            <div className="no-scrollbar flex lg:hidden items-center gap-2 overflow-x-auto -mx-4 px-4 sm:mx-0 sm:px-0 py-0.5">
+              {providers.length > 0 && <button
                 type="button"
                 onClick={() => setDirectoryOpen(true)}
                 className="shrink-0 inline-flex items-center gap-1.5 rounded-full bg-white ring-1 ring-slate-900/[0.07] hover:ring-[#0F4C40]/35 px-3.5 h-9 text-xs font-semibold text-slate-800 shadow-[0_1px_2px_rgba(15,23,42,0.03)] active:scale-95 transition-all"
               >
                 <Store className="h-3.5 w-3.5 text-[#0F4C40]" />
                 <span>Quick Dial & Rides</span>
-              </button>
+              </button>}
 
               <button
                 type="button"
@@ -678,22 +692,22 @@ export const GuestPortalPage: React.FC = () => {
                 )}
               </button>
 
-              <button
+              {wifiCredentialsAvailable && <button
                 type="button"
                 onClick={() => setWifiQrOpen(true)}
                 className="shrink-0 inline-flex items-center gap-1.5 rounded-full bg-white ring-1 ring-slate-900/[0.07] hover:ring-[#0F4C40]/35 px-3.5 h-9 text-xs font-semibold text-slate-800 shadow-[0_1px_2px_rgba(15,23,42,0.03)] active:scale-95 transition-all"
               >
                 <QrCode className="h-3.5 w-3.5 text-[#0F4C40]" />
                 <span>Wi-Fi QR</span>
-              </button>
+              </button>}
 
-              <a
+              {contact.medicalStorePhone && <a
                 href={`tel:${contact.medicalStorePhone.replace(/\s+/g, '')}`}
                 className="shrink-0 inline-flex items-center gap-1.5 rounded-full bg-white ring-1 ring-slate-900/[0.07] hover:ring-rose-300 px-3.5 h-9 text-xs font-semibold text-slate-800 shadow-[0_1px_2px_rgba(15,23,42,0.03)] active:scale-95 transition-all"
               >
                 <Cross className="h-3.5 w-3.5 text-rose-500" />
                 <span>Medical Store</span>
-              </a>
+              </a>}
 
               {contact.frontDeskWhatsapp && (
                 <a
@@ -714,7 +728,7 @@ export const GuestPortalPage: React.FC = () => {
 
         {/* Action Banner: Guest Confirmation Pending */}
         {resolvedPendingConfirmation.length > 0 && (
-          <div className="rounded-2xl bg-white ring-1 ring-emerald-500/30 shadow-[0_8px_24px_-12px_rgba(16,185,129,0.22)] p-4 sm:p-5 text-left space-y-3 animate-fadeIn">
+          <div className="order-3 rounded-2xl bg-white ring-1 ring-emerald-500/30 shadow-[0_8px_24px_-12px_rgba(16,185,129,0.22)] p-4 sm:p-5 text-left space-y-3 animate-fadeIn">
             <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-2 text-emerald-950 font-semibold text-xs sm:text-sm">
                 <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0" />
@@ -739,41 +753,45 @@ export const GuestPortalPage: React.FC = () => {
         )}
 
         {/* Active In-Progress Banner */}
-        {activeRequests.length > 0 && resolvedPendingConfirmation.length === 0 && !searchQuery && (
+        {(activeRequests.length > 0 || latestStaffReply) && resolvedPendingConfirmation.length === 0 && !searchQuery && (
           <div
-            onClick={() => navigate('/portal/requests')}
+            onClick={() => navigate(latestReplyPath)}
             role="button"
             tabIndex={0}
+            aria-label={latestStaffReply ? 'Open latest staff reply' : 'Track active requests'}
             onKeyDown={e => {
-              if (e.key === 'Enter' || e.key === ' ') navigate('/portal/requests');
+              if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); navigate(latestReplyPath); }
             }}
-            className="porcelain-card flex items-center justify-between gap-3 rounded-2xl border border-amber-200/80 p-3.5 sm:p-4 cursor-pointer active:scale-[0.995]"
+            className={`order-3 lg:hidden porcelain-card flex items-center justify-between gap-3 rounded-2xl border p-3.5 sm:p-4 cursor-pointer active:scale-[0.995] ${latestStaffReply ? 'border-emerald-200' : 'border-amber-200/80'}`}
           >
             <div className="flex items-center gap-3 min-w-0">
-              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-amber-50 ring-1 ring-amber-200/70 text-amber-600">
-                <Clock className="h-4 w-4" />
+              <div className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ring-1 ${latestStaffReply ? 'bg-emerald-50 ring-emerald-200 text-[#0F4C40]' : 'bg-amber-50 ring-amber-200/70 text-amber-600'}`}>
+                {latestStaffReply ? <MessageCircle className="h-4 w-4" /> : <Clock className="h-4 w-4" />}
               </div>
               <div className="min-w-0">
                 <p className="text-xs font-semibold text-slate-900 tabular-nums">
-                  {activeRequests.length} Active Request{activeRequests.length !== 1 ? 's' : ''} in progress
+                  {latestStaffReply ? 'Latest reply from staff' : `${activeRequests.length} active request${activeRequests.length !== 1 ? 's' : ''}`}
                 </p>
                 <p className="text-[11px] text-slate-500 truncate max-w-[200px] sm:max-w-md">
-                  {activeRequests[0].title}
+                  {latestStaffReply?.content || activeRequests[0]?.title}
                 </p>
               </div>
             </div>
             <span className="shrink-0 inline-flex items-center gap-1 rounded-full bg-[#F2F7F5] px-3 py-1 text-[11px] font-semibold text-[#0F4C40]">
-              <span>Track</span>
+              <span>{latestStaffReply ? 'Read' : 'Track'}</span>
               <ArrowRight className="h-3 w-3" />
             </span>
           </div>
         )}
 
+        <div className={`order-4 grid grid-cols-1 gap-5 sm:gap-7 items-start ${!searchQuery ? 'lg:grid-cols-[minmax(0,1fr)_340px] xl:grid-cols-[minmax(0,1fr)_360px] lg:gap-8' : ''}`}>
+          <div className="min-w-0 space-y-5 sm:space-y-7">
         {/* Section 1: Service Categories */}
         {(!searchQuery || filteredCategories.length > 0) && (
-          <div id="service-categories-section" className="animate-section-rise">
+          <div id="service-categories-section" className="animate-section-rise scroll-mt-24">
             <ServiceGrid
               categories={filteredCategories}
+              compactDesktop={!searchQuery}
               onSelectCategory={cat => {
                 setSelectedCategory(cat);
                 setInitialPreset(undefined);
@@ -856,12 +874,39 @@ export const GuestPortalPage: React.FC = () => {
           />
         )}
 
+          </div>
+
+          {!searchQuery && <aside aria-label="Stay information and help" className="min-w-0 flex flex-col gap-5 sm:gap-7">
+            <section aria-label="Your stay" className="hidden lg:block rounded-2xl border border-slate-200 bg-white shadow-sm p-5 xl:p-6">
+              <div className="flex items-center gap-3 border-b border-slate-100 pb-4">
+                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#ECF5F2] text-[#0F4C40]"><MapPin className="h-5 w-5" /></span>
+                <div className="min-w-0">
+                  <h2 className="text-base font-semibold text-slate-900">Your stay</h2>
+                  <p className="text-sm text-slate-500 break-words">Apartment {unitLabel} · {session.guestName}</p>
+                </div>
+              </div>
+              <div className="grid grid-cols-2 gap-3 py-4">
+                <div><p className="text-2xl font-semibold text-[#0F4C40] tabular-nums">{activeRequests.length}</p><p className="text-xs text-slate-500">Active requests</p></div>
+                <div><p className="text-2xl font-semibold text-slate-900 tabular-nums">{myRequests.length}</p><p className="text-xs text-slate-500">Total requests</p></div>
+              </div>
+              {latestStaffReply && (
+                <button type="button" aria-label="Open latest staff reply" onClick={() => navigate(latestReplyPath)} className="block w-full text-left rounded-xl bg-[#F1F7F4] hover:bg-[#E4F1EA] px-3 py-3 mb-4 transition-colors">
+                  <p className="flex items-center gap-1.5 text-xs font-semibold text-[#0F4C40]"><MessageCircle className="h-3.5 w-3.5" /> Latest staff reply</p>
+                  <p className="text-xs text-slate-500 mt-1 truncate">{latestStaffReply.requestTitle}</p>
+                  <p className="text-sm text-slate-800 mt-1 line-clamp-2 break-words">{latestStaffReply.content}</p>
+                  <span className="mt-2 inline-flex items-center gap-1 text-xs font-medium text-[#0F4C40]">Open conversation <ArrowRight className="h-3 w-3" /></span>
+                </button>
+              )}
+              <button type="button" onClick={() => navigate('/portal/requests')} className="flex w-full items-center justify-between gap-2 rounded-xl bg-[#0F4C40] hover:bg-[#0B3B31] text-white px-4 py-3 text-sm font-semibold transition-colors">
+                <span>View my requests</span><ArrowRight className="h-4 w-4" />
+              </button>
+            </section>
+
         {/* Section 4: Frequently Asked Questions (Smooth Accordion) */}
-        {!searchQuery && <GuestFAQSection faqs={faqs} />}
+        {faqs.length > 0 && <div className="lg:order-3"><GuestFAQSection faqs={faqs} compactDesktop /></div>}
 
         {/* Section 5: Feedback & 24/7 Front Desk (Call + WhatsApp) */}
-        {!searchQuery && (
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-3 pt-1 lg:pt-0 lg:order-2">
             <div className="porcelain-card flex items-center justify-between gap-3 rounded-2xl border border-slate-200/75 p-4">
               <div className="space-y-0.5 min-w-0">
                 <span className="inline-flex items-center gap-1 text-[10.5px] font-semibold text-rose-500">
@@ -888,13 +933,13 @@ export const GuestPortalPage: React.FC = () => {
               <div className="space-y-0.5 min-w-0">
                 <span className="inline-flex items-center gap-1 text-[10.5px] font-semibold text-[#0F4C40]">
                   <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
-                  <span>24/7 Front Desk</span>
+                  <span>Front Desk</span>
                 </span>
                 <h3 className="text-[13.5px] font-semibold tracking-[-0.01em] text-slate-900">
                   Need Immediate Help?
                 </h3>
                 <p className="text-[11.5px] text-slate-500 font-mono tabular-nums">
-                  {contact.frontDeskPhone}
+                  {contact.frontDeskPhone || 'Contact the team through your requests.'}
                 </p>
               </div>
               <div className="flex items-center gap-1.5 shrink-0">
@@ -912,17 +957,19 @@ export const GuestPortalPage: React.FC = () => {
                     <MessageCircle className="h-3.5 w-3.5" />
                   </a>
                 )}
-                <a
+                {contact.frontDeskPhone ? <a
                   href={`tel:${contact.frontDeskPhone.replace(/\s+/g, '')}`}
                   className="inline-flex items-center gap-1.5 rounded-full bg-[#0F4C40] hover:bg-[#0B3B31] px-3.5 h-8 text-xs font-semibold text-white shadow-[0_2px_10px_-2px_rgba(15,76,64,0.4)] active:scale-95 transition-all"
                 >
                   <Phone className="h-3 w-3" />
                   <span>Call</span>
-                </a>
+                </a> : <button type="button" onClick={() => navigate('/portal/requests')} className="rounded-full bg-[#0F4C40] text-white px-3 h-8 text-xs font-semibold">View</button>}
               </div>
             </div>
+            {contact.medicalStorePhone && <a href={`tel:${contact.medicalStorePhone.replace(/\s+/g, '')}`} className="hidden lg:flex items-center gap-3 rounded-2xl border border-slate-200 bg-white p-4 text-sm font-semibold text-slate-800 hover:border-[#0F4C40]/40"><span className="rounded-xl bg-rose-50 p-2 text-rose-600"><Cross className="h-4 w-4" /></span><span className="flex-1">Medical store</span><ArrowRight className="h-4 w-4 text-slate-400" /></a>}
           </div>
-        )}
+          </aside>}
+        </div>
       </main>
 
       {/* Instant Wi-Fi QR Quick-Connect Modal */}

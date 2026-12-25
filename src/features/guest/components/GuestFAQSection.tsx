@@ -4,9 +4,10 @@ import { ChevronDown } from 'lucide-react';
 
 interface GuestFAQSectionProps {
   faqs: FAQItem[];
+  compactDesktop?: boolean;
 }
 
-export const GuestFAQSection: React.FC<GuestFAQSectionProps> = ({ faqs }) => {
+export const GuestFAQSection: React.FC<GuestFAQSectionProps> = ({ faqs, compactDesktop = false }) => {
   const [openId, setOpenId] = useState<string | null>(null);
 
   if (faqs.length === 0) return null;
@@ -27,8 +28,8 @@ export const GuestFAQSection: React.FC<GuestFAQSectionProps> = ({ faqs }) => {
         </span>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5 sm:gap-3 items-start">
-        {faqs.map((faq, index) => {
+      <div className={`grid grid-cols-1 md:grid-cols-2 ${compactDesktop ? 'lg:grid-cols-1' : ''} gap-2.5 sm:gap-3 items-start`}>
+        {faqs.map(faq => {
           const isOpen = openId === faq.id;
           return (
             <div
@@ -46,9 +47,6 @@ export const GuestFAQSection: React.FC<GuestFAQSectionProps> = ({ faqs }) => {
                 className="flex w-full items-center justify-between gap-3 px-4 py-3.5 text-left"
               >
                 <div className="flex items-center gap-2.5 min-w-0">
-                  <span className="text-[10.5px] font-mono tabular-nums font-semibold text-[#0F4C40]/60 shrink-0">
-                    {String(index + 1).padStart(2, '0')}
-                  </span>
                   <span className="text-[12.5px] sm:text-[13.5px] font-semibold tracking-[-0.01em] text-slate-900 leading-snug">
                     {faq.question}
                   </span>

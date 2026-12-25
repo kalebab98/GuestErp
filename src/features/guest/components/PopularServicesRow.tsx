@@ -16,23 +16,21 @@ export const PopularServicesRow: React.FC<PopularServicesRowProps> = ({ items, o
     <section className="space-y-3.5 text-left">
       <div className="flex items-end justify-between px-0.5">
         <div>
-          <h2 className="text-[16px] sm:text-[18px] font-semibold text-slate-900 tracking-[-0.025em]">
+          <h2 className="text-[16px] sm:text-[18px] lg:text-[23px] font-semibold text-slate-900 tracking-[-0.025em]">
             Popular Requests
           </h2>
-          <p className="text-[11.5px] sm:text-xs text-slate-500 mt-0.5">
-            One-tap shortcuts guests order most
+          <p className="text-[11.5px] sm:text-xs lg:text-sm text-slate-500 mt-0.5">
+            Quickly request frequently needed services
           </p>
         </div>
         <span className="lg:hidden text-[11px] font-medium text-slate-400">
           Swipe &rarr;
         </span>
-        <span className="hidden lg:inline-block text-[11px] font-medium text-slate-400">
-          Instant dispatch
-        </span>
+
       </div>
 
       {/* Mobile: Native Horizontal Snap-Carousel | Desktop: Clean 4-Column Grid */}
-      <div className="no-scrollbar flex lg:grid lg:grid-cols-4 gap-3 overflow-x-auto snap-x snap-mandatory scroll-pl-4 -mx-4 px-4 sm:mx-0 sm:px-0 sm:scroll-pl-0 pb-1">
+      <div className="no-scrollbar flex lg:grid lg:grid-cols-2 xl:grid-cols-3 gap-3 overflow-x-auto snap-x snap-mandatory scroll-pl-4 -mx-4 px-4 sm:mx-0 sm:px-0 sm:scroll-pl-0 pb-1">
         {items.map(item => (
           <button
             key={item.id}

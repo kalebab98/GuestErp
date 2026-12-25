@@ -7,7 +7,7 @@ import { StatusBadge, PriorityBadge } from '@/components/ui/Badge';
 import { RequestDetailDrawer } from '../components/RequestDetailDrawer';
 import { AssignStaffModal } from '../components/AssignStaffModal';
 import { StatusChangeModal } from '../components/StatusChangeModal';
-import { Search, RefreshCw, AlertTriangle } from 'lucide-react';
+import { Search, RefreshCw, AlertTriangle, MessageSquare } from 'lucide-react';
 import { formatDate, formatTimeAgo } from '@/lib/utils';
 
 interface AllRequestsPageProps {
@@ -193,9 +193,12 @@ export const AllRequestsPage: React.FC<AllRequestsPageProps> = ({
                 <p className="text-sm font-bold text-slate-900">{req.title}</p>
                 <p className="text-xs text-slate-500 mt-0.5">{req.apartmentRef} • {req.guestName}</p>
               </div>
-              <div className="flex items-center justify-between pt-2 border-t border-slate-100" onClick={e => e.stopPropagation()}>
+              <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100" onClick={e => e.stopPropagation()}>
                 <span className="font-mono text-[11px] text-slate-400">{req.ticketNumber}</span>
-                <div className="flex items-center gap-1.5">
+                <div className="flex items-center gap-1.5 ml-auto">
+                  <Button size="sm" variant="secondary" className="h-7 text-xs px-2.5 rounded-lg" onClick={() => setSelectedRequest(req)}>
+                    <MessageSquare className="h-3 w-3" /> Reply
+                  </Button>
                   <Button size="sm" variant="outline" className="h-7 text-xs px-2.5 rounded-lg" onClick={() => setAssignModalReq(req)}>
                     Assign
                   </Button>
@@ -283,6 +286,9 @@ export const AllRequestsPage: React.FC<AllRequestsPageProps> = ({
 
                     <td className="py-3.5 px-4 whitespace-nowrap text-right" onClick={e => e.stopPropagation()}>
                       <div className="flex items-center justify-end gap-1.5">
+                        <Button size="sm" variant="secondary" className="h-8 text-xs px-2.5 rounded-lg" onClick={() => setSelectedRequest(req)}>
+                          <MessageSquare className="h-3.5 w-3.5" /> Reply
+                        </Button>
                         <Button
                           size="sm"
                           variant="outline"
@@ -310,6 +316,7 @@ export const AllRequestsPage: React.FC<AllRequestsPageProps> = ({
 
       {/* Request Details Drawer */}
       <RequestDetailDrawer
+        key={selectedRequest?.id || 'closed'}
         request={requests.find(r => r.id === selectedRequest?.id) || null}
         onClose={() => setSelectedRequest(null)}
         onOpenAssign={req => setAssignModalReq(req)}
@@ -322,7 +329,6 @@ export const AllRequestsPage: React.FC<AllRequestsPageProps> = ({
             content,
             isInternal,
           });
-          setSelectedRequest(requestService.getRequestById(requestId) || null);
         }}
       />
 

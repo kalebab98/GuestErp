@@ -20,6 +20,7 @@ import {
   Sparkles,
   ChevronRight,
   Sliders,
+  MessageSquare,
 } from 'lucide-react';
 import { formatTimeAgo } from '@/lib/utils';
 
@@ -328,12 +329,15 @@ export const OverviewPage: React.FC = () => {
                     </div>
                   </div>
 
-                  <div className="flex items-center justify-between pt-3 mt-3 border-t border-slate-100 text-xs">
+                  <div className="flex flex-wrap items-center justify-between gap-2 pt-3 mt-3 border-t border-slate-100 text-xs">
                     <span className="text-slate-500 capitalize">
                       Team: <strong className="text-slate-800">{req.assignedDepartment}</strong>{' '}
                       {req.assignedStaffName ? `• ${req.assignedStaffName}` : '• Unassigned'}
                     </span>
-                    <div className="flex items-center gap-1.5" onClick={e => e.stopPropagation()}>
+                    <div className="flex items-center gap-1.5 ml-auto" onClick={e => e.stopPropagation()}>
+                      <Button size="sm" variant="secondary" className="text-xs h-8 px-3 rounded-full" onClick={() => setSelectedRequest(req)}>
+                        <MessageSquare className="h-3.5 w-3.5" /> Reply
+                      </Button>
                       <Button
                         size="sm"
                         variant="outline"
@@ -448,6 +452,7 @@ export const OverviewPage: React.FC = () => {
 
       {/* Request Details Drawer */}
       <RequestDetailDrawer
+        key={selectedRequest?.id || 'closed'}
         request={requests.find(r => r.id === selectedRequest?.id) || null}
         onClose={() => setSelectedRequest(null)}
         onOpenAssign={req => setAssignModalReq(req)}
@@ -460,7 +465,6 @@ export const OverviewPage: React.FC = () => {
             content,
             isInternal,
           });
-          setSelectedRequest(requestService.getRequestById(requestId) || null);
         }}
       />
 

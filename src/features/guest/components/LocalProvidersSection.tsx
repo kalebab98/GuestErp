@@ -97,7 +97,7 @@ export const LocalProvidersSection: React.FC<LocalProvidersSectionProps> = ({
   const cardTitle = branding?.directoryCardTitle || 'Quick Dial — Ride, Food, Coffee & Shops';
   const cardDesc =
     branding?.directoryCardDescription ||
-    'Direct dial numbers for Ethiopia rides (RIDE 8294, Feres 6090), ground floor medical store, mini-markets, coffee & meals.';
+    'Find local contacts configured by your front desk.';
 
   // Instant 1-tap dial shortcuts surfaced cleanly on the summary card
   const instantShortcuts = providers.slice(0, 3);
@@ -106,10 +106,10 @@ export const LocalProvidersSection: React.FC<LocalProvidersSectionProps> = ({
     <section className="space-y-3 text-left">
       <div className="flex items-end justify-between px-0.5">
         <div>
-          <h2 className="text-[16px] sm:text-[18px] font-semibold text-slate-900 tracking-[-0.025em]">
+          <h2 className="text-[16px] sm:text-[18px] lg:text-[23px] font-semibold text-slate-900 tracking-[-0.025em]">
             {sectionTitle}
           </h2>
-          <p className="text-[11.5px] sm:text-xs text-slate-500 mt-0.5">
+          <p className="text-[11.5px] sm:text-xs lg:text-sm text-slate-500 mt-0.5">
             Direct call, WhatsApp, or front desk delivery
           </p>
         </div>

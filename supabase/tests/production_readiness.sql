@@ -100,6 +100,10 @@ BEGIN
   VALUES (req.id,'staff','QA spoofed actor','QA INTERNAL NOTE',true);
   IF NOT EXISTS(SELECT 1 FROM guestcare.comments WHERE request_id=req.id AND content='QA INTERNAL NOTE' AND author_id=auth.uid()) THEN
     RAISE EXCEPTION 'FAIL: comment author not bound to staff identity'; END IF;
+  INSERT INTO guestcare.comments(request_id,author_type,author_name,content,is_internal)
+  VALUES (req.id,'staff','QA spoofed actor','QA PUBLIC STAFF REPLY',false);
+  IF NOT EXISTS(SELECT 1 FROM guestcare.comments WHERE request_id=req.id AND content='QA PUBLIC STAFF REPLY' AND author_id=auth.uid() AND NOT is_internal) THEN
+    RAISE EXCEPTION 'FAIL: staff reply was not saved'; END IF;
   UPDATE guestcare.requests SET status='resolved',resolution_notes='QA resolved' WHERE id=req.id;
   IF NOT EXISTS(SELECT 1 FROM guestcare.status_history WHERE request_id=req.id AND to_status='resolved' AND changed_by_id=auth.uid()) THEN
     RAISE EXCEPTION 'FAIL: missing status audit'; END IF;
@@ -120,12 +124,16 @@ BEGIN
   response:=guestcare.guest_requests(token_a);
   IF EXISTS (SELECT 1 FROM jsonb_array_elements(response->'comments') c WHERE c->>'content'='QA INTERNAL NOTE') THEN
     RAISE EXCEPTION 'FAIL: internal note exposed'; END IF;
+  IF NOT EXISTS (SELECT 1 FROM jsonb_array_elements(response->'comments') c WHERE c->>'content'='QA PUBLIC STAFF REPLY' AND c->>'author_type'='staff' AND c->>'is_internal'='false') THEN
+    RAISE EXCEPTION 'FAIL: staff reply not visible to guest'; END IF;
+  IF EXISTS (SELECT 1 FROM jsonb_array_elements(guestcare.guest_requests(repeat('b',64))->'comments') c WHERE c->>'content'='QA PUBLIC STAFF REPLY') THEN
+    RAISE EXCEPTION 'FAIL: staff reply leaked to another guest'; END IF;
   req := response->'requests'->0;
   IF req ? 'assignment_notes' THEN RAISE EXCEPTION 'FAIL: assignment notes exposed'; END IF;
   response:=guestcare.guest_confirm_resolution(token_a,(req->>'id')::uuid,true,NULL,(req->>'updated_at')::timestamptz);
   IF response->>'status'<>'closed' OR response->>'guest_satisfaction'<>'satisfied' THEN
     RAISE EXCEPTION 'FAIL: guest confirmation not persisted'; END IF;
-  RAISE NOTICE 'PASS: private notes hidden, guest confirmation persisted';
+  RAISE NOTICE 'PASS: public reply visible to correct guest, private notes hidden, guest confirmation persisted';
 END $$;
 RESET ROLE;
 UPDATE guestcare.portal_sessions SET revoked_at=now() WHERE reservation_ref='QA-CUTOVER-A';

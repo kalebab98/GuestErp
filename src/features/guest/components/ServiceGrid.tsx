@@ -17,6 +17,7 @@ interface ServiceGridProps {
   categories: Category[];
   onSelectCategory: (category: Category) => void;
   showAll?: boolean;
+  compactDesktop?: boolean;
   onToggleShowAll?: () => void;
 }
 
@@ -71,6 +72,7 @@ export const ServiceGrid: React.FC<ServiceGridProps> = ({
   categories,
   onSelectCategory,
   showAll = true,
+  compactDesktop = false,
   onToggleShowAll,
 }) => {
   const displayedCategories = showAll ? categories : categories.slice(0, 6);
@@ -79,10 +81,10 @@ export const ServiceGrid: React.FC<ServiceGridProps> = ({
     <section className="space-y-3.5 text-left">
       <div className="flex items-end justify-between px-0.5">
         <div>
-          <h2 className="text-[16px] sm:text-[18px] font-semibold text-slate-900 tracking-[-0.025em]">
+          <h2 className="text-[16px] sm:text-[18px] lg:text-[23px] font-semibold text-slate-900 tracking-[-0.025em]">
             How can we help?
           </h2>
-          <p className="text-[11.5px] sm:text-xs text-slate-500 mt-0.5">
+          <p className="text-[11.5px] sm:text-xs lg:text-sm text-slate-500 mt-0.5">
             Select a category for direct dispatch to your apartment
           </p>
         </div>
@@ -99,7 +101,7 @@ export const ServiceGrid: React.FC<ServiceGridProps> = ({
       </div>
 
       {/* Tactile Apple Home / Linear Tile Grid: 2 cols mobile, 4 cols desktop */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3.5">
+      <div className={`grid grid-cols-2 sm:grid-cols-3 ${compactDesktop ? 'lg:grid-cols-2 xl:grid-cols-3' : 'lg:grid-cols-4'} gap-2.5 sm:gap-3.5 lg:gap-4`}>
         {displayedCategories.map(cat => {
           const IconComponent = iconMap[cat.iconName] || HelpCircle;
           const displayLabel = cat.shortName || cat.name;
@@ -111,7 +113,7 @@ export const ServiceGrid: React.FC<ServiceGridProps> = ({
               key={cat.id}
               type="button"
               onClick={() => onSelectCategory(cat)}
-              className="porcelain-card group relative flex h-full flex-col justify-between gap-3 rounded-2xl border border-slate-200/75 hover:border-[#0F4C40]/30 p-3.5 sm:p-4 text-left hover:-translate-y-0.5 active:scale-[0.98]"
+              className="porcelain-card group relative flex h-full flex-col justify-between gap-3 rounded-2xl border border-slate-200/75 hover:border-[#0F4C40]/30 p-3.5 sm:p-4 lg:p-5 lg:min-h-[146px] text-left hover:-translate-y-0.5 active:scale-[0.98]"
             >
               {/* Top Row: Tinted Icon Well + Subtle ETA Pill */}
               <div className="flex items-start justify-between gap-2 w-full">
@@ -131,12 +133,12 @@ export const ServiceGrid: React.FC<ServiceGridProps> = ({
               {/* Bottom Row: Title + Helpful 1-Line Hint + Hover Arrow */}
               <div className="space-y-1 min-w-0 w-full">
                 <div className="flex items-center justify-between gap-1">
-                  <span className="text-[13.5px] sm:text-[14.5px] font-semibold tracking-[-0.015em] text-slate-900 group-hover:text-[#0F4C40] transition-colors truncate">
+                  <span className="text-[13.5px] sm:text-[14.5px] lg:text-base font-semibold tracking-[-0.015em] text-slate-900 group-hover:text-[#0F4C40] transition-colors break-words">
                     {displayLabel}
                   </span>
                   <ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-slate-300 group-hover:text-[#0F4C40] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all duration-200" />
                 </div>
-                <p className="text-[11px] sm:text-[11.5px] text-slate-500 leading-snug line-clamp-1">
+                <p className="text-[11px] sm:text-[11.5px] lg:text-[13px] text-slate-500 leading-snug line-clamp-2">
                   {shortDesc}
                 </p>
               </div>

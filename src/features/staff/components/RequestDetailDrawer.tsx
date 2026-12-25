@@ -37,15 +37,21 @@ export const RequestDetailDrawer: React.FC<RequestDetailDrawerProps> = ({
   onOpenStatusChange,
   onAddComment,
 }) => {
-  const [commentText, setCommentText] = useState('');
-  const [isInternal, setIsInternal] = useState(true);
+  const [drafts, setDrafts] = useState({ reply: '', note: '' });
+  const [isInternal, setIsInternal] = useState(false);
+  const [messageError, setMessageError] = useState('');
+  const [messageStatus, setMessageStatus] = useState('');
+  const draftKey = isInternal ? 'note' : 'reply';
+  const commentText = drafts[draftKey];
   const [loadingComment, setLoadingComment] = useState(false);
 
   if (!request) return null;
 
   const handleSendComment = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!commentText.trim()) return;
+    if (!commentText.trim() || loadingComment) return;
+    setMessageError('');
+    setMessageStatus('');
 
     setLoadingComment(true);
     try {
@@ -54,9 +60,10 @@ export const RequestDetailDrawer: React.FC<RequestDetailDrawerProps> = ({
         content: commentText.trim(),
         isInternal,
       });
-      setCommentText('');
-    } catch (err: any) {
-      alert(err.message || 'Failed to post comment.');
+      setDrafts(prev => ({ ...prev, [draftKey]: '' }));
+      setMessageStatus(isInternal ? 'Private note saved.' : 'Reply sent to guest.');
+    } catch (err: unknown) {
+      setMessageError(err instanceof Error ? err.message : 'Could not send message. Please try again.');
     } finally {
       setLoadingComment(false);
     }
@@ -69,9 +76,9 @@ export const RequestDetailDrawer: React.FC<RequestDetailDrawerProps> = ({
         onClick={onClose}
       />
 
-      <div className="relative w-full max-w-2xl bg-white shadow-2xl z-10 flex flex-col h-full overflow-hidden text-left">
+      <div role="dialog" aria-label="Request details and messages" aria-modal="true" className="relative w-full max-w-2xl bg-white shadow-2xl z-10 flex flex-col h-full overflow-hidden text-left">
         {/* Drawer Header */}
-        <div className="flex items-center justify-between px-6 py-4 border-b border-slate-200 bg-slate-50/70">
+        <div className="flex flex-wrap items-center justify-between gap-2 px-4 sm:px-6 py-3 sm:py-4 border-b border-slate-200 bg-slate-50/70">
           <div>
             <div className="flex items-center gap-2">
               <span className="font-mono text-xs font-bold text-slate-500">{request.ticketNumber}</span>
@@ -90,6 +97,7 @@ export const RequestDetailDrawer: React.FC<RequestDetailDrawerProps> = ({
             </Button>
             <button
               onClick={onClose}
+              aria-label="Close request details"
               className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-200 hover:text-slate-600 transition-colors ml-2"
             >
               <X className="h-5 w-5" />
@@ -98,7 +106,7 @@ export const RequestDetailDrawer: React.FC<RequestDetailDrawerProps> = ({
         </div>
 
         {/* Drawer Scrollable Content */}
-        <div className="flex-1 overflow-y-auto p-6 space-y-6">
+        <div className="flex-1 min-h-0 overflow-y-auto p-4 sm:p-6 space-y-5">
           {/* Reopen Warning Banner */}
           {request.status === 'reopened' && (
             <div className="rounded-xl border border-rose-200 bg-rose-50 p-4 text-xs text-rose-900 space-y-1">
@@ -157,6 +165,49 @@ export const RequestDetailDrawer: React.FC<RequestDetailDrawerProps> = ({
             <p className="text-sm text-slate-800 leading-relaxed bg-white p-3.5 rounded-xl border border-slate-200">
               {request.description}
             </p>
+          </div>
+
+          {/* Team Collaboration & Guest Messaging */}
+          <div className="space-y-3 pt-2 border-t border-slate-200">
+            <h3 className="text-sm font-semibold text-slate-900 flex items-center gap-1.5">
+              <MessageSquare className="h-3.5 w-3.5" />
+              <span>Guest messages & team notes</span>
+            </h3>
+
+            <div className="space-y-2">
+              {(request.comments || []).length === 0 ? (
+                <p className="text-xs text-slate-400 italic">No messages yet. Send a reply to the guest below.</p>
+              ) : (
+                (request.comments || []).map(c => (
+                  <div
+                    key={c.id}
+                    className={`rounded-xl p-3 text-xs border ${
+                      c.isInternal
+                        ? 'bg-amber-50/70 border-amber-200 text-amber-950'
+                        : c.authorType === 'guest'
+                        ? 'bg-teal-50 border-teal-200 text-teal-950'
+                        : 'bg-white border-slate-200 text-slate-900'
+                    }`}
+                  >
+                    <div className="flex flex-wrap items-center justify-between gap-1 mb-1">
+                      <div className="flex flex-wrap items-center gap-1.5 font-semibold min-w-0">
+                        {c.isInternal && (
+                          <span className="inline-flex items-center gap-0.5 rounded bg-amber-200/80 px-1.5 py-0.2 text-[10px] text-amber-900 font-bold uppercase">
+                            <Lock className="h-2.5 w-2.5" /> Internal Staff Note
+                          </span>
+                        )}
+                        <span>{c.authorName}</span>
+                        {!c.isInternal && c.authorType === 'staff' && <span className="text-[10px] font-medium text-emerald-700">Guest reply</span>}
+                        <span className="text-[10px] text-slate-400 font-normal">({c.authorType})</span>
+                      </div>
+                      <span className="text-[10px] text-slate-400">{formatDate(c.createdAt)}</span>
+                    </div>
+                    <p className="leading-relaxed whitespace-pre-wrap break-words text-sm">{c.content}</p>
+                  </div>
+                ))
+              )}
+            </div>
+
           </div>
 
           {/* Photos */}
@@ -218,78 +269,47 @@ export const RequestDetailDrawer: React.FC<RequestDetailDrawerProps> = ({
             </div>
           </div>
 
-          {/* Team Collaboration & Guest Messaging */}
-          <div className="space-y-3 pt-2 border-t border-slate-200">
-            <h3 className="text-xs font-bold uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
-              <MessageSquare className="h-3.5 w-3.5" />
-              <span>Communications Thread</span>
-            </h3>
-
-            <div className="space-y-2">
-              {(request.comments || []).length === 0 ? (
-                <p className="text-xs text-slate-400 italic">No notes or messages posted yet.</p>
-              ) : (
-                (request.comments || []).map(c => (
-                  <div
-                    key={c.id}
-                    className={`rounded-xl p-3 text-xs border ${
-                      c.isInternal
-                        ? 'bg-amber-50/70 border-amber-200 text-amber-950'
-                        : c.authorType === 'guest'
-                        ? 'bg-teal-50 border-teal-200 text-teal-950'
-                        : 'bg-white border-slate-200 text-slate-900'
-                    }`}
-                  >
-                    <div className="flex items-center justify-between mb-1">
-                      <div className="flex items-center gap-1.5 font-semibold">
-                        {c.isInternal && (
-                          <span className="inline-flex items-center gap-0.5 rounded bg-amber-200/80 px-1.5 py-0.2 text-[10px] text-amber-900 font-bold uppercase">
-                            <Lock className="h-2.5 w-2.5" /> Internal Staff Note
-                          </span>
-                        )}
-                        <span>{c.authorName}</span>
-                        <span className="text-[10px] text-slate-400 font-normal">({c.authorType})</span>
-                      </div>
-                      <span className="text-[10px] text-slate-400">{formatDate(c.createdAt)}</span>
-                    </div>
-                    <p className="leading-relaxed">{c.content}</p>
-                  </div>
-                ))
-              )}
-            </div>
-
-            {/* Post note form */}
-            <form onSubmit={handleSendComment} className="space-y-2 pt-2">
-              <Textarea
-                placeholder={isInternal ? 'Add private internal team note...' : 'Send message visible to guest in their portal...'}
-                rows={2}
-                value={commentText}
-                onChange={e => setCommentText(e.target.value)}
-              />
-
-              <div className="flex items-center justify-between">
-                <div className="flex items-center gap-2">
-                  <input
-                    id="internal-toggle"
-                    type="checkbox"
-                    checked={isInternal}
-                    onChange={e => setIsInternal(e.target.checked)}
-                    className="h-3.5 w-3.5 rounded border-slate-300 text-teal-600 focus:ring-teal-500"
-                  />
-                  <label htmlFor="internal-toggle" className="text-xs text-slate-600 cursor-pointer flex items-center gap-1">
-                    <Lock className="h-3 w-3 text-amber-600" />
-                    <span>Internal Staff Only (Hidden from guest)</span>
-                  </label>
-                </div>
-
-                <Button size="sm" type="submit" loading={loadingComment} disabled={!commentText.trim()} className="text-xs">
-                  <Send className="h-3 w-3 mr-1" />
-                  Post
-                </Button>
-              </div>
-            </form>
-          </div>
         </div>
+
+        <form onSubmit={handleSendComment} className="shrink-0 border-t border-slate-200 bg-white px-4 sm:px-6 py-3 space-y-2 shadow-[0_-6px_20px_-12px_rgba(15,23,42,0.18)]">
+          <div className="flex items-center gap-1 rounded-xl bg-slate-100 p-1" role="group" aria-label="Message visibility">
+            <button
+              type="button" aria-pressed={!isInternal} disabled={loadingComment}
+              onClick={() => { setIsInternal(false); setMessageError(''); setMessageStatus(''); }}
+              className={`flex flex-1 items-center justify-center gap-1.5 rounded-lg py-2 text-xs font-semibold transition-colors ${!isInternal ? 'bg-white text-[#0F4C40] shadow-sm' : 'text-slate-500 hover:text-slate-900'}`}
+            >
+              <MessageSquare className="h-4 w-4" /> Reply to guest
+            </button>
+            <button
+              type="button" aria-pressed={isInternal} disabled={loadingComment}
+              onClick={() => { setIsInternal(true); setMessageError(''); setMessageStatus(''); }}
+              className={`flex flex-1 items-center justify-center gap-1.5 rounded-lg py-2 text-xs font-semibold transition-colors ${isInternal ? 'bg-white text-amber-800 shadow-sm' : 'text-slate-500 hover:text-slate-900'}`}
+            >
+              <Lock className="h-4 w-4" /> Internal note
+            </button>
+          </div>
+          <Textarea
+            aria-label={isInternal ? 'Private staff note' : 'Message to guest'}
+            placeholder={isInternal ? 'Write a private note for the team…' : `Write a reply to ${request.guestName}…`}
+            rows={2}
+            maxLength={4000}
+            disabled={loadingComment}
+            value={commentText}
+            onChange={e => { setDrafts(prev => ({ ...prev, [draftKey]: e.target.value })); setMessageError(''); setMessageStatus(''); }}
+            className={`resize-y max-h-32 ${isInternal ? 'bg-amber-50 border-amber-200' : ''}`}
+          />
+          {messageError && <p role="alert" className="text-sm text-rose-700">{messageError}</p>}
+          {messageStatus && <p role="status" className="text-xs font-medium text-emerald-700">{messageStatus}</p>}
+          <div className="flex items-center justify-between gap-2">
+            <p className={`text-xs ${isInternal ? 'text-amber-800' : 'text-slate-600'}`}>
+              {isInternal ? 'Only staff can see this note.' : 'Visible to the guest in My Requests.'}
+            </p>
+            <Button size="md" type="submit" loading={loadingComment} disabled={!commentText.trim()} className="shrink-0">
+              {isInternal ? <Lock className="h-4 w-4" /> : <Send className="h-4 w-4" />}
+              {isInternal ? 'Save note' : 'Send reply'}
+            </Button>
+          </div>
+        </form>
       </div>
     </div>
   );

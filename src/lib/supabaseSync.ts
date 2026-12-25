@@ -322,7 +322,7 @@ export async function fetchLiveRequestsFromSupabase(): Promise<GuestRequest[] | 
       reopenReason: r.reopen_reason || undefined,
       createdAt: r.created_at,
       updatedAt: r.updated_at,
-      comments: commentsByReq[r.id] || [],
+      comments: (commentsByReq[r.id] || []).sort((a, b) => a.createdAt.localeCompare(b.createdAt)),
       statusHistory: historyByReq[r.id] || [],
     }));
   } catch {

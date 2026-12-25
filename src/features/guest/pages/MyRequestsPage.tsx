@@ -1,6 +1,6 @@
 import { isDemoMode } from '@/lib/supabase';
 import React, { useState, useEffect, useMemo } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import { tokenService } from '@/lib/tokenService';
 import { requestService } from '@/features/requests/requestService';
 import { portalConfigService } from '@/features/config/portalConfigService';
@@ -22,6 +22,7 @@ import {
   Package,
   Plus,
   Inbox,
+  RefreshCw,
 } from 'lucide-react';
 import { formatDate, formatTimeAgo } from '@/lib/utils';
 
@@ -29,11 +30,15 @@ type RequestFilter = 'all' | 'active' | 'completed';
 
 export const MyRequestsPage: React.FC = () => {
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
   const [session, setSession] = useState<PortalSession | null>(null);
   const [requests, setRequests] = useState<GuestRequest[]>([]);
   const [filter, setFilter] = useState<RequestFilter>('all');
-  const [expandedId, setExpandedId] = useState<string | null>(null);
+  const [expandedId, setExpandedId] = useState<string | null | undefined>(() => searchParams.get('request') || undefined);
   const [replyText, setReplyText] = useState<Record<string, string>>({});
+  const [sending, setSending] = useState<Record<string, boolean>>({});
+  const [replyErrors, setReplyErrors] = useState<Record<string, string>>({});
+  const [refreshing, setRefreshing] = useState(false);
   const [confirmModalRequest, setConfirmModalRequest] = useState<GuestRequest | null>(null);
   const [feedbackOpen, setFeedbackOpen] = useState(false);
 
@@ -102,19 +107,30 @@ export const MyRequestsPage: React.FC = () => {
   }, [session, navigate]);
 
   const handleSendReply = async (requestId: string) => {
-    const text = replyText[requestId];
-    if (!text || !text.trim() || !session) return;
-
+    const text = replyText[requestId]?.trim();
+    if (!text || !session || sending[requestId]) return;
+    setSending(prev => ({ ...prev, [requestId]: true }));
+    setReplyErrors(prev => ({ ...prev, [requestId]: '' }));
     try {
       await requestService.addComment({
-      requestId,
-      authorType: 'guest',
-      authorName: session.guestName,
-      content: text.trim(),
-    });
-
+        requestId,
+        authorType: 'guest',
+        authorName: session.guestName,
+        content: text,
+      });
       setReplyText(prev => ({ ...prev, [requestId]: '' }));
-    } catch (error) { window.alert(error instanceof Error ? error.message : 'Could not send reply.'); }
+    } catch (error) {
+      setReplyErrors(prev => ({ ...prev, [requestId]: error instanceof Error ? error.message : 'Could not send reply. Please try again.' }));
+    } finally {
+      setSending(prev => ({ ...prev, [requestId]: false }));
+    }
+  };
+
+  const refreshRequests = async () => {
+    if (isDemoMode) { window.location.reload(); return; }
+    setRefreshing(true);
+    try { await requestService.syncFromSupabase(); }
+    finally { setRefreshing(false); }
   };
 
   const handleConfirmResolution = async (satisfied: boolean, notesOrReason?: string) => {
@@ -163,7 +179,7 @@ export const MyRequestsPage: React.FC = () => {
     <div className="porcelain-canvas min-h-[100dvh] overflow-x-hidden text-slate-900 font-sans pb-28 md:pb-14 antialiased text-left">
       {/* Frosted Porcelain Header */}
       <header className="sticky top-0 z-30 border-b border-slate-200/65 bg-[#F6F8FA]/80 backdrop-blur-xl">
-        <div className="mx-auto flex max-w-4xl items-center justify-between px-4 sm:px-6 h-14 sm:h-16">
+        <div className="mx-auto flex max-w-[1200px] items-center justify-between px-4 sm:px-6 lg:px-10 h-14 sm:h-16 lg:h-[76px]">
           <button
             type="button"
             onClick={() => navigate('/portal')}
@@ -188,17 +204,21 @@ export const MyRequestsPage: React.FC = () => {
       </header>
 
       {/* Main Container */}
-      <main className="mx-auto max-w-4xl px-4 sm:px-6 pt-5 sm:pt-7 space-y-5">
+      <main className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-10 pt-5 sm:pt-7 lg:pt-9 space-y-5 lg:space-y-7">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
           <div>
-            <h1 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-[-0.025em]">
+            <h1 className="text-xl sm:text-2xl lg:text-3xl font-bold text-slate-900 tracking-[-0.025em]">
               My Requests & History
             </h1>
-            <p className="text-xs text-slate-500 mt-0.5">
-              Live progress updates, delivery tracking, and direct staff messaging
+            <p className="text-xs lg:text-sm text-slate-500 mt-1">
+              Track service requests and message the team
             </p>
           </div>
 
+          <div className="flex items-center gap-2">
+          <Button variant="outline" size="md" loading={refreshing} onClick={refreshRequests}>
+            <RefreshCw className="h-4 w-4" /> Refresh
+          </Button>
           <button
             type="button"
             onClick={() => navigate('/portal')}
@@ -207,6 +227,7 @@ export const MyRequestsPage: React.FC = () => {
             <Plus className="h-3.5 w-3.5 stroke-[2.2]" />
             <span>New Request</span>
           </button>
+          </div>
         </div>
 
         {/* Segmented Filter Bar */}
@@ -260,8 +281,8 @@ export const MyRequestsPage: React.FC = () => {
         ) : (
           <div className="space-y-3">
             {visibleRequests.map(req => {
-              const isExpanded = expandedId === req.id || visibleRequests.length === 1;
-              const guestVisibleComments = (req.comments || []).filter(c => !c.isInternal);
+              const isExpanded = expandedId === req.id || (expandedId === undefined && visibleRequests.length === 1);
+              const guestVisibleComments = (req.comments || []).filter(c => !c.isInternal).sort((a,b) => a.createdAt.localeCompare(b.createdAt));
 
               return (
                 <div
@@ -277,7 +298,11 @@ export const MyRequestsPage: React.FC = () => {
                   {/* Summary Header */}
                   <div
                     onClick={() => setExpandedId(isExpanded ? null : req.id)}
-                    className="p-4 sm:p-5 cursor-pointer hover:bg-[#FAFBFD] transition-colors"
+                    role="button"
+                    tabIndex={0}
+                    aria-expanded={isExpanded}
+                    onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setExpandedId(isExpanded ? null : req.id); } }}
+                    className="p-4 sm:p-5 lg:p-6 cursor-pointer hover:bg-[#FAFBFD] transition-colors"
                   >
                     <div className="flex items-center justify-between gap-2 mb-2.5">
                       <div className="flex items-center gap-1.5">
@@ -289,7 +314,7 @@ export const MyRequestsPage: React.FC = () => {
                       </span>
                     </div>
 
-                    <h3 className="text-[14px] sm:text-[15.5px] font-semibold tracking-[-0.015em] text-slate-900 leading-snug">
+                    <h3 className="text-[14px] sm:text-[15.5px] lg:text-lg font-semibold tracking-[-0.015em] text-slate-900 leading-snug">
                       {req.title}
                     </h3>
                     <p className="text-xs text-slate-500 mt-1 line-clamp-2 leading-relaxed">
@@ -318,7 +343,7 @@ export const MyRequestsPage: React.FC = () => {
                         {req.ticketNumber}
                       </span>
                       <div className="inline-flex items-center gap-1 text-[#0F4C40] font-semibold text-[11.5px]">
-                        <span>{isExpanded ? 'Hide Details' : 'Timeline & Messages'}</span>
+                        <span>{isExpanded ? 'Hide details' : `Timeline & messages (${guestVisibleComments.length})`}</span>
                         {isExpanded ? (
                           <ChevronUp className="h-3.5 w-3.5" />
                         ) : (
@@ -366,7 +391,8 @@ export const MyRequestsPage: React.FC = () => {
 
                   {/* Expanded Body (Timeline, Photos, Messaging) */}
                   {isExpanded && (
-                    <div className="px-4 sm:px-5 pb-5 pt-4 border-t border-slate-100 space-y-5 bg-[#FAFBFD]">
+                    <div className="px-4 sm:px-5 lg:px-6 pb-5 lg:pb-6 pt-4 lg:pt-6 border-t border-slate-100 flex flex-col lg:grid lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] gap-5 lg:gap-7 items-start bg-[#FAFBFD]">
+                      <div className="w-full min-w-0 space-y-5 order-2 lg:order-1">
                       {/* Attached photos */}
                       {req.attachments && req.attachments.length > 0 && (
                         <div>
@@ -396,12 +422,13 @@ export const MyRequestsPage: React.FC = () => {
 
                       {/* Timeline */}
                       <RequestTimeline request={req} />
+                      </div>
 
                       {/* Direct Staff Messaging */}
-                      <div className="pt-4 border-t border-slate-200/70 space-y-3">
-                        <h4 className="text-[11px] font-semibold uppercase tracking-[0.06em] text-slate-400 flex items-center gap-1.5">
+                      <div className="order-1 lg:order-2 min-w-0 w-full rounded-2xl border border-slate-200/80 bg-white p-4 lg:p-5 space-y-3 shadow-sm">
+                        <h4 className="text-sm font-semibold text-slate-900 flex items-center gap-1.5">
                           <MessageSquare className="h-3.5 w-3.5 text-[#0F4C40]" />
-                          <span>Direct Staff Messaging</span>
+                          <span>Messages with staff</span>
                         </h4>
 
                         {guestVisibleComments.length === 0 ? (
@@ -409,13 +436,13 @@ export const MyRequestsPage: React.FC = () => {
                             No messages yet. Send a quick note to the team below if needed.
                           </p>
                         ) : (
-                          <div className="space-y-2">
+                          <div className="space-y-3 max-h-[380px] overflow-y-auto px-1 py-1" aria-label="Conversation">
                             {guestVisibleComments.map(c => {
                               const isGuest = c.authorType === 'guest';
                               return (
                                 <div
                                   key={c.id}
-                                  className={`rounded-2xl px-3.5 py-2.5 text-xs leading-relaxed ${
+                                  className={`rounded-2xl px-3.5 py-2.5 text-[13px] leading-relaxed ${
                                     isGuest
                                       ? 'bg-[#0F4C40] text-white ml-8 shadow-[0_4px_14px_-6px_rgba(15,76,64,0.45)]'
                                       : 'bg-white text-slate-800 ring-1 ring-slate-900/[0.06] mr-8 shadow-[0_1px_2px_rgba(15,23,42,0.03)]'
@@ -437,7 +464,7 @@ export const MyRequestsPage: React.FC = () => {
                                       {formatDate(c.createdAt)}
                                     </span>
                                   </div>
-                                  <p>{c.content}</p>
+                                  <p className="whitespace-pre-wrap break-words">{c.content}</p>
                                 </div>
                               );
                             })}
@@ -445,30 +472,33 @@ export const MyRequestsPage: React.FC = () => {
                         )}
 
                         {/* Reply input */}
-                        {req.status !== 'closed' && (
-                          <div className="flex items-center gap-2 pt-1">
+                        {!['closed', 'cancelled'].includes(req.status) && (
+                          <form onSubmit={e => { e.preventDefault(); void handleSendReply(req.id); }} className="space-y-2 pt-1">
+                          <div className="flex items-center gap-2">
                             <input
                               type="text"
+                              aria-label="Write a message to staff"
                               placeholder="Write a message to staff..."
+                              maxLength={4000}
+                              disabled={sending[req.id]}
                               value={replyText[req.id] || ''}
                               onChange={e =>
                                 setReplyText(prev => ({ ...prev, [req.id]: e.target.value }))
                               }
-                              onKeyDown={e => {
-                                if (e.key === 'Enter') handleSendReply(req.id);
-                              }}
-                              className="flex-1 rounded-full bg-white ring-1 ring-slate-900/[0.08] px-4 h-9 text-xs text-slate-900 placeholder:text-slate-400 focus:ring-2 focus:ring-[#0F4C40]/40 focus:outline-none transition-all"
+                              className="flex-1 min-w-0 rounded-xl bg-white ring-1 ring-slate-900/[0.12] px-3 h-11 text-sm text-slate-900 placeholder:text-slate-400 focus:ring-2 focus:ring-[#0F4C40]/40 focus:outline-none transition-all"
                             />
                             <button
-                              type="button"
-                              onClick={() => handleSendReply(req.id)}
-                              disabled={!replyText[req.id]?.trim()}
+                              type="submit"
+                              disabled={!replyText[req.id]?.trim() || sending[req.id]}
                               aria-label="Send message"
-                              className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#0F4C40] hover:bg-[#0B3B31] text-white disabled:opacity-35 active:scale-95 transition-all"
+                              className="inline-flex h-11 w-11 lg:w-auto lg:px-4 gap-2 shrink-0 items-center justify-center rounded-xl bg-[#0F4C40] hover:bg-[#0B3B31] text-white disabled:opacity-35 active:scale-95 transition-all"
                             >
-                              <Send className="h-3.5 w-3.5" />
+                              <Send className="h-4 w-4" />
+                              <span className="hidden lg:inline text-xs font-semibold">{sending[req.id] ? 'Sending…' : 'Send'}</span>
                             </button>
                           </div>
+                          {replyErrors[req.id] && <p role="alert" className="text-xs text-rose-700">{replyErrors[req.id]}</p>}
+                          </form>
                         )}
                       </div>
                     </div>

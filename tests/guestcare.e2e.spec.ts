@@ -43,7 +43,7 @@ test('staff routes require sign-in; incorrect credentials cannot enter', async (
   await expect(page).toHaveURL(/\/$/);
 });
 
-test('permanent QR requires the stay code and isolates requests across apartments and replacement stays', async ({ page, context }) => {
+test('permanent QR requires the stay code and isolates requests across apartments and replacement stays', async ({ page, context }, testInfo) => {
   await signIn(page);
   await page.goto('/staff/qr-codes');
   const cardA = page.locator('.porcelain-card').filter({ has: page.getByText('Apt 1A', { exact: true }) });
@@ -72,6 +72,18 @@ test('permanent QR requires the stay code and isolates requests across apartment
   await guest.getByRole('button', {name: 'Unlock Guest Portal'}).click();
   const services = guest.locator('section').filter({ has: guest.getByRole('heading', { name: 'How can we help?' }) });
   await expect(services).toBeVisible();
+  const stayPanel = guest.getByRole('region', {name: 'Your stay'});
+  if (testInfo.project.name.startsWith('Desktop')) {
+    await expect(stayPanel).toBeVisible();
+    const serviceBounds = (await services.boundingBox())!;
+    const stayBounds = (await stayPanel.boundingBox())!;
+    expect(stayBounds.x).toBeGreaterThanOrEqual(serviceBounds.x + serviceBounds.width - 1);
+    expect(Math.abs(stayBounds.y - serviceBounds.y)).toBeLessThan(10);
+  } else {
+    await expect(stayPanel).not.toBeVisible();
+  }
+  expect(await guest.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+  if (process.env.GUESTCARE_QA_SCREENSHOTS === '1') await guest.screenshot({path: testInfo.outputPath('guest-portal.png'), fullPage: true, animations: 'disabled'});
   await services.getByRole('button', { name: /Housekeeping/ }).click();
   const title = 'QA browser housekeeping request';
   await guest.getByPlaceholder('Describe your main issue or request...').fill(title);
@@ -81,6 +93,14 @@ test('permanent QR requires the stay code and isolates requests across apartment
   await expect(guest.getByText(title, { exact: true }).filter({ visible: true }).first()).toBeVisible();
   await guest.reload();
   await expect(guest.getByText(title, { exact: true }).filter({ visible: true }).first()).toBeVisible();
+
+  const ticketCard = guest.getByRole('heading', { name: title, exact: true }).locator('../..');
+  if (!(await ticketCard.getByLabel('Write a message to staff').isVisible())) {
+    await guest.getByRole('heading', { name: title, exact: true }).click();
+  }
+  await ticketCard.getByLabel('Write a message to staff').fill('QA guest hello');
+  await ticketCard.getByRole('button', {name: 'Send message'}).click();
+  await expect(ticketCard.getByText('QA guest hello', {exact:true})).toBeVisible();
 
   const otherGuest = await context.newPage();
   await otherGuest.goto(urlB);
@@ -100,6 +120,42 @@ test('permanent QR requires the stay code and isolates requests across apartment
   await page.reload();
   await page.getByPlaceholder(/Search by ticket/).fill(title);
   await expect(page.getByText(title, { exact: true }).filter({ visible: true }).first()).toBeVisible();
+
+  // Reply defaults to the guest-visible channel; private notes are a separate draft.
+  await page.getByRole('button', {name: 'Reply', exact: true}).filter({visible:true}).click();
+  const drawer = page.getByRole('dialog', {name: 'Request details and messages'});
+  await expect(drawer.getByText('QA guest hello', {exact:true})).toBeVisible();
+  await expect(drawer.getByRole('button', {name: 'Reply to guest'})).toHaveAttribute('aria-pressed','true');
+  await drawer.getByLabel('Message to guest').fill('QA staff public reply');
+  await drawer.getByRole('button', {name:'Internal note', exact:true}).click();
+  await drawer.getByLabel('Private staff note').fill('QA staff private note');
+  await drawer.getByRole('button', {name:'Reply to guest'}).click();
+  await expect(drawer.getByLabel('Message to guest')).toHaveValue('QA staff public reply');
+  await drawer.getByRole('button', {name:'Send reply'}).click();
+  await expect(drawer.getByText('Reply sent to guest.',{exact:true})).toBeVisible();
+  await expect(drawer.getByText('QA staff public reply',{exact:true})).toBeVisible();
+  await drawer.getByRole('button', {name:'Internal note', exact:true}).click();
+  await expect(drawer.getByLabel('Private staff note')).toHaveValue('QA staff private note');
+  await drawer.getByRole('button', {name:'Save note'}).click();
+  await expect(drawer.getByText('Private note saved.',{exact:true})).toBeVisible();
+  await drawer.getByRole('button', {name:'Close request details'}).click();
+
+  await guest.getByRole('button', {name:'Refresh'}).click();
+  await expect(guest.getByRole('heading',{name:title,exact:true})).toBeVisible();
+  if (!(await ticketCard.getByText('QA staff public reply', {exact:true}).isVisible())) {
+    await guest.getByRole('heading', {name:title,exact:true}).click();
+  }
+  await expect(ticketCard.getByText('QA staff public reply', {exact:true})).toBeVisible();
+  await expect(ticketCard.getByText('QA staff private note',{exact:true})).toHaveCount(0);
+  await guest.goto('/portal');
+  await expect(guest.getByRole('button',{name:'Open latest staff reply'})).toBeVisible();
+  await guest.getByRole('button',{name:'Open latest staff reply'}).click();
+  await expect(guest).toHaveURL(/\/portal\/requests\?request=/);
+  await expect(ticketCard.getByText('QA staff public reply',{exact:true})).toBeVisible();
+  if (process.env.GUESTCARE_QA_SCREENSHOTS === '1') await guest.screenshot({path:testInfo.outputPath('guest-messages.png'), fullPage:true, animations:'disabled'});
+  await otherGuest.reload();
+  await expect(otherGuest.getByText('Apt 1B', {exact:true})).toBeVisible();
+  await expect(otherGuest.getByText('QA staff public reply',{exact:true})).toHaveCount(0);
 
   await page.getByRole('button', { name: 'Update', exact: true }).filter({ visible: true }).click();
   await page.getByLabel('Workflow Status').selectOption('in_progress');
