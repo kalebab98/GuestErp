@@ -1,5 +1,5 @@
 import React from 'react';
-import { Home, ClipboardList, MessageSquareHeart, PhoneCall, MessageCircle } from 'lucide-react';
+import { Home, ClipboardList, PhoneCall, MessageCircle } from 'lucide-react';
 
 interface GuestBottomNavProps {
   activeTab: 'home' | 'requests';
@@ -7,7 +7,6 @@ interface GuestBottomNavProps {
   onNavigateHome: () => void;
   onNavigateRequests: () => void;
   onNavigateMessages: () => void;
-  onOpenFeedback: () => void;
   onOpenContact: () => void;
 }
 
@@ -17,7 +16,6 @@ export const GuestBottomNav: React.FC<GuestBottomNavProps> = ({
   onNavigateHome,
   onNavigateRequests,
   onNavigateMessages,
-  onOpenFeedback,
   onOpenContact,
 }) => {
   return (
@@ -26,7 +24,7 @@ export const GuestBottomNav: React.FC<GuestBottomNavProps> = ({
         aria-label="Guest Navigation"
         className="pointer-events-auto mx-auto max-w-md rounded-2xl bg-white/95 backdrop-blur-2xl ring-1 ring-slate-900/[0.08] shadow-[0_12px_32px_-8px_rgba(15,23,42,0.18),0_2px_6px_rgba(15,23,42,0.06)] p-1.5"
       >
-        <div className="grid grid-cols-5 gap-1">
+        <div className="grid grid-cols-4 gap-1">
           {/* Home */}
           <button
             type="button"
@@ -64,20 +62,11 @@ export const GuestBottomNav: React.FC<GuestBottomNavProps> = ({
             <MessageCircle className="h-[17px] w-[17px] stroke-[1.75]"/><span>Messages</span>
           </button>
 
-          {/* Feedback */}
-          <button
-            type="button"
-            onClick={onOpenFeedback}
-            className="flex flex-col items-center justify-center gap-0.5 rounded-xl py-1.5 px-1 text-[10.5px] font-semibold tracking-[-0.01em] text-slate-500 hover:text-[#0F4C40] hover:bg-slate-100/70 transition-all duration-200 active:scale-95"
-          >
-            <MessageSquareHeart className="h-[17px] w-[17px] stroke-[1.75]" />
-            <span>Feedback</span>
-          </button>
-
           {/* Front Desk */}
           <button
             type="button"
             onClick={onOpenContact}
+            aria-haspopup="dialog"
             className="flex flex-col items-center justify-center gap-0.5 rounded-xl py-1.5 px-1 text-[10.5px] font-semibold tracking-[-0.01em] text-slate-500 hover:text-[#0F4C40] hover:bg-slate-100/70 transition-all duration-200 active:scale-95"
           >
             <PhoneCall className="h-[17px] w-[17px] stroke-[1.75]" />

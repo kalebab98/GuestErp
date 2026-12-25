@@ -1,4 +1,5 @@
 import { signInStaff } from '@/lib/staffAuth';
+import { getRememberedGuest } from '@/lib/guestAccessStorage';
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Button } from '@/components/ui/Button';
@@ -16,6 +17,7 @@ import {
 
 export const HomePage: React.FC = () => {
   const navigate = useNavigate();
+  const rememberedStay = getRememberedGuest();
 
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
@@ -99,6 +101,13 @@ export const HomePage: React.FC = () => {
                 Guests scan the QR code inside their apartment to request housekeeping, laundry, maintenance, or local shop delivery without downloading an app. Staff receive, assign, and resolve every request from one calm dashboard.
               </p>
             </div>
+
+            {rememberedStay && (
+              <div className="rounded-2xl border border-teal-300/25 bg-teal-400/10 p-4 flex flex-wrap items-center justify-between gap-3">
+                <div><p className="text-sm font-semibold text-white">Returning guest?</p><p className="text-xs text-slate-300 mt-1">Your stay is remembered on this browser.</p></div>
+                <Button type="button" onClick={() => navigate(`/portal?unit=${encodeURIComponent(rememberedStay.unit)}`)} className="bg-[#187765] hover:bg-[#1E8C77]">Continue to Guest Portal <ArrowRight className="h-4 w-4" /></Button>
+              </div>
+            )}
 
             {/* Clean Architectural Feature List (No cheesy boxes) */}
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 pt-4 border-t border-white/10">

@@ -242,3 +242,155 @@ test('direct desk chat is independent of service tickets and category photos are
   await expect(other.getByRole('heading',{name:'Start a conversation'})).toBeVisible();
   await expect(other.getByText('QA reply from reception',{exact:true})).toHaveCount(0);
 });
+
+test('front desk opens a contact chooser and feedback is removed from the mobile dock', async ({page,context},testInfo) => {
+  await signIn(page);
+  await page.goto('/staff/settings');
+  const phone = page.getByLabel('Front Desk Phone Number', {exact: true});
+  const whatsapp = page.getByLabel('Front Desk WhatsApp', {exact: true});
+  await phone.fill('+1 (202) 555-0142');
+  await whatsapp.fill('+1 (202) 555-0143');
+  await page.getByRole('button',{name:'Save All Settings'}).click();
+  await expect(page.getByText('All settings saved live')).toBeVisible();
+  await page.goto('/staff/qr-codes');
+  const room = page.locator('.porcelain-card').filter({has:page.getByText('Apt 1A',{exact:true})});
+  const code = (await room.getByRole('button',{name:'Copy stay access code for apartment 1A'}).textContent())!.trim();
+  const url = (await room.getByTitle('Open Guest Portal').getAttribute('href'))!;
+  const guest = await context.newPage();
+  await guest.goto(url);
+  await guest.getByLabel('Stay access code').fill(code);
+  await guest.getByRole('button',{name:'Unlock Guest Portal'}).click();
+  await expect(guest.getByRole('heading',{name:'How can we help?'})).toBeVisible();
+
+  const dialog = guest.getByRole('dialog',{name:'Contact Front Desk'});
+  const checkOptions = async () => {
+    await expect(dialog).toBeVisible();
+    await expect(dialog.getByRole('link',{name:/Phone call/})).toHaveAttribute('href','tel:+12025550142');
+    const waLink = dialog.getByRole('link',{name:/WhatsApp/});
+    await expect(waLink).toHaveAttribute('href',/^https:\/\/wa\.me\/12025550143\?text=/);
+    expect(new URL((await waLink.getAttribute('href'))!).searchParams.get('text')).toContain('Apt 1A.');
+    await expect(waLink).toHaveAttribute('target','_blank');
+    expect(await guest.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+  };
+  const headerContact = guest.locator('header').getByRole('button',{name:'Front Desk',exact:true});
+  await headerContact.click();
+  await checkOptions();
+  await guest.keyboard.press('Escape');
+  await expect(dialog).not.toBeVisible();
+  await expect(headerContact).toBeFocused();
+
+  const mobile = testInfo.project.name.startsWith('Mobile');
+  const dock = guest.getByRole('navigation',{name:'Guest Navigation'});
+  if (mobile) {
+    await expect(dock.getByRole('button')).toHaveCount(4);
+    await expect(dock.getByRole('button',{name:'Feedback',exact:true})).toHaveCount(0);
+    await dock.getByRole('button',{name:'Front Desk',exact:true}).click();
+    await checkOptions();
+    await dialog.getByRole('button',{name:'Close contact options'}).click();
+    await expect(dialog).not.toBeVisible();
+    await dock.getByRole('button',{name:/Requests/}).click();
+  } else {
+    await guest.locator('header').getByRole('button',{name:/My Requests/}).click();
+  }
+  await expect(guest.getByRole('heading',{name:'My Requests & History'})).toBeVisible();
+  await expect(dock.getByRole('button',{name:'Feedback',exact:true})).toHaveCount(0);
+  const requestsContact = mobile ? dock.getByRole('button',{name:'Front Desk',exact:true}) : guest.getByRole('button',{name:'Front Desk',exact:true});
+  await requestsContact.click();
+  await checkOptions();
+  await dialog.getByRole('button',{name:'Close contact options'}).click();
+  await expect(dialog).not.toBeVisible();
+
+  // Clearing the WhatsApp setting must not leave a fake or stale clickable number.
+  await page.goto('/staff/settings');
+  await page.getByLabel('Front Desk WhatsApp',{exact:true}).fill('');
+  await page.getByRole('button',{name:'Save All Settings'}).click();
+  await expect(page.getByText('All settings saved live')).toBeVisible();
+  await guest.reload();
+  await requestsContact.click();
+  await expect(dialog.getByRole('link',{name:/Phone call/})).toHaveAttribute('href','tel:+12025550142');
+  await expect(dialog.getByRole('link',{name:/WhatsApp/})).toHaveCount(0);
+  await expect(dialog.getByText('Not configured')).toBeVisible();
+});
+
+test('remembered guest survives closing tabs, returns from the homepage, and locks on sign-out or revoked stay', async ({page,context}) => {
+  await signIn(page);
+  await page.goto('/staff/qr-codes');
+  const cardA = page.locator('.porcelain-card').filter({has:page.getByText('Apt 1A',{exact:true})});
+  const codeButton = cardA.getByRole('button',{name:'Copy stay access code for apartment 1A'});
+  const code = (await codeButton.textContent())!.trim();
+  const url = (await cardA.getByTitle('Open Guest Portal').getAttribute('href'))!;
+  const key = 'guestcare_remembered_stay_v1';
+  let guest = await context.newPage();
+  await guest.goto(url);
+  await guest.getByLabel('Stay access code').fill(code);
+  await guest.getByRole('button',{name:'Unlock Guest Portal'}).click();
+  await expect(guest.getByRole('heading',{name:'How can we help?'})).toBeVisible();
+  const saved = await guest.evaluate(k=>JSON.parse(localStorage.getItem(k)!),key);
+  expect(Object.keys(saved).sort()).toEqual(['token','unit']);
+  expect(saved.token).toMatch(/^[a-f0-9]{64}$/);
+  expect(saved.unit).toBe('1A');
+  // A newly opened tab has no previous sessionStorage at all.
+  await guest.close();
+  guest = await context.newPage();
+  await guest.goto('/');
+  expect(await guest.evaluate(()=>sessionStorage.getItem('guestcare_token'))).toBeNull();
+  await guest.getByRole('button',{name:'Continue to Guest Portal'}).click();
+  await expect(guest.getByRole('heading',{name:'How can we help?'})).toBeVisible();
+  await expect(guest.getByLabel('Stay access code')).toHaveCount(0);
+
+  const requests = await context.newPage();
+  await requests.goto('/portal/requests');
+  await expect(requests.getByRole('heading',{name:'My Requests & History'})).toBeVisible();
+  await expect(requests.getByText('Apt 1A',{exact:true})).toBeVisible();
+  const messages = await context.newPage();
+  await messages.goto('/portal/messages');
+  await expect(messages.getByRole('heading',{name:'Message Front Desk'})).toBeVisible();
+  await expect(messages.getByText(/Apartment 1A/)).toBeVisible();
+  await messages.getByLabel('Write a message').fill('QA message after returning');
+  await messages.getByRole('button',{name:'Send',exact:true}).click();
+  await expect(messages.getByText('QA message after returning',{exact:true})).toBeVisible();
+
+  await guest.getByRole('button',{name:'Sign out on this device'}).click();
+  await expect(guest.getByLabel('Stay access code')).toBeVisible();
+  await expect(requests.getByLabel('Stay access code')).toBeVisible();
+  await expect(messages.getByLabel('Stay access code')).toBeVisible();
+  expect(await guest.evaluate(k=>localStorage.getItem(k),key)).toBeNull();
+  await requests.close();
+  await messages.close();
+
+  await guest.getByLabel('Stay access code').fill(code);
+  await guest.getByRole('button',{name:'Unlock Guest Portal'}).click();
+  await expect(guest.getByRole('heading',{name:'How can we help?'})).toBeVisible();
+  // The same browser cannot silently enter a different apartment's QR.
+  const other = await context.newPage();
+  await other.goto('/portal?unit=1B');
+  await expect(other.getByLabel('Stay access code')).toBeVisible();
+  await expect(other.getByText('Welcome to Apartment 1B')).toBeVisible();
+  await other.goto('/portal/requests');
+  await expect(other.getByLabel('Stay access code')).toBeVisible();
+  await expect(other.getByText('Welcome to Apartment 1B')).toBeVisible();
+  await other.close();
+
+  await guest.close();
+  page.once('dialog',dialog=>dialog.accept());
+  await cardA.getByTitle('Reset stay access code').click();
+  await expect(codeButton).not.toHaveText(code);
+  const resetCode = (await codeButton.textContent())!.trim();
+  guest = await context.newPage();
+  await guest.goto('/portal');
+  await expect(guest.getByLabel('Stay access code')).toBeVisible();
+  expect(await guest.evaluate(k=>localStorage.getItem(k),key)).toBeNull();
+  await guest.getByLabel('Stay access code').fill(resetCode);
+  await guest.getByRole('button',{name:'Unlock Guest Portal'}).click();
+  await expect(guest.getByRole('heading',{name:'How can we help?'})).toBeVisible();
+  await guest.close();
+
+  await cardA.getByTitle('Edit Apt 1A Guest & Stay').click();
+  await page.getByLabel('Stay Status',{exact:true}).selectOption('checked_out');
+  await page.getByRole('button',{name:'Save Stay Changes'}).click();
+  await expect(cardA.getByText('Vacant',{exact:false}).first()).toBeVisible();
+  guest = await context.newPage();
+  await guest.goto('/portal');
+  await expect(guest.getByLabel('Stay access code')).toBeVisible();
+  expect(await guest.evaluate(k=>localStorage.getItem(k),key)).toBeNull();
+});

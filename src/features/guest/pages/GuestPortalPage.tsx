@@ -1,9 +1,7 @@
-import { isDemoMode } from '@/lib/supabase';
 import React, { useState, useEffect, useMemo } from 'react';
 import { useSearchParams, useNavigate } from 'react-router-dom';
-import { tokenService } from '@/lib/tokenService';
 import { stayMessagingService, StayMessage } from '@/features/messaging/stayMessagingService';
-import { exchangeStayAccessCode, normalizeApartmentUnit } from '@/lib/apartmentAccess';
+import { useGuestStay } from '../hooks/useGuestStay';
 import { requestService } from '@/features/requests/requestService';
 import {
   portalConfigService,
@@ -12,7 +10,7 @@ import {
   PortalBrandingConfig,
   PopularServiceConfig,
 } from '@/features/config/portalConfigService';
-import { PortalSession, Category, GuestRequest, FAQItem, LocalServiceProvider } from '@/types/guestcare';
+import { Category, GuestRequest, FAQItem, LocalServiceProvider } from '@/types/guestcare';
 import { ServiceGrid } from '../components/ServiceGrid';
 import { PopularServicesRow, PopularServiceItem } from '../components/PopularServicesRow';
 import { LocalProvidersSection } from '../components/LocalProvidersSection';
@@ -21,6 +19,7 @@ import { SimpleServiceModal } from '../components/SimpleServiceModal';
 import { ConfirmResolutionModal } from '../components/ConfirmResolutionModal';
 import { PrivateFeedbackModal } from '../components/PrivateFeedbackModal';
 import { GuestBottomNav } from '../components/GuestBottomNav';
+import { FrontDeskContactDialog } from '../components/FrontDeskContactDialog';
 import { Button } from '@/components/ui/Button';
 import { Modal } from '@/components/ui/Modal';
 import { generateQRCodeDataUrl } from '@/lib/crypto';
@@ -43,6 +42,7 @@ import {
   Cross,
   Store,
   Calendar,
+  LogOut,
 } from 'lucide-react';
 
 function getTimeGreeting(): string {
@@ -57,13 +57,8 @@ export const GuestPortalPage: React.FC = () => {
   const navigate = useNavigate();
   const tokenParam = searchParams.get('token');
   const unitParam = searchParams.get('unit');
-  const accessUnit = normalizeApartmentUnit(unitParam || sessionStorage.getItem('guestcare_apartment_unit'));
-
-  const [session, setSession] = useState<PortalSession | null>(null);
-  const [loading, setLoading] = useState(true);
-  const [authError, setAuthError] = useState<string | null>(null);
+  const {session, loading, error: authError, retryable, accessUnit, unlocking, unlock, forget, retry} = useGuestStay(unitParam, tokenParam);
   const [stayAccessCode, setStayAccessCode] = useState('');
-  const [unlocking, setUnlocking] = useState(false);
 
   const [categories, setCategories] = useState<Category[]>([]);
   const [myRequests, setMyRequests] = useState<GuestRequest[]>([]);
@@ -85,6 +80,7 @@ export const GuestPortalPage: React.FC = () => {
   const [initialPreset, setInitialPreset] = useState<string | undefined>(undefined);
   const [confirmModalRequest, setConfirmModalRequest] = useState<GuestRequest | null>(null);
   const [feedbackOpen, setFeedbackOpen] = useState(false);
+  const [contactOpen, setContactOpen] = useState(false);
   const [directoryOpen, setDirectoryOpen] = useState(false);
   const [wifiQrOpen, setWifiQrOpen] = useState(false);
   const [wifiQrDataUrl, setWifiQrDataUrl] = useState<string | null>(null);
@@ -115,103 +111,22 @@ export const GuestPortalPage: React.FC = () => {
       .catch(() => setWifiQrDataUrl(null));
   }, [wifiQrOpen, wifi.networkName, wifi.password]);
 
-  // The permanent room URL is a locator, never a guest credential.
-  async function validateStay(token: string, expectedUnit: string | null): Promise<PortalSession> {
-    const result = await tokenService.validateToken(token);
-    if (!result.valid || !result.session) throw new Error(result.error || 'Invalid or expired access code.');
-    const actualUnit = normalizeApartmentUnit(result.session.apartmentRef.split(' - ')[0]);
-    if (!actualUnit || (expectedUnit && actualUnit !== expectedUnit)) {
-      throw new Error('This access pass belongs to a different apartment.');
-    }
-    return result.session;
-  }
-
-  async function rememberStay(token: string, verified: PortalSession, stripToken: boolean) {
-    const unit = verified.apartmentRef.split(' - ')[0];
-    sessionStorage.setItem('guestcare_token', token);
-    sessionStorage.setItem('guestcare_apartment_unit', unit);
-    if (isDemoMode) sessionStorage.setItem('guestcare_active_session', JSON.stringify(verified));
-    else sessionStorage.removeItem('guestcare_active_session');
-    if (stripToken) window.history.replaceState(window.history.state, '', `/portal?unit=${encodeURIComponent(unit)}`);
-    if (!isDemoMode) await Promise.all([requestService.syncFromSupabase(), portalConfigService.syncFromSupabase()]);
-  }
-
-  function clearGuestCredential() {
-    sessionStorage.removeItem('guestcare_token');
-    sessionStorage.removeItem('guestcare_active_session');
-  }
-
-  useEffect(() => {
-    let active = true;
-    async function initSession() {
-      setLoading(true);
-      setSession(null);
-      setAuthError(null);
-      const requestedUnit = normalizeApartmentUnit(unitParam);
-      if (unitParam && !requestedUnit) {
-        clearGuestCredential();
-        setAuthError('Invalid apartment QR. Please scan the label in your apartment.');
-        setLoading(false);
-        return;
-      }
-      const token = tokenParam || sessionStorage.getItem('guestcare_token');
-      if (!token) { setLoading(false); return; }
-      try {
-        const verified = await validateStay(token, requestedUnit);
-        if (!active) return;
-        await rememberStay(token, verified, Boolean(tokenParam));
-        if (active) setSession(verified);
-      } catch (error) {
-        if (!active) return;
-        clearGuestCredential();
-        if (tokenParam) setAuthError(error instanceof Error ? error.message : 'Access pass could not be verified.');
-      } finally {
-        if (active) setLoading(false);
-      }
-    }
-    void initSession();
-    return () => { active = false; };
-  }, [tokenParam, unitParam]);
-
   async function unlockStay(event: React.FormEvent) {
     event.preventDefault();
-    if (!accessUnit || unlocking) return;
-    setUnlocking(true);
-    setAuthError(null);
-    try {
-      const token = await exchangeStayAccessCode(accessUnit, stayAccessCode);
-      const verified = await validateStay(token, accessUnit);
-      await rememberStay(token, verified, Boolean(tokenParam));
-      setSession(verified);
-      setStayAccessCode('');
-    } catch (error) {
-      clearGuestCredential();
-      setAuthError(error instanceof Error ? error.message : 'Unable to verify the stay access code.');
-    } finally { setUnlocking(false); }
+    if (await unlock(stayAccessCode)) setStayAccessCode('');
   }
-
-  useEffect(() => {
-    if (isDemoMode || !session) return;
-    let active = true;
-    const timer = window.setInterval(async () => {
-      const token = sessionStorage.getItem('guestcare_token');
-      const result = token ? await tokenService.validateToken(token) : { valid: false };
-      if (!active) return;
-      if (!result.valid || !result.session) {
-        clearGuestCredential();
-        setSession(null);
-        setAuthError('This access pass is no longer valid. Contact reception.');
-      } else if (result.session.guestName !== session.guestName || result.session.apartmentRef !== session.apartmentRef ||
-                 result.session.checkOutDate !== session.checkOutDate || result.session.checkInDate !== session.checkInDate) {
-        setSession(result.session);
-      }
-    }, 30000);
-    return () => { active = false; window.clearInterval(timer); };
-  }, [session]);
 
   // Load live data & subscribe to requestService, staff portalConfigService, and apartment stays
   useEffect(() => {
-    if (!session) return;
+    if (!session) {
+      setMyRequests([]);
+      setSelectedCategory(null);
+      setConfirmModalRequest(null);
+      setFeedbackOpen(false);
+      setContactOpen(false);
+      setToast(null);
+      return;
+    }
 
     const loadData = () => {
       setCategories(requestService.getCategories());
@@ -387,10 +302,16 @@ export const GuestPortalPage: React.FC = () => {
                 {accessUnit ? `Welcome to Apartment ${accessUnit}` : 'GuestCare access'}
               </h2>
               <p className="text-sm text-slate-600 leading-relaxed">
-                {accessUnit ? 'Enter the four-digit stay code from reception to open your private guest portal.' : 'Scan the permanent QR label inside your apartment.'}
+                {retryable ? 'Your sign-in is remembered. Reconnect to verify your stay.' : accessUnit ? 'Enter the four-digit stay code from reception to open your private guest portal. On your next visit, this browser will remember your sign-in.' : 'Scan the permanent QR label inside your apartment.'}
               </p>
             </div>
-            {accessUnit && (
+            {retryable ? (
+              <div className="space-y-3">
+                <p role="alert" className="rounded-lg bg-rose-50 p-2.5 text-sm text-rose-700">{authError}</p>
+                <Button type="button" className="w-full rounded-xl" onClick={retry}>Retry connection</Button>
+                <button type="button" onClick={forget} className="text-xs text-slate-600 underline">Use a new stay code</button>
+              </div>
+            ) : accessUnit && (
               <form className="space-y-3 text-left" onSubmit={unlockStay}>
                 <label htmlFor="stay-access-code" className="block text-sm font-semibold text-slate-700">Stay access code</label>
                 <input id="stay-access-code" value={stayAccessCode} onChange={e => setStayAccessCode(e.target.value.replace(/[^0-9]/g, '').slice(0,4))}
@@ -400,12 +321,10 @@ export const GuestPortalPage: React.FC = () => {
                 <Button type="submit" className="w-full rounded-xl" loading={unlocking} disabled={stayAccessCode.length!==4}>Unlock Guest Portal</Button>
               </form>
             )}
-            {!accessUnit && authError && <p role="alert" className="text-sm text-rose-700">{authError}</p>}
+            {!retryable && !accessUnit && authError && <p role="alert" className="text-sm text-rose-700">{authError}</p>}
             <p className="text-xs text-slate-500">Need a code? Contact reception.</p>
             <Button variant="outline" className="w-full text-xs rounded-xl" onClick={() => {
-              clearGuestCredential();
-              sessionStorage.removeItem('guestcare_apartment_unit');
-              window.location.href = '/';
+              navigate('/');
             }}>Return to Home</Button>
           </div>
         </div>
@@ -473,15 +392,16 @@ export const GuestPortalPage: React.FC = () => {
             </button>
           </div>
 
-          {/* Crisp Direct Call Front Desk Pill */}
-          {contact.frontDeskPhone ? <a
-            href={`tel:${contact.frontDeskPhone.replace(/\s+/g, '')}`}
+          {/* Front Desk contact chooser */}
+          <button
+            type="button"
+            onClick={() => setContactOpen(true)}
+            aria-haspopup="dialog"
             className="inline-flex items-center gap-1.5 rounded-full bg-white ring-1 ring-slate-900/[0.08] hover:ring-[#0F4C40]/35 px-3 sm:px-3.5 h-8 sm:h-9 text-[11.5px] sm:text-xs font-semibold text-slate-800 hover:text-[#0F4C40] shadow-[0_1px_2px_rgba(15,23,42,0.04)] active:scale-95 transition-all"
-            title="Call Front Desk"
           >
             <Phone className="h-3.5 w-3.5 text-[#0F4C40] stroke-[1.75]" />
             <span>Front Desk</span>
-          </a> : <button type="button" onClick={() => navigate('/portal/requests')} className="inline-flex rounded-xl bg-white ring-1 ring-slate-200 px-3 py-2 text-xs font-semibold text-[#0F4C40] md:hidden">My requests</button>}
+          </button>
         </div>
       </header>
 
@@ -995,6 +915,12 @@ export const GuestPortalPage: React.FC = () => {
         </div>
       </main>
 
+      <footer className="mx-auto max-w-[1320px] px-4 sm:px-6 lg:px-10 pt-5 flex items-center justify-center">
+        <button type="button" onClick={() => { setStayAccessCode(''); forget(); }} className="inline-flex items-center gap-2 rounded-xl px-4 py-3 text-xs font-semibold text-slate-500 hover:bg-white hover:text-slate-800 focus-visible:ring-2 focus-visible:ring-teal-600">
+          <LogOut className="h-4 w-4" /> Sign out on this device
+        </button>
+      </footer>
+
       {/* Instant Wi-Fi QR Quick-Connect Modal */}
       <Modal
         isOpen={wifiQrOpen}
@@ -1070,6 +996,12 @@ export const GuestPortalPage: React.FC = () => {
         onSubmit={handleFeedbackSubmit}
       />
 
+      <FrontDeskContactDialog
+        isOpen={contactOpen}
+        onClose={() => setContactOpen(false)}
+        apartmentUnit={unitLabel}
+      />
+
       {/* Mobile Sticky Bottom Navigation (with Full Word Labels) */}
       <GuestBottomNav
         activeTab="home"
@@ -1077,10 +1009,7 @@ export const GuestPortalPage: React.FC = () => {
         onNavigateHome={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
         onNavigateRequests={() => navigate('/portal/requests')}
         onNavigateMessages={() => navigate('/portal/messages')}
-        onOpenFeedback={() => setFeedbackOpen(true)}
-        onOpenContact={() => {
-          window.location.href = `tel:${contact.frontDeskPhone.replace(/\s+/g, '')}`;
-        }}
+        onOpenContact={() => setContactOpen(true)}
       />
     </div>
   );

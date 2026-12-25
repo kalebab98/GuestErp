@@ -2,15 +2,13 @@
 // high-entropy session tokens; never derive bearer tokens from short PINs.
 import { isDemoMode, supabase } from './supabase';
 import { tokenService } from './tokenService';
+import { normalizeApartmentUnit } from './guestAccessStorage';
+export { normalizeApartmentUnit } from './guestAccessStorage';
 
 const DEMO_KEY = 'guestcare_demo_short_stay_access_v2';
 const demoPending = new Map<string, Promise<string>>();
 type DemoCode = {reservationId:string;code:string;token:string;failures:number};
 
-export function normalizeApartmentUnit(unit: string | null | undefined): string | null {
-  const value = unit?.trim().toUpperCase() || '';
-  return /^[A-Z0-9-]{1,24}$/.test(value) ? value : null;
-}
 export function apartmentPortalUrl(unit: string, origin: string): string {
   const normalized = normalizeApartmentUnit(unit);
   if (!normalized) throw new Error('Invalid apartment number.');

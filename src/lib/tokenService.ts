@@ -10,7 +10,6 @@ import {
   validateGuestTokenInSupabase,
   insertPortalSessionToSupabase,
   findPortalSessionByHashInSupabase,
-  updatePortalSessionLastActiveInSupabase,
   revokePortalSessionInSupabase,
   revokeReservationSessionsInSupabase,
 } from './supabaseSync';
@@ -18,6 +17,7 @@ import {
 export interface TokenValidationResult {
   valid: boolean;
   error?: string;
+  retryable?: boolean;
   session?: PortalSession;
 }
 
@@ -117,6 +117,7 @@ class TokenService {
 
     // Persist locally AND to live Supabase database so ANY mobile device can scan the QR
     await insertPortalSessionToSupabase(newSession);
+    if (isDemoMode) this.inMemorySessions = loadStoredSessions();
     this.inMemorySessions.push(newSession);
     saveStoredSessions(this.inMemorySessions);
 
@@ -179,6 +180,7 @@ class TokenService {
       const waitSec = rateLimiter.getResetSeconds(`auth:${clientIp}`, 60 * 1000);
       return {
         valid: false,
+        retryable: true,
         error: `Too many validation attempts. Please wait ${waitSec} seconds.`,
       };
     }
@@ -186,23 +188,17 @@ class TokenService {
     if (!isDemoMode) {
       try {
         const session = await validateGuestTokenInSupabase(rawToken.trim());
+        if (session) rateLimiter.reset(`auth:${clientIp}`);
         return session ? { valid: true, session } : { valid: false, error: 'Invalid, revoked or expired access pass.' };
-      } catch { return { valid: false, error: 'Could not verify the access pass. Try again.' }; }
+      } catch { return { valid: false, retryable: true, error: 'Could not verify your stay. Check your connection and try again.' }; }
     }
 
     const calculatedHash = await hashToken(rawToken.trim());
 
-    // 1. Check local cache first, 2. Fall back to live Supabase (for cross-device mobile QR scans!)
-    let session: PortalSession | null | undefined = isDemoMode ? this.inMemorySessions.find(
-      s => s.tokenHash === calculatedHash
-    ) : null;
-    if (!session) {
-      session = await findPortalSessionByHashInSupabase(calculatedHash);
-      if (session) {
-        this.inMemorySessions.push(session);
-        saveStoredSessions(this.inMemorySessions);
-      }
-    }
+    // In demo mode, re-read the shared fixture before checking revocation.
+    // In production every validation has already been performed by Supabase.
+    this.inMemorySessions = loadStoredSessions();
+    const session = this.inMemorySessions.find(s => s.tokenHash === calculatedHash);
 
     if (!session) {
       return { valid: false, error: 'Access token not recognized or already expired.' };
@@ -217,7 +213,7 @@ class TokenService {
 
     const now = new Date();
     const expiresAt = new Date(session.expiresAt);
-    if (now > expiresAt) {
+    if (now >= expiresAt) {
       return {
         valid: false,
         error: 'Your stay access pass has expired following checkout. Please contact reception.',
@@ -235,8 +231,7 @@ class TokenService {
     }
 
     session.lastActiveAt = now.toISOString();
-    saveStoredSessions(this.inMemorySessions);
-    void updatePortalSessionLastActiveInSupabase(session.id);
+    rateLimiter.reset(`auth:${clientIp}`);
 
     return {
       valid: true,
@@ -248,6 +243,7 @@ class TokenService {
    * Manually revokes a session
    */
   async revokeSession(sessionId: string, reason: string): Promise<boolean> {
+    if (isDemoMode) this.inMemorySessions = loadStoredSessions();
     const session = this.inMemorySessions.find(s => s.id === sessionId);
     if (!session) return false;
 
@@ -262,6 +258,7 @@ class TokenService {
    * Revoke all sessions for a reservation
    */
   async revokeAllForReservation(reservationRef: string, reason: string): Promise<number> {
+    if (isDemoMode) this.inMemorySessions = loadStoredSessions();
     let count = 0;
     const now = new Date().toISOString();
     this.inMemorySessions.forEach(s => {

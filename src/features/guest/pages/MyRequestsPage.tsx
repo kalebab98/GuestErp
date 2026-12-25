@@ -1,17 +1,17 @@
 import { isDemoMode } from '@/lib/supabase';
 import React, { useState, useEffect, useMemo } from 'react';
-import { useNavigate, useSearchParams } from 'react-router-dom';
-import { tokenService } from '@/lib/tokenService';
+import { Navigate, useNavigate, useSearchParams } from 'react-router-dom';
+import { useGuestStay } from '../hooks/useGuestStay';
 import { requestService } from '@/features/requests/requestService';
 import { portalConfigService } from '@/features/config/portalConfigService';
-import { PortalSession, GuestRequest } from '@/types/guestcare';
+import { GuestRequest } from '@/types/guestcare';
 import { StatusBadge, PriorityBadge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
 import { RequestTimeline } from '../components/RequestTimeline';
 import { RequestPhoto } from '../components/RequestPhoto';
 import { ConfirmResolutionModal } from '../components/ConfirmResolutionModal';
-import { PrivateFeedbackModal } from '../components/PrivateFeedbackModal';
 import { GuestBottomNav } from '../components/GuestBottomNav';
+import { FrontDeskContactDialog } from '../components/FrontDeskContactDialog';
 import {
   ArrowLeft,
   MessageSquare,
@@ -25,6 +25,7 @@ import {
   Inbox,
   RefreshCw,
   MessageCircle,
+  Phone,
 } from 'lucide-react';
 import { formatDate, formatTimeAgo } from '@/lib/utils';
 
@@ -33,7 +34,7 @@ type RequestFilter = 'all' | 'active' | 'completed';
 export const MyRequestsPage: React.FC = () => {
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
-  const [session, setSession] = useState<PortalSession | null>(null);
+  const {session, loading, accessUnit} = useGuestStay();
   const [requests, setRequests] = useState<GuestRequest[]>([]);
   const [filter, setFilter] = useState<RequestFilter>('all');
   const [expandedId, setExpandedId] = useState<string | null | undefined>(() => searchParams.get('request') || undefined);
@@ -42,71 +43,14 @@ export const MyRequestsPage: React.FC = () => {
   const [replyErrors, setReplyErrors] = useState<Record<string, string>>({});
   const [refreshing, setRefreshing] = useState(false);
   const [confirmModalRequest, setConfirmModalRequest] = useState<GuestRequest | null>(null);
-  const [feedbackOpen, setFeedbackOpen] = useState(false);
+  const [contactOpen, setContactOpen] = useState(false);
 
   useEffect(() => {
-    let activeReservationRef: string | null = null;
-
-    async function load() {
-      const activeToken = sessionStorage.getItem('guestcare_token');
-      if (activeToken) {
-        const res = await tokenService.validateToken(activeToken);
-        if (res.valid && res.session) {
-          if (!isDemoMode) await Promise.all([requestService.syncFromSupabase(), portalConfigService.syncFromSupabase()]);
-          activeReservationRef = res.session.reservationRef;
-          setSession(res.session);
-          setRequests(requestService.listRequests({ reservationRef: res.session.reservationRef }));
-          return;
-        }
-      }
-
-      if (!isDemoMode) {
-        sessionStorage.removeItem('guestcare_token');
-        navigate('/portal');
-        return;
-      }
-
-      // Support unit-based QR sessions (e.g., ?unit=2B) stored by GuestPortalPage
-      const cachedSessionRaw = sessionStorage.getItem('guestcare_active_session');
-      if (cachedSessionRaw) {
-        try {
-          const parsed = JSON.parse(cachedSessionRaw) as PortalSession;
-          activeReservationRef = parsed.reservationRef;
-          setSession(parsed);
-          setRequests(requestService.listRequests({ reservationRef: parsed.reservationRef }));
-          return;
-        } catch {
-          sessionStorage.removeItem('guestcare_active_session');
-        }
-      }
-
-      navigate('/portal');
-    }
+    if (!session) { setRequests([]); return; }
+    const load = () => setRequests(requestService.listRequests({ reservationRef: session.reservationRef }));
     load();
-
-    const unsubscribe = requestService.subscribe(() => {
-      const ref = activeReservationRef || session?.reservationRef;
-      if (ref) {
-        setRequests(requestService.listRequests({ reservationRef: ref }));
-      }
-    });
-    return () => unsubscribe();
-  }, [navigate, session?.reservationRef]);
-
-  useEffect(() => {
-    if (isDemoMode || !session) return;
-    const timer = window.setInterval(async () => {
-      const token = sessionStorage.getItem('guestcare_token');
-      const result = token ? await tokenService.validateToken(token) : { valid: false };
-      if (!result.valid) {
-        sessionStorage.removeItem('guestcare_token');
-        setSession(null);
-        setRequests([]);
-        navigate('/portal', { replace: true });
-      }
-    }, 30000);
-    return () => window.clearInterval(timer);
-  }, [session, navigate]);
+    return requestService.subscribe(load);
+  }, [session]);
 
   const handleSendReply = async (requestId: string) => {
     const text = replyText[requestId]?.trim();
@@ -145,23 +89,6 @@ export const MyRequestsPage: React.FC = () => {
     });
   };
 
-  const handleFeedbackSubmit = async (feedback: {
-    overallRating: number;
-    cleanlinessRating?: number;
-    staffRating?: number;
-    comfortRating?: number;
-    comments?: string;
-    isAnonymous?: boolean;
-  }) => {
-    if (!session) return;
-    await requestService.submitFeedback({
-      reservationRef: session.reservationRef,
-      apartmentRef: session.apartmentRef,
-      guestName: session.guestName,
-      ...feedback,
-    });
-  };
-
   const activeCount = requests.filter(r => !['closed', 'cancelled'].includes(r.status)).length;
   const completedCount = requests.length - activeCount;
 
@@ -174,6 +101,9 @@ export const MyRequestsPage: React.FC = () => {
     }
     return requests;
   }, [requests, filter]);
+
+  if (loading) return <main role="status" className="min-h-[100dvh] flex items-center justify-center p-6 text-sm text-slate-600">Verifying your stay…</main>;
+  if (!session) return <Navigate to={accessUnit ? `/portal?unit=${encodeURIComponent(accessUnit)}` : '/portal'} replace />;
 
   const unitLabel = session?.apartmentRef.split(' - ')[0];
 
@@ -219,6 +149,7 @@ export const MyRequestsPage: React.FC = () => {
 
           <div className="flex flex-wrap items-center gap-2">
           <Button variant="secondary" onClick={()=>navigate('/portal/messages')}><MessageCircle className="h-4 w-4"/> Message desk</Button>
+          {session && <Button variant="outline" className="hidden md:inline-flex" onClick={() => setContactOpen(true)} aria-haspopup="dialog"><Phone className="h-4 w-4"/> Front Desk</Button>}
           <Button variant="outline" size="md" loading={refreshing} onClick={refreshRequests}>
             <RefreshCw className="h-4 w-4" /> Refresh
           </Button>
@@ -506,11 +437,10 @@ export const MyRequestsPage: React.FC = () => {
         onConfirm={handleConfirmResolution}
       />
 
-      {/* Private Feedback Modal */}
-      <PrivateFeedbackModal
-        isOpen={feedbackOpen}
-        onClose={() => setFeedbackOpen(false)}
-        onSubmit={handleFeedbackSubmit}
+      <FrontDeskContactDialog
+        isOpen={contactOpen && Boolean(session)}
+        onClose={() => setContactOpen(false)}
+        apartmentUnit={unitLabel}
       />
 
       {/* Floating Glass Island Mobile Dock */}
@@ -520,11 +450,7 @@ export const MyRequestsPage: React.FC = () => {
         onNavigateHome={() => navigate('/portal')}
         onNavigateRequests={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
         onNavigateMessages={() => navigate('/portal/messages')}
-        onOpenFeedback={() => setFeedbackOpen(true)}
-        onOpenContact={() => {
-          const phone = portalConfigService.getContact().frontDeskPhone;
-          window.location.href = `tel:${phone.replace(/\s+/g, '')}`;
-        }}
+        onOpenContact={() => { if (session) setContactOpen(true); }}
       />
     </div>
   );

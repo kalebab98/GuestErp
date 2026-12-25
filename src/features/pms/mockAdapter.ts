@@ -358,7 +358,8 @@ export class MockPMSAdapter implements IPMSAdapter {
   }
 
   async getReservation(reservationId: string): Promise<PMSReservation | null> {
-    const res = this.reservations.find(r => r.id.toLowerCase() === reservationId.toLowerCase());
+    const reservations = isDemoMode ? loadLocal(STORAGE_KEY_RESERVATIONS, this.reservations) : this.reservations;
+    const res = reservations.find(r => r.id.toLowerCase() === reservationId.toLowerCase());
     return res ? JSON.parse(JSON.stringify(res)) : null;
   }
 

@@ -1,4 +1,5 @@
 import { isDemoMode, supabase } from './supabase';
+import { forgetGuestDevice } from './guestAccessStorage';
 
 const DEMO_KEY = 'guestcare_demo_staff_session';
 
@@ -27,8 +28,7 @@ export async function signOutStaff(): Promise<void> {
   if (isDemoMode) { sessionStorage.removeItem(DEMO_KEY); return; }
   const { error } = await supabase.auth.signOut();
   if (!error) {
-    sessionStorage.removeItem('guestcare_token');
-    sessionStorage.removeItem('guestcare_active_session');
+    if (sessionStorage.getItem('guestcare_token')) forgetGuestDevice();
     localStorage.removeItem('guestcare_unit_qr_tokens_v1');
   }
   if (error) throw new Error('Sign-out failed. Please try again.');

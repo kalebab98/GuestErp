@@ -458,7 +458,12 @@ export async function insertPortalSessionToSupabase(session: PortalSession): Pro
 export async function validateGuestTokenInSupabase(token: string): Promise<PortalSession | null> {
   if (!canUseLiveSupabase()) return null;
   const { data, error } = await supabase.rpc('validate_guest_session', { token });
-  if (error || !data) return null;
+  if (error) {
+    // Explicit server rejection is permanent; connectivity or service errors are retryable.
+    if (error.code === 'P0001' && error.message === 'Invalid or expired access pass') return null;
+    throw new Error(error.message);
+  }
+  if (!data) return null;
   return {
     id: data.id, reservationRef: data.reservation_ref, apartmentRef: data.apartment_ref,
     guestName: data.guest_name, tokenHash: '', checkInDate: data.check_in_date,

@@ -525,8 +525,9 @@ export const ApartmentQRCodesPage: React.FC = () => {
               required
             />
             <div>
-              <label className="block text-xs font-medium text-slate-700 mb-1">Stay Status</label>
+              <label htmlFor="edit-stay-status" className="block text-xs font-medium text-slate-700 mb-1">Stay Status</label>
               <select
+                id="edit-stay-status"
                 value={editForm.stayStatus}
                 onChange={e => setEditForm({ ...editForm, stayStatus: e.target.value as PMSStayStatus })}
                 className="w-full h-10 rounded-lg border border-slate-300 bg-white px-2.5 text-xs text-slate-900 focus:border-[#11574A] focus:outline-none"
