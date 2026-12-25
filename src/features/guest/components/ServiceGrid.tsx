@@ -1,3 +1,4 @@
+import { useGuestLanguage } from '@/features/guest/i18n/GuestLanguage';
 import React from 'react';
 import { Category } from '@/types/guestcare';
 import { CategoryPicture } from './CategoryPicture';
@@ -76,6 +77,7 @@ export const ServiceGrid: React.FC<ServiceGridProps> = ({
   compactDesktop = false,
   onToggleShowAll,
 }) => {
+  const {t} = useGuestLanguage();
   const displayedCategories = showAll ? categories : categories.slice(0, 6);
 
   return (
@@ -83,10 +85,10 @@ export const ServiceGrid: React.FC<ServiceGridProps> = ({
       <div className="flex items-end justify-between px-0.5">
         <div>
           <h2 className="text-[16px] sm:text-[18px] lg:text-[23px] font-semibold text-slate-900 tracking-[-0.025em]">
-            How can we help?
+            {t("How can we help?")}
           </h2>
           <p className="text-[11.5px] sm:text-xs lg:text-sm text-slate-500 mt-0.5">
-            Select a category for direct dispatch to your apartment
+            {t("Select a category for direct dispatch to your apartment")}
           </p>
         </div>
 
@@ -96,7 +98,7 @@ export const ServiceGrid: React.FC<ServiceGridProps> = ({
             onClick={onToggleShowAll}
             className="shrink-0 whitespace-nowrap text-xs font-semibold text-[#0F4C40] hover:text-[#0B3B31] transition-colors"
           >
-            {showAll ? 'Show less' : `All (${categories.length})`}
+            {showAll ? t("Show less") : `${t("All")} (${categories.length})`}
           </button>
         )}
       </div>
@@ -136,12 +138,12 @@ export const ServiceGrid: React.FC<ServiceGridProps> = ({
               <div className="space-y-1 min-w-0 w-full">
                 <div className="flex items-center justify-between gap-1">
                   <span className="text-[13.5px] sm:text-[14.5px] lg:text-base font-semibold tracking-[-0.015em] text-slate-900 group-hover:text-[#0F4C40] transition-colors break-words">
-                    {displayLabel}
+                    {t(displayLabel)}
                   </span>
                   <ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-slate-300 group-hover:text-[#0F4C40] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all duration-200" />
                 </div>
                 <p className="text-[11px] sm:text-[11.5px] lg:text-[13px] text-slate-500 leading-snug line-clamp-2">
-                  {shortDesc}
+                  {t(shortDesc)}
                 </p>
               </div>
             </button>

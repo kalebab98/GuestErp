@@ -1,0 +1,1552 @@
+{
+  "Returning guest?": {
+    "am": "ከዚህ በፊት ገብተዋል?",
+    "ar": "هل أنت ضيف عائد؟",
+    "fr": "Vous revenez ?"
+  },
+  "Continue to Guest Portal": {
+    "am": "ወደ እንግዳ ፖርታል ይቀጥሉ",
+    "ar": "متابعة إلى بوابة الضيوف",
+    "fr": "Accéder à votre espace"
+  },
+  "Continue your stay": {
+    "am": "ቆይታዎን ይቀጥሉ",
+    "ar": "تابع إقامتك",
+    "fr": "Poursuivre votre séjour"
+  },
+  "Your previous sign-in is remembered on this device.": {
+    "am": "የቀድሞ መግቢያዎ በዚህ መሣሪያ ተቀምጧል።",
+    "ar": "تم حفظ تسجيل دخولك السابق على هذا الجهاز.",
+    "fr": "Votre connexion précédente est mémorisée sur cet appareil."
+  },
+  "We will securely verify your stay before opening the portal.": {
+    "am": "ፖርታሉን ከመክፈታችን በፊት ቆይታዎን በደህንነት እናረጋግጣለን።",
+    "ar": "سنتحقق من إقامتك بأمان قبل فتح البوابة.",
+    "fr": "Nous vérifierons votre séjour avant d'ouvrir votre espace."
+  },
+  "Guest access": {
+    "am": "የእንግዳ መግቢያ",
+    "ar": "دخول الضيوف",
+    "fr": "Accès invité"
+  },
+  "Scan the apartment QR code to begin.": {
+    "am": "ለመጀመር በአፓርታማዎ ውስጥ ያለውን QR ኮድ ያንብቡ።",
+    "ar": "امسح رمز QR داخل شقتك للبدء.",
+    "fr": "Scannez le QR code de votre appartement pour commencer."
+  },
+  "Language": {
+    "am": "ቋንቋ",
+    "ar": "اللغة",
+    "fr": "Langue"
+  },
+  "Apartment": {
+    "am": "አፓርታማ",
+    "ar": "الشقة",
+    "fr": "Appartement"
+  },
+  "Apt": {
+    "am": "አፓርታማ",
+    "ar": "شقة",
+    "fr": "App."
+  },
+  "Verifying your stay…": {
+    "am": "ቆይታዎን በማረጋገጥ ላይ…",
+    "ar": "جارٍ التحقق من إقامتك…",
+    "fr": "Vérification de votre séjour…"
+  },
+  "Loading your stay portal...": {
+    "am": "ፖርታልዎ በመጫን ላይ…",
+    "ar": "جارٍ تحميل بوابة إقامتك…",
+    "fr": "Chargement de votre espace…"
+  },
+  "GuestCare access": {
+    "am": "የGuestCare መግቢያ",
+    "ar": "الدخول إلى GuestCare",
+    "fr": "Accès GuestCare"
+  },
+  "Welcome to Apartment {unit}": {
+    "am": "ወደ አፓርታማ {unit} እንኳን ደህና መጡ",
+    "ar": "مرحبًا بك في الشقة {unit}",
+    "fr": "Bienvenue dans l’appartement {unit}"
+  },
+  "Your sign-in is remembered. Reconnect to verify your stay.": {
+    "am": "መግቢያዎ ተቀምጧል። ቆይታዎን ለማረጋገጥ እንደገና ይገናኙ።",
+    "ar": "تم حفظ تسجيل دخولك. أعد الاتصال للتحقق من إقامتك.",
+    "fr": "Votre connexion est mémorisée. Reconnectez-vous pour vérifier votre séjour."
+  },
+  "Enter the four-digit stay code from reception to open your private guest portal. On your next visit, this browser will remember your sign-in.": {
+    "am": "የግል ፖርታልዎን ለመክፈት ከሪሴፕሽን ያገኙትን ባለአራት አሃዝ ኮድ ያስገቡ። በሚቀጥለው ጊዜ ይህ አሳሽ መግቢያዎን ያስታውሳል።",
+    "ar": "أدخل رمز الإقامة المكوّن من أربعة أرقام من الاستقبال لفتح بوابتك الخاصة. سيتذكر هذا المتصفح دخولك في الزيارة القادمة.",
+    "fr": "Saisissez le code de séjour à quatre chiffres fourni par la réception. Ce navigateur mémorisera votre connexion lors de votre prochaine visite."
+  },
+  "Scan the permanent QR label inside your apartment.": {
+    "am": "በአፓርታማዎ ውስጥ ያለውን ቋሚ QR ኮድ ያንብቡ።",
+    "ar": "امسح رمز QR الدائم داخل شقتك.",
+    "fr": "Scannez le QR code permanent dans votre appartement."
+  },
+  "Retry connection": {
+    "am": "እንደገና ይሞክሩ",
+    "ar": "إعادة الاتصال",
+    "fr": "Réessayer la connexion"
+  },
+  "Use a new stay code": {
+    "am": "አዲስ የቆይታ ኮድ ይጠቀሙ",
+    "ar": "استخدام رمز إقامة جديد",
+    "fr": "Utiliser un nouveau code"
+  },
+  "Stay access code": {
+    "am": "የቆይታ መግቢያ ኮድ",
+    "ar": "رمز دخول الإقامة",
+    "fr": "Code de séjour"
+  },
+  "Unlock Guest Portal": {
+    "am": "የእንግዳ ፖርታል ይክፈቱ",
+    "ar": "فتح بوابة الضيوف",
+    "fr": "Ouvrir l’espace invité"
+  },
+  "Need a code? Contact reception.": {
+    "am": "ኮድ ያስፈልግዎታል? ሪሴፕሽንን ያነጋግሩ።",
+    "ar": "تحتاج إلى رمز؟ تواصل مع الاستقبال.",
+    "fr": "Besoin d’un code ? Contactez la réception."
+  },
+  "Return to Home": {
+    "am": "ወደ መነሻ ይመለሱ",
+    "ar": "العودة للرئيسية",
+    "fr": "Retour à l’accueil"
+  },
+  "Home": {
+    "am": "መነሻ",
+    "ar": "الرئيسية",
+    "fr": "Accueil"
+  },
+  "Portal": {
+    "am": "ፖርታል",
+    "ar": "البوابة",
+    "fr": "Espace invité"
+  },
+  "My Requests": {
+    "am": "ጥያቄዎቼ",
+    "ar": "طلباتي",
+    "fr": "Mes demandes"
+  },
+  "Requests": {
+    "am": "ጥያቄዎች",
+    "ar": "الطلبات",
+    "fr": "Demandes"
+  },
+  "Messages": {
+    "am": "መልዕክቶች",
+    "ar": "الرسائل",
+    "fr": "Messages"
+  },
+  "Feedback": {
+    "am": "አስተያየት",
+    "ar": "الملاحظات",
+    "fr": "Avis"
+  },
+  "Front Desk": {
+    "am": "ሪሴፕሽን",
+    "ar": "الاستقبال",
+    "fr": "Réception"
+  },
+  "Good morning": {
+    "am": "እንደምን አደሩ",
+    "ar": "صباح الخير",
+    "fr": "Bonjour"
+  },
+  "Good afternoon": {
+    "am": "እንደምን ዋሉ",
+    "ar": "مساء الخير",
+    "fr": "Bonjour"
+  },
+  "Good evening": {
+    "am": "እንደምን አመሹ",
+    "ar": "مساء الخير",
+    "fr": "Bonsoir"
+  },
+  "Until": {
+    "am": "እስከ",
+    "ar": "حتى",
+    "fr": "Jusqu’au"
+  },
+  "Explore Services": {
+    "am": "አገልግሎቶችን ይመልከቱ",
+    "ar": "استكشف الخدمات",
+    "fr": "Découvrir les services"
+  },
+  "Explore services": {
+    "am": "አገልግሎቶችን ይመልከቱ",
+    "ar": "استكشف الخدمات",
+    "fr": "Découvrir les services"
+  },
+  "Make yourself at home": {
+    "am": "እንደ ቤትዎ ይሰማዎት",
+    "ar": "اشعر وكأنك في منزلك",
+    "fr": "Faites comme chez vous"
+  },
+  "Your stay, made easier. Request services, report an issue or message the front desk — all in one place.": {
+    "am": "ቆይታዎን ቀላል እናደርጋለን። አገልግሎት ይጠይቁ፣ ችግር ያሳውቁ ወይም ሪሴፕሽንን ያነጋግሩ።",
+    "ar": "إقامة أسهل. اطلب الخدمات أو أبلغ عن مشكلة أو راسل الاستقبال، كل ذلك في مكان واحد.",
+    "fr": "Simplifiez votre séjour. Demandez un service, signalez un problème ou écrivez à la réception, au même endroit."
+  },
+  "Guest services": {
+    "am": "የእንግዳ አገልግሎቶች",
+    "ar": "خدمات الضيوف",
+    "fr": "Services aux voyageurs"
+  },
+  "Search guest services and information": {
+    "am": "አገልግሎትና መረጃ ይፈልጉ",
+    "ar": "ابحث عن الخدمات والمعلومات",
+    "fr": "Rechercher des services et informations"
+  },
+  "Search for services, local contacts or information...": {
+    "am": "አገልግሎት፣ አድራሻ ወይም መረጃ ይፈልጉ…",
+    "ar": "ابحث عن خدمات أو جهات اتصال أو معلومات…",
+    "fr": "Rechercher des services, contacts ou informations…"
+  },
+  "Clear search": {
+    "am": "ፍለጋን ያጥፉ",
+    "ar": "مسح البحث",
+    "fr": "Effacer la recherche"
+  },
+  "Clear Search": {
+    "am": "ፍለጋን ያጥፉ",
+    "ar": "مسح البحث",
+    "fr": "Effacer la recherche"
+  },
+  "Room Wi-Fi": {
+    "am": "የክፍል Wi-Fi",
+    "ar": "واي فاي الشقة",
+    "fr": "Wi-Fi du logement"
+  },
+  "Show Wi-Fi QR Code": {
+    "am": "የWi-Fi QR ኮድ ያሳዩ",
+    "ar": "عرض رمز QR للواي فاي",
+    "fr": "Afficher le QR code Wi-Fi"
+  },
+  "Scan to connect Wi-Fi": {
+    "am": "Wi-Fi ለመገናኘት ያንብቡ",
+    "ar": "امسح للاتصال بالواي فاي",
+    "fr": "Scanner pour se connecter"
+  },
+  "Copied": {
+    "am": "ተቀድቷል",
+    "ar": "تم النسخ",
+    "fr": "Copié"
+  },
+  "Copy": {
+    "am": "ይቅዱ",
+    "ar": "نسخ",
+    "fr": "Copier"
+  },
+  "Network": {
+    "am": "አውታረ መረብ",
+    "ar": "الشبكة",
+    "fr": "Réseau"
+  },
+  "Password": {
+    "am": "የይለፍ ቃል",
+    "ar": "كلمة المرور",
+    "fr": "Mot de passe"
+  },
+  "Not provided": {
+    "am": "አልተሰጠም",
+    "ar": "غير متوفر",
+    "fr": "Non renseigné"
+  },
+  "Wi-Fi details are not available yet. Please contact the front desk.": {
+    "am": "የWi-Fi መረጃ ገና አልተገኘም። ሪሴፕሽንን ያነጋግሩ።",
+    "ar": "معلومات الواي فاي غير متوفرة بعد. يرجى التواصل مع الاستقبال.",
+    "fr": "Les informations Wi-Fi ne sont pas encore disponibles. Contactez la réception."
+  },
+  "Message desk": {
+    "am": "ለሪሴፕሽን መልዕክት",
+    "ar": "راسل الاستقبال",
+    "fr": "Écrire à la réception"
+  },
+  "Message front desk": {
+    "am": "ለሪሴፕሽን መልዕክት",
+    "ar": "راسل الاستقبال",
+    "fr": "Écrire à la réception"
+  },
+  "Message Front Desk": {
+    "am": "ለሪሴፕሽን መልዕክት ይላኩ",
+    "ar": "راسل الاستقبال",
+    "fr": "Écrire à la réception"
+  },
+  "Quick Dial & Rides": {
+    "am": "ፈጣን ጥሪና መጓጓዣ",
+    "ar": "اتصال سريع ومواصلات",
+    "fr": "Appels et transport"
+  },
+  "Wi-Fi QR": {
+    "am": "የWi-Fi QR",
+    "ar": "رمز Wi-Fi",
+    "fr": "QR Wi-Fi"
+  },
+  "Medical Store": {
+    "am": "መድሃኒት ቤት",
+    "ar": "الصيدلية",
+    "fr": "Pharmacie"
+  },
+  "Medical store": {
+    "am": "መድሃኒት ቤት",
+    "ar": "الصيدلية",
+    "fr": "Pharmacie"
+  },
+  "WhatsApp Desk": {
+    "am": "የሪሴፕሽን WhatsApp",
+    "ar": "واتساب الاستقبال",
+    "fr": "WhatsApp réception"
+  },
+  "WhatsApp Front Desk": {
+    "am": "የሪሴፕሽን WhatsApp",
+    "ar": "واتساب الاستقبال",
+    "fr": "WhatsApp réception"
+  },
+  "Service Marked Completed by Staff": {
+    "am": "አገልግሎቱ ተጠናቋል",
+    "ar": "أعلن الفريق إتمام الخدمة",
+    "fr": "Service terminé par l’équipe"
+  },
+  "Action Required": {
+    "am": "ማረጋገጫ ያስፈልጋል",
+    "ar": "يلزم اتخاذ إجراء",
+    "fr": "Action requise"
+  },
+  "Confirm Satisfaction or Reopen": {
+    "am": "ያረጋግጡ ወይም እንደገና ይክፈቱ",
+    "ar": "أكد رضاك أو أعد فتح الطلب",
+    "fr": "Confirmer ou rouvrir"
+  },
+  "Latest front-desk message": {
+    "am": "የሪሴፕሽን የቅርብ መልዕክት",
+    "ar": "آخر رسالة من الاستقبال",
+    "fr": "Dernier message de la réception"
+  },
+  "Latest reply from staff": {
+    "am": "የሰራተኛ የቅርብ ምላሽ",
+    "ar": "آخر رد من الفريق",
+    "fr": "Dernière réponse de l’équipe"
+  },
+  "Latest staff reply": {
+    "am": "የሰራተኛ የቅርብ ምላሽ",
+    "ar": "آخر رد من الفريق",
+    "fr": "Dernière réponse de l’équipe"
+  },
+  "Read": {
+    "am": "ያንብቡ",
+    "ar": "اقرأ",
+    "fr": "Lire"
+  },
+  "Track": {
+    "am": "ይከታተሉ",
+    "ar": "تتبع",
+    "fr": "Suivre"
+  },
+  "Quick Dial Matches": {
+    "am": "ተመሳሳይ አድራሻዎች",
+    "ar": "نتائج جهات الاتصال",
+    "fr": "Contacts correspondants"
+  },
+  "No matches for": {
+    "am": "ምንም ውጤት የለም",
+    "ar": "لا توجد نتائج لـ",
+    "fr": "Aucun résultat pour"
+  },
+  "Try searching towels, laundry, coffee, RIDE, pharmacy, or checkout — or contact Front Desk.": {
+    "am": "ፎጣ፣ ልብስ ማጠብ፣ ቡና፣ መጓጓዣ፣ መድሃኒት ቤት ወይም መውጫ ይፈልጉ፤ ወይም ሪሴፕሽንን ያነጋግሩ።",
+    "ar": "جرّب البحث عن المناشف أو الغسيل أو القهوة أو النقل أو الصيدلية أو المغادرة، أو اتصل بالاستقبال.",
+    "fr": "Essayez serviettes, blanchisserie, café, transport, pharmacie ou départ, ou contactez la réception."
+  },
+  "Stay information and help": {
+    "am": "የቆይታ መረጃና እርዳታ",
+    "ar": "معلومات الإقامة والمساعدة",
+    "fr": "Informations et aide"
+  },
+  "Your stay": {
+    "am": "ቆይታዎ",
+    "ar": "إقامتك",
+    "fr": "Votre séjour"
+  },
+  "Active requests": {
+    "am": "በሂደት ላይ ያሉ ጥያቄዎች",
+    "ar": "الطلبات النشطة",
+    "fr": "Demandes actives"
+  },
+  "Total requests": {
+    "am": "ጠቅላላ ጥያቄዎች",
+    "ar": "إجمالي الطلبات",
+    "fr": "Total des demandes"
+  },
+  "Open latest staff reply": {
+    "am": "የሰራተኛ ምላሽን ይክፈቱ",
+    "ar": "افتح آخر رد من الفريق",
+    "fr": "Ouvrir la dernière réponse"
+  },
+  "Open conversation": {
+    "am": "ውይይት ይክፈቱ",
+    "ar": "افتح المحادثة",
+    "fr": "Ouvrir la conversation"
+  },
+  "View my requests": {
+    "am": "ጥያቄዎቼን ይመልከቱ",
+    "ar": "عرض طلباتي",
+    "fr": "Voir mes demandes"
+  },
+  "Direct to Management": {
+    "am": "በቀጥታ ለማኔጅመንት",
+    "ar": "مباشرة إلى الإدارة",
+    "fr": "Directement à la direction"
+  },
+  "Private Feedback": {
+    "am": "የግል አስተያየት",
+    "ar": "ملاحظات خاصة",
+    "fr": "Avis privé"
+  },
+  "Share thoughts anytime during your stay": {
+    "am": "በቆይታዎ ወቅት አስተያየት ይስጡ",
+    "ar": "شارك رأيك في أي وقت خلال إقامتك",
+    "fr": "Partagez votre avis à tout moment"
+  },
+  "Rate Stay": {
+    "am": "ቆይታዎን ይገምግሙ",
+    "ar": "قيّم إقامتك",
+    "fr": "Évaluer le séjour"
+  },
+  "Need Immediate Help?": {
+    "am": "አስቸኳይ እርዳታ ይፈልጋሉ?",
+    "ar": "هل تحتاج مساعدة فورية؟",
+    "fr": "Besoin d’aide immédiate ?"
+  },
+  "Contact the team through your requests.": {
+    "am": "በጥያቄዎችዎ በኩል ቡድኑን ያነጋግሩ።",
+    "ar": "تواصل مع الفريق عبر طلباتك.",
+    "fr": "Contactez l’équipe via vos demandes."
+  },
+  "Call": {
+    "am": "ይደውሉ",
+    "ar": "اتصال",
+    "fr": "Appeler"
+  },
+  "View": {
+    "am": "ይመልከቱ",
+    "ar": "عرض",
+    "fr": "Voir"
+  },
+  "Sign out on this device": {
+    "am": "ከዚህ መሣሪያ ይውጡ",
+    "ar": "تسجيل الخروج من هذا الجهاز",
+    "fr": "Se déconnecter sur cet appareil"
+  },
+  "Connect to Apartment Wi-Fi": {
+    "am": "ከአፓርታማ Wi-Fi ጋር ይገናኙ",
+    "ar": "اتصل بواي فاي الشقة",
+    "fr": "Se connecter au Wi-Fi"
+  },
+  "Point another phone or tablet camera at this code to join automatically": {
+    "am": "ለመገናኘት የሌላ ስልክ ካሜራ በኮዱ ላይ ያነጣጥሩ",
+    "ar": "وجّه كاميرا هاتف آخر نحو الرمز للاتصال تلقائيًا",
+    "fr": "Pointez la caméra d’un autre appareil vers ce code"
+  },
+  "Generating Wi-Fi QR...": {
+    "am": "የWi-Fi QR በመፍጠር ላይ…",
+    "ar": "جارٍ إنشاء رمز Wi-Fi…",
+    "fr": "Génération du QR Wi-Fi…"
+  },
+  "Password Copied": {
+    "am": "የይለፍ ቃል ተቀድቷል",
+    "ar": "تم نسخ كلمة المرور",
+    "fr": "Mot de passe copié"
+  },
+  "Copy Wi-Fi Password": {
+    "am": "የWi-Fi ይለፍ ቃል ይቅዱ",
+    "ar": "نسخ كلمة مرور Wi-Fi",
+    "fr": "Copier le mot de passe Wi-Fi"
+  },
+  "Back to Portal": {
+    "am": "ወደ ፖርታል ይመለሱ",
+    "ar": "العودة إلى البوابة",
+    "fr": "Retour à l’espace invité"
+  },
+  "My Requests & History": {
+    "am": "ጥያቄዎቼና ታሪክ",
+    "ar": "طلباتي وسجلها",
+    "fr": "Mes demandes et historique"
+  },
+  "Track service requests and message the team": {
+    "am": "ጥያቄዎችዎን ይከታተሉ እና ለቡድኑ መልዕክት ይላኩ",
+    "ar": "تابع طلباتك وراسل الفريق",
+    "fr": "Suivez vos demandes et écrivez à l’équipe"
+  },
+  "Refresh": {
+    "am": "ያድሱ",
+    "ar": "تحديث",
+    "fr": "Actualiser"
+  },
+  "Refresh messages": {
+    "am": "መልዕክቶችን ያድሱ",
+    "ar": "تحديث الرسائل",
+    "fr": "Actualiser les messages"
+  },
+  "New Request": {
+    "am": "አዲስ ጥያቄ",
+    "ar": "طلب جديد",
+    "fr": "Nouvelle demande"
+  },
+  "No requests submitted yet": {
+    "am": "ገና ጥያቄ አልቀረበም",
+    "ar": "لم تُرسل أي طلبات بعد",
+    "fr": "Aucune demande envoyée"
+  },
+  "No requests in this view": {
+    "am": "በዚህ ክፍል ጥያቄ የለም",
+    "ar": "لا توجد طلبات في هذا العرض",
+    "fr": "Aucune demande dans cette vue"
+  },
+  "Whenever you need housekeeping, extra towels, laundry, maintenance, or local delivery, tap below to send a request.": {
+    "am": "ጽዳት፣ ፎጣ፣ ልብስ ማጠብ፣ ጥገና ወይም ማድረስ ሲፈልጉ ከታች ጥያቄ ያቅርቡ።",
+    "ar": "عند الحاجة إلى التنظيف أو المناشف أو الغسيل أو الصيانة أو التوصيل، اضغط أدناه لإرسال طلب.",
+    "fr": "Pour le ménage, des serviettes, la blanchisserie, la maintenance ou la livraison, envoyez une demande ci-dessous."
+  },
+  "Browse Services": {
+    "am": "አገልግሎቶችን ይመልከቱ",
+    "ar": "تصفح الخدمات",
+    "fr": "Parcourir les services"
+  },
+  "Hide details": {
+    "am": "ዝርዝር ይደብቁ",
+    "ar": "إخفاء التفاصيل",
+    "fr": "Masquer les détails"
+  },
+  "Staff marked this request as resolved.": {
+    "am": "ሰራተኞች ጥያቄውን እንደተፈታ አመልክተዋል።",
+    "ar": "حدد الفريق هذا الطلب كمحلول.",
+    "fr": "L’équipe a indiqué que cette demande est résolue."
+  },
+  "Please confirm if everything is completed to your satisfaction.": {
+    "am": "ሁሉም ነገር በአግባቡ መጠናቀቁን ያረጋግጡ።",
+    "ar": "يرجى تأكيد أن كل شيء تم بما يرضيك.",
+    "fr": "Veuillez confirmer que tout est satisfaisant."
+  },
+  "Confirm or Reopen": {
+    "am": "ያረጋግጡ ወይም ይክፈቱ",
+    "ar": "تأكيد أو إعادة فتح",
+    "fr": "Confirmer ou rouvrir"
+  },
+  "Reopened by you.": {
+    "am": "በእርስዎ እንደገና ተከፍቷል።",
+    "ar": "أعدت فتح الطلب.",
+    "fr": "Vous avez rouvert cette demande."
+  },
+  "Priority escalation sent to duty manager.": {
+    "am": "ጥያቄው ለኃላፊው ተላልፏል።",
+    "ar": "تم تصعيد الطلب إلى المدير المناوب.",
+    "fr": "Demande transmise au responsable de permanence."
+  },
+  "Attached Photos": {
+    "am": "የተያያዙ ፎቶዎች",
+    "ar": "الصور المرفقة",
+    "fr": "Photos jointes"
+  },
+  "Messages with staff": {
+    "am": "ከሰራተኞች ጋር መልዕክቶች",
+    "ar": "الرسائل مع الفريق",
+    "fr": "Messages avec l’équipe"
+  },
+  "No messages yet. Send a quick note to the team below if needed.": {
+    "am": "ገና መልዕክት የለም። ከታች መልዕክት ይላኩ።",
+    "ar": "لا توجد رسائل بعد. أرسل ملاحظة للفريق أدناه عند الحاجة.",
+    "fr": "Aucun message. Écrivez à l’équipe ci-dessous si nécessaire."
+  },
+  "Conversation": {
+    "am": "ውይይት",
+    "ar": "المحادثة",
+    "fr": "Conversation"
+  },
+  "Write a message to staff": {
+    "am": "ለሰራተኞች መልዕክት ይጻፉ",
+    "ar": "اكتب رسالة للفريق",
+    "fr": "Écrire à l’équipe"
+  },
+  "Write a message to staff...": {
+    "am": "ለሰራተኞች መልዕክት ይጻፉ…",
+    "ar": "اكتب رسالة للفريق…",
+    "fr": "Écrire à l’équipe…"
+  },
+  "Send message": {
+    "am": "መልዕክት ይላኩ",
+    "ar": "إرسال رسالة",
+    "fr": "Envoyer le message"
+  },
+  "Sending…": {
+    "am": "በመላክ ላይ…",
+    "ar": "جارٍ الإرسال…",
+    "fr": "Envoi…"
+  },
+  "Send": {
+    "am": "ይላኩ",
+    "ar": "إرسال",
+    "fr": "Envoyer"
+  },
+  "Confirm Service Resolution": {
+    "am": "አገልግሎቱን ያረጋግጡ",
+    "ar": "تأكيد حل الطلب",
+    "fr": "Confirmer la résolution"
+  },
+  "Team notes:": {
+    "am": "የቡድኑ ማስታወሻ፦",
+    "ar": "ملاحظات الفريق:",
+    "fr": "Notes de l’équipe :"
+  },
+  "Has this issue been resolved to your full satisfaction?": {
+    "am": "ችግሩ በሚያረካዎት መልኩ ተፈቷል?",
+    "ar": "هل حُلّت المشكلة بما يرضيك تمامًا؟",
+    "fr": "Ce problème a-t-il été résolu à votre entière satisfaction ?"
+  },
+  "Yes, fully resolved": {
+    "am": "አዎ፣ ሙሉ በሙሉ ተፈቷል",
+    "ar": "نعم، تم الحل تمامًا",
+    "fr": "Oui, entièrement résolu"
+  },
+  "Close this ticket": {
+    "am": "ይህን ጥያቄ ይዝጉ",
+    "ar": "إغلاق هذا الطلب",
+    "fr": "Clore cette demande"
+  },
+  "No, problem persists": {
+    "am": "አይ፣ ችግሩ ቀጥሏል",
+    "ar": "لا، المشكلة مستمرة",
+    "fr": "Non, le problème persiste"
+  },
+  "Reopen immediately": {
+    "am": "አሁኑኑ ይክፈቱ",
+    "ar": "إعادة الفتح فورًا",
+    "fr": "Rouvrir immédiatement"
+  },
+  "Any kind words for the attending team member...": {
+    "am": "ለረዳዎት ሰራተኛ አስተያየት…",
+    "ar": "كلمات تقدير لعضو الفريق…",
+    "fr": "Un mot pour la personne qui vous a aidé…"
+  },
+  "This ticket will reopen as high priority for immediate escalation.": {
+    "am": "ጥያቄው በከፍተኛ ቅድሚያ እንደገና ይከፈታል።",
+    "ar": "سيُعاد فتح الطلب بأولوية عالية للتصعيد الفوري.",
+    "fr": "La demande sera rouverte avec une priorité élevée."
+  },
+  "e.g., The shower valve was checked, but hot water pressure is still low...": {
+    "am": "ለምሳሌ፣ የሻወር ቫልቭ ታይቷል፣ ግን የሙቅ ውሃ ግፊት ዝቅተኛ ነው…",
+    "ar": "مثلاً، تم فحص صمام الدش لكن ضغط الماء الساخن ما زال منخفضًا…",
+    "fr": "Ex. : la douche a été vérifiée, mais la pression d’eau chaude reste faible…"
+  },
+  "Cancel": {
+    "am": "ይሰርዙ",
+    "ar": "إلغاء",
+    "fr": "Annuler"
+  },
+  "Reopen Ticket": {
+    "am": "ጥያቄውን ይክፈቱ",
+    "ar": "إعادة فتح الطلب",
+    "fr": "Rouvrir la demande"
+  },
+  "Confirm & Close": {
+    "am": "ያረጋግጡ እና ይዝጉ",
+    "ar": "تأكيد وإغلاق",
+    "fr": "Confirmer et clôturer"
+  },
+  "Contact Front Desk": {
+    "am": "ሪሴፕሽንን ያነጋግሩ",
+    "ar": "اتصل بالاستقبال",
+    "fr": "Contacter la réception"
+  },
+  "Choose how you would like to get in touch.": {
+    "am": "የመገናኛ መንገድ ይምረጡ።",
+    "ar": "اختر طريقة التواصل التي تفضلها.",
+    "fr": "Choisissez votre moyen de contact."
+  },
+  "Close contact options": {
+    "am": "የመገናኛ አማራጮችን ይዝጉ",
+    "ar": "إغلاق خيارات التواصل",
+    "fr": "Fermer les options de contact"
+  },
+  "Not configured": {
+    "am": "አልተዘጋጀም",
+    "ar": "غير مهيأ",
+    "fr": "Non configuré"
+  },
+  "Phone call": {
+    "am": "የስልክ ጥሪ",
+    "ar": "مكالمة هاتفية",
+    "fr": "Appel téléphonique"
+  },
+  "Contact details are not available. You can still use Messages to reach the front desk.": {
+    "am": "የመገናኛ መረጃ የለም። በመልዕክት ሪሴፕሽንን ማነጋገር ይችላሉ።",
+    "ar": "بيانات الاتصال غير متوفرة. يمكنك مراسلة الاستقبال عبر الرسائل.",
+    "fr": "Les coordonnées ne sont pas disponibles. Utilisez la messagerie pour joindre la réception."
+  },
+  "Guest Navigation": {
+    "am": "የእንግዳ ማውጫ",
+    "ar": "تنقل الضيوف",
+    "fr": "Navigation invité"
+  },
+  "Frequently Asked Questions": {
+    "am": "ተደጋጋሚ ጥያቄዎች",
+    "ar": "الأسئلة الشائعة",
+    "fr": "Questions fréquentes"
+  },
+  "Quick answers about your apartment and stay": {
+    "am": "ስለ አፓርታማና ቆይታዎ ፈጣን መልሶች",
+    "ar": "إجابات سريعة عن شقتك وإقامتك",
+    "fr": "Réponses sur votre logement et votre séjour"
+  },
+  "topics": {
+    "am": "ርዕሶች",
+    "ar": "مواضيع",
+    "fr": "sujets"
+  },
+  "Direct call, WhatsApp, or front desk delivery": {
+    "am": "በስልክ፣ WhatsApp ወይም ሪሴፕሽን በኩል",
+    "ar": "اتصال أو واتساب أو توصيل عبر الاستقبال",
+    "fr": "Appel, WhatsApp ou livraison via la réception"
+  },
+  "contacts": {
+    "am": "አድራሻዎች",
+    "ar": "جهات اتصال",
+    "fr": "contacts"
+  },
+  "Details": {
+    "am": "ዝርዝር",
+    "ar": "التفاصيل",
+    "fr": "Détails"
+  },
+  "more": {
+    "am": "ተጨማሪ",
+    "ar": "المزيد",
+    "fr": "plus"
+  },
+  "Local Directory & Quick Dial": {
+    "am": "የአካባቢ አድራሻዎች",
+    "ar": "دليل الخدمات والاتصال السريع",
+    "fr": "Annuaire local"
+  },
+  "Tap any number to dial directly, message on WhatsApp, or order via Front Desk": {
+    "am": "ለመደወል፣ WhatsApp ለመላክ ወይም በሪሴፕሽን ለማዘዝ ቁጥሩን ይንኩ",
+    "ar": "اضغط على أي رقم للاتصال أو المراسلة عبر واتساب أو الطلب من الاستقبال",
+    "fr": "Touchez un numéro pour appeler, écrire sur WhatsApp ou commander via la réception"
+  },
+  "Search rides, pharmacy, coffee, food...": {
+    "am": "መጓጓዣ፣ መድሃኒት፣ ቡና፣ ምግብ ይፈልጉ…",
+    "ar": "ابحث عن النقل أو الصيدلية أو القهوة أو الطعام…",
+    "fr": "Rechercher transport, pharmacie, café, repas…"
+  },
+  "No matching contacts found.": {
+    "am": "ተመሳሳይ አድራሻ አልተገኘም።",
+    "ar": "لم يتم العثور على جهات اتصال مطابقة.",
+    "fr": "Aucun contact correspondant."
+  },
+  "Order": {
+    "am": "ያዙ",
+    "ar": "اطلب",
+    "fr": "Commander"
+  },
+  "Attach photos (optional)": {
+    "am": "ፎቶ ያያይዙ (አማራጭ)",
+    "ar": "إرفاق صور (اختياري)",
+    "fr": "Joindre des photos (facultatif)"
+  },
+  "Add up to {count} photos of the issue. Photos are compressed and visible only to your stay and authorized staff.": {
+    "am": "እስከ {count} የችግሩ ፎቶዎች ያክሉ። ፎቶዎች የሚታዩት ለእርስዎና ለተፈቀዱ ሰራተኞች ብቻ ነው።",
+    "ar": "أضف حتى {count} صور للمشكلة. تُضغط الصور ولا يراها إلا أطراف إقامتك والفريق المخوّل.",
+    "fr": "Ajoutez jusqu’à {count} photos. Elles sont compressées et accessibles uniquement aux occupants de votre séjour et au personnel autorisé."
+  },
+  "Attach request photos": {
+    "am": "የጥያቄ ፎቶዎችን ያያይዙ",
+    "ar": "إرفاق صور الطلب",
+    "fr": "Joindre des photos à la demande"
+  },
+  "Take request photo": {
+    "am": "የጥያቄ ፎቶ ያንሱ",
+    "ar": "التقاط صورة للطلب",
+    "fr": "Photographier le problème"
+  },
+  "Choose photos": {
+    "am": "ፎቶዎችን ይምረጡ",
+    "ar": "اختر الصور",
+    "fr": "Choisir des photos"
+  },
+  "Take photo": {
+    "am": "ፎቶ ያንሱ",
+    "ar": "التقاط صورة",
+    "fr": "Prendre une photo"
+  },
+  "Preparing photos…": {
+    "am": "ፎቶዎች በዝግጅት ላይ…",
+    "ar": "جارٍ تجهيز الصور…",
+    "fr": "Préparation des photos…"
+  },
+  "Popular Requests": {
+    "am": "ተወዳጅ ጥያቄዎች",
+    "ar": "الطلبات الشائعة",
+    "fr": "Demandes courantes"
+  },
+  "Quickly request frequently needed services": {
+    "am": "ብዙ ጊዜ የሚፈለጉ አገልግሎቶችን በፍጥነት ይጠይቁ",
+    "ar": "اطلب الخدمات الأكثر استخدامًا بسرعة",
+    "fr": "Demandez rapidement les services les plus utiles"
+  },
+  "Swipe": {
+    "am": "ያንሸራትቱ",
+    "ar": "اسحب",
+    "fr": "Balayez"
+  },
+  "Private In-Stay Feedback": {
+    "am": "የግል የቆይታ አስተያየት",
+    "ar": "ملاحظات خاصة خلال الإقامة",
+    "fr": "Avis privé pendant le séjour"
+  },
+  "Shared directly with general management to ensure your stay exceeds expectations": {
+    "am": "በቀጥታ ለማኔጅመንት ይደርሳል",
+    "ar": "تُشارك مباشرة مع الإدارة العامة لتحسين إقامتك",
+    "fr": "Transmis directement à la direction pour améliorer votre séjour"
+  },
+  "Your feedback is reviewed in real-time by leadership so we can immediately address anything during your stay.": {
+    "am": "በቆይታዎ ወቅት ጉዳዮችን ለመፍታት አመራሩ አስተያየትዎን ይመለከታል።",
+    "ar": "تراجع الإدارة ملاحظاتك لمعالجة أي مشكلة خلال إقامتك.",
+    "fr": "La direction examine vos commentaires pour résoudre les problèmes pendant votre séjour."
+  },
+  "Is there anything we could do to make your stay more comfortable today?": {
+    "am": "ቆይታዎን የበለጠ ምቹ ለማድረግ ምን እናድርግ?",
+    "ar": "هل يمكننا فعل شيء لجعل إقامتك أكثر راحة اليوم؟",
+    "fr": "Que pouvons-nous faire pour rendre votre séjour plus agréable aujourd’hui ?"
+  },
+  "Submit anonymously (keep my name private from staff)": {
+    "am": "ስምዎን ሳይገልጹ ይላኩ",
+    "ar": "إرسال دون الكشف عن اسمي للفريق",
+    "fr": "Envoyer anonymement (masquer mon nom au personnel)"
+  },
+  "Send Private Feedback": {
+    "am": "የግል አስተያየት ይላኩ",
+    "ar": "إرسال ملاحظات خاصة",
+    "fr": "Envoyer un avis privé"
+  },
+  "Photo unavailable": {
+    "am": "ፎቶ አይገኝም",
+    "ar": "الصورة غير متاحة",
+    "fr": "Photo indisponible"
+  },
+  "Loading photo…": {
+    "am": "ፎቶ በመጫን ላይ…",
+    "ar": "جارٍ تحميل الصورة…",
+    "fr": "Chargement de la photo…"
+  },
+  "Close photo": {
+    "am": "ፎቶ ይዝጉ",
+    "ar": "إغلاق الصورة",
+    "fr": "Fermer la photo"
+  },
+  "Progress Timeline": {
+    "am": "የሂደት ታሪክ",
+    "ar": "مراحل التقدم",
+    "fr": "Chronologie"
+  },
+  "Reopened by you": {
+    "am": "እንደገና በእርስዎ ተከፍቷል",
+    "ar": "أعدت فتح الطلب",
+    "fr": "Rouvert par vous"
+  },
+  "Marked unresolved. Our team has been alerted for priority follow-up.": {
+    "am": "ችግሩ አልተፈታም። ለቡድኑ ተላልፏል።",
+    "ar": "تم وضع علامة غير محلول وإبلاغ الفريق للمتابعة ذات الأولوية.",
+    "fr": "Non résolu. Notre équipe a été alertée pour un suivi prioritaire."
+  },
+  "Attending:": {
+    "am": "ተከታታይ፦",
+    "ar": "المسؤول:",
+    "fr": "Intervenant :"
+  },
+  "Resolution Note": {
+    "am": "የመፍትሔ ማስታወሻ",
+    "ar": "ملاحظة الحل",
+    "fr": "Note de résolution"
+  },
+  "How can we help?": {
+    "am": "እንዴት እንርዳዎት?",
+    "ar": "كيف يمكننا مساعدتك؟",
+    "fr": "Comment pouvons-nous vous aider ?"
+  },
+  "Select a category for direct dispatch to your apartment": {
+    "am": "ወደ አፓርታማዎ አገልግሎት ለመጠየቅ ምድብ ይምረጡ",
+    "ar": "اختر فئة لإرسال الخدمة إلى شقتك مباشرة",
+    "fr": "Choisissez une catégorie pour une intervention dans votre logement"
+  },
+  "Show less": {
+    "am": "ያሳንሱ",
+    "ar": "عرض أقل",
+    "fr": "Voir moins"
+  },
+  "All": {
+    "am": "ሁሉም",
+    "ar": "الكل",
+    "fr": "Toutes"
+  },
+  "Active": {
+    "am": "በሂደት ላይ",
+    "ar": "نشطة",
+    "fr": "Actives"
+  },
+  "Completed": {
+    "am": "የተጠናቀቁ",
+    "ar": "مكتملة",
+    "fr": "Terminées"
+  },
+  "Quick select": {
+    "am": "ፈጣን ምርጫ",
+    "ar": "اختيار سريع",
+    "fr": "Sélection rapide"
+  },
+  "Or add items to deliver": {
+    "am": "ወይም የሚደርሱ እቃዎችን ይምረጡ",
+    "ar": "أو أضف عناصر للتوصيل",
+    "fr": "Ou ajoutez des articles à livrer"
+  },
+  "Selected to Deliver": {
+    "am": "ለማድረስ የተመረጡ",
+    "ar": "عناصر مختارة للتوصيل",
+    "fr": "Articles sélectionnés"
+  },
+  "Clear all": {
+    "am": "ሁሉን ያጥፉ",
+    "ar": "مسح الكل",
+    "fr": "Tout effacer"
+  },
+  "General issue / What do you need?": {
+    "am": "ጠቅላላ ችግር / ምን ይፈልጋሉ?",
+    "ar": "المشكلة العامة / ماذا تحتاج؟",
+    "fr": "Problème ou besoin"
+  },
+  "Additional note (optional)": {
+    "am": "ተጨማሪ ማስታወሻ (አማራጭ)",
+    "ar": "ملاحظة إضافية (اختياري)",
+    "fr": "Note supplémentaire (facultatif)"
+  },
+  "Preferred time, brand preference, or extra details...": {
+    "am": "የሚመርጡት ጊዜ፣ ብራንድ ወይም ተጨማሪ ዝርዝር…",
+    "ar": "الوقت المفضل أو العلامة التجارية أو تفاصيل أخرى…",
+    "fr": "Heure souhaitée, préférence ou détails…"
+  },
+  "Describe your main issue or request...": {
+    "am": "ችግርዎን ወይም ጥያቄዎን ይግለጹ…",
+    "ar": "صف مشكلتك أو طلبك…",
+    "fr": "Décrivez votre problème ou demande…"
+  },
+  "e.g. 2 hot coffees, mobile recharge card, bottle of water...": {
+    "am": "ለምሳሌ 2 ቡና፣ የስልክ ካርድ፣ ውሃ…",
+    "ar": "مثلاً قهوتان وبطاقة شحن وزجاجة ماء…",
+    "fr": "Ex. : 2 cafés, recharge mobile, bouteille d’eau…"
+  },
+  "e.g. Wash & fold pickup for 1 laundry bag...": {
+    "am": "ለምሳሌ አንድ ከረጢት ልብስ ለማጠብ…",
+    "ar": "مثلاً استلام كيس غسيل واحد…",
+    "fr": "Ex. : collecte d’un sac de linge…"
+  },
+  "Or call local service directly": {
+    "am": "ወይም በቀጥታ ወደ አካባቢ አገልግሎት ይደውሉ",
+    "ar": "أو اتصل بالخدمة المحلية مباشرة",
+    "fr": "Ou appelez directement le service local"
+  },
+  "Mark as urgent (active water leak, power outage, lockout)": {
+    "am": "አስቸኳይ ብለው ያመልክቱ (የውሃ ፍሳሽ፣ ኃይል መቋረጥ፣ መቆለፍ)",
+    "ar": "ضع علامة عاجل (تسرب مياه، انقطاع كهرباء، تعذر الدخول)",
+    "fr": "Marquer comme urgent (fuite, panne électrique, accès bloqué)"
+  },
+  "Send Request": {
+    "am": "ጥያቄ ይላኩ",
+    "ar": "إرسال الطلب",
+    "fr": "Envoyer la demande"
+  },
+  "Estimated response: ~{minutes} min": {
+    "am": "የተገመተ ምላሽ፦ ~{minutes} ደቂቃ",
+    "ar": "الاستجابة المقدّرة: ~{minutes} دقيقة",
+    "fr": "Réponse estimée : ~{minutes} min"
+  },
+  "On request": {
+    "am": "በጥያቄ",
+    "ar": "عند الطلب",
+    "fr": "Sur demande"
+  },
+  "Loading conversation…": {
+    "am": "ውይይት በመጫን ላይ…",
+    "ar": "جارٍ تحميل المحادثة…",
+    "fr": "Chargement de la conversation…"
+  },
+  "Start a conversation": {
+    "am": "ውይይት ይጀምሩ",
+    "ar": "ابدأ محادثة",
+    "fr": "Démarrer une conversation"
+  },
+  "Ask a question, share an update, or message the front desk. No service request required.": {
+    "am": "ጥያቄ ይጠይቁ፣ መረጃ ያጋሩ ወይም ሪሴፕሽንን ያነጋግሩ። የአገልግሎት ጥያቄ አያስፈልግም።",
+    "ar": "اطرح سؤالًا أو شارك تحديثًا أو راسل الاستقبال دون الحاجة لطلب خدمة.",
+    "fr": "Posez une question ou contactez la réception sans créer de demande de service."
+  },
+  "You": {
+    "am": "እርስዎ",
+    "ar": "أنت",
+    "fr": "Vous"
+  },
+  "Write a message": {
+    "am": "መልዕክት ይጻፉ",
+    "ar": "اكتب رسالة",
+    "fr": "Écrire un message"
+  },
+  "Write a message…": {
+    "am": "መልዕክት ይጻፉ…",
+    "ar": "اكتب رسالة…",
+    "fr": "Écrire un message…"
+  },
+  "Direct conversation": {
+    "am": "ቀጥተኛ ውይይት",
+    "ar": "محادثة مباشرة",
+    "fr": "Conversation directe"
+  },
+  "Messages are visible only to the guest for this stay and authorized staff.": {
+    "am": "መልዕክቶች የሚታዩት ለዚህ ቆይታ እንግዳና ለተፈቀዱ ሰራተኞች ብቻ ነው።",
+    "ar": "الرسائل مرئية فقط لضيف هذه الإقامة والموظفين المخوّلين.",
+    "fr": "Les messages sont visibles uniquement par les occupants du séjour et le personnel autorisé."
+  },
+  "This stay has ended. The conversation is read-only.": {
+    "am": "ቆይታው አብቅቷል። ውይይቱ ለማንበብ ብቻ ነው።",
+    "ar": "انتهت هذه الإقامة. المحادثة للقراءة فقط.",
+    "fr": "Ce séjour est terminé. La conversation est en lecture seule."
+  },
+  "New": {
+    "am": "አዲስ",
+    "ar": "جديد",
+    "fr": "Nouvelle"
+  },
+  "Acknowledged": {
+    "am": "ተቀብለዋል",
+    "ar": "تم الاستلام",
+    "fr": "Reçue"
+  },
+  "Assigned": {
+    "am": "ተመድቧል",
+    "ar": "تم التعيين",
+    "fr": "Attribuée"
+  },
+  "In Progress": {
+    "am": "በሂደት ላይ",
+    "ar": "قيد التنفيذ",
+    "fr": "En cours"
+  },
+  "Waiting": {
+    "am": "በመጠባበቅ ላይ",
+    "ar": "بانتظار",
+    "fr": "En attente"
+  },
+  "Resolved": {
+    "am": "ተፈቷል",
+    "ar": "تم الحل",
+    "fr": "Résolue"
+  },
+  "Reopened": {
+    "am": "እንደገና ተከፍቷል",
+    "ar": "أُعيد فتحه",
+    "fr": "Rouverte"
+  },
+  "Closed": {
+    "am": "ተዘግቷል",
+    "ar": "مغلق",
+    "fr": "Clôturée"
+  },
+  "Cancelled": {
+    "am": "ተሰርዟል",
+    "ar": "ملغى",
+    "fr": "Annulée"
+  },
+  "Low": {
+    "am": "ዝቅተኛ",
+    "ar": "منخفضة",
+    "fr": "Faible"
+  },
+  "Medium": {
+    "am": "መካከለኛ",
+    "ar": "متوسطة",
+    "fr": "Moyenne"
+  },
+  "High": {
+    "am": "ከፍተኛ",
+    "ar": "عالية",
+    "fr": "Élevée"
+  },
+  "Urgent": {
+    "am": "አስቸኳይ",
+    "ar": "عاجلة",
+    "fr": "Urgente"
+  },
+  "Maintenance": {
+    "am": "ጥገና",
+    "ar": "الصيانة",
+    "fr": "Maintenance"
+  },
+  "Maintenance & Repairs": {
+    "am": "ጥገና",
+    "ar": "الصيانة والإصلاح",
+    "fr": "Maintenance et réparations"
+  },
+  "Plumbing, electrical & repairs": {
+    "am": "የውሃ፣ ኤሌክትሪክና ጥገና",
+    "ar": "السباكة والكهرباء والإصلاحات",
+    "fr": "Plomberie, électricité et réparations"
+  },
+  "Housekeeping": {
+    "am": "ጽዳት",
+    "ar": "التنظيف",
+    "fr": "Ménage"
+  },
+  "Housekeeping & Supplies": {
+    "am": "ጽዳትና እቃዎች",
+    "ar": "التنظيف والمستلزمات",
+    "fr": "Ménage et fournitures"
+  },
+  "Cleaning, towels & supplies": {
+    "am": "ጽዳት፣ ፎጣና እቃዎች",
+    "ar": "التنظيف والمناشف والمستلزمات",
+    "fr": "Nettoyage, serviettes et fournitures"
+  },
+  "Laundry": {
+    "am": "ልብስ ማጠብ",
+    "ar": "غسيل الملابس",
+    "fr": "Blanchisserie"
+  },
+  "Laundry & Ironing": {
+    "am": "ልብስ ማጠብና መተኮስ",
+    "ar": "الغسيل والكي",
+    "fr": "Blanchisserie et repassage"
+  },
+  "Wash, fold & ironing": {
+    "am": "ማጠብ፣ ማጠፍና መተኮስ",
+    "ar": "الغسيل والطي والكي",
+    "fr": "Lavage, pliage et repassage"
+  },
+  "Shop & Delivery": {
+    "am": "ግዢና ማድረስ",
+    "ar": "التسوق والتوصيل",
+    "fr": "Courses et livraison"
+  },
+  "Shop & Local Delivery": {
+    "am": "ግዢና ማድረስ",
+    "ar": "التسوق والتوصيل المحلي",
+    "fr": "Courses et livraison locale"
+  },
+  "Food, drinks & daily essentials": {
+    "am": "ምግብ፣ መጠጥና የዕለት ግብዓቶች",
+    "ar": "الطعام والشراب والاحتياجات اليومية",
+    "fr": "Repas, boissons et produits essentiels"
+  },
+  "Comfort": {
+    "am": "ምቾት",
+    "ar": "الراحة",
+    "fr": "Confort"
+  },
+  "Comfort & Essentials": {
+    "am": "ምቾትና አስፈላጊ እቃዎች",
+    "ar": "الراحة والاحتياجات الأساسية",
+    "fr": "Confort et essentiels"
+  },
+  "Pillows, blankets & essentials": {
+    "am": "ትራስ፣ ብርድ ልብስና እቃዎች",
+    "ar": "الوسائد والبطانيات والمستلزمات",
+    "fr": "Oreillers, couvertures et essentiels"
+  },
+  "Wi-Fi & Tech": {
+    "am": "Wi-Fi እና ቴክኖሎጂ",
+    "ar": "الواي فاي والتقنية",
+    "fr": "Wi-Fi et technologie"
+  },
+  "Internet, TV & device help": {
+    "am": "ኢንተርኔት፣ TV እና መሣሪያ እርዳታ",
+    "ar": "مساعدة في الإنترنت والتلفاز والأجهزة",
+    "fr": "Internet, TV et appareils"
+  },
+  "Front Desk Services": {
+    "am": "የሪሴፕሽን አገልግሎቶች",
+    "ar": "خدمات الاستقبال",
+    "fr": "Services de réception"
+  },
+  "Checkout, luggage & transport": {
+    "am": "መውጫ፣ ሻንጣና መጓጓዣ",
+    "ar": "المغادرة والأمتعة والنقل",
+    "fr": "Départ, bagages et transport"
+  },
+  "Other Requests": {
+    "am": "ሌሎች ጥያቄዎች",
+    "ar": "طلبات أخرى",
+    "fr": "Autres demandes"
+  },
+  "Invoices & special assistance": {
+    "am": "ደረሰኝና ልዩ እርዳታ",
+    "ar": "الفواتير والمساعدة الخاصة",
+    "fr": "Factures et assistance spéciale"
+  },
+  "Fresh towels": {
+    "am": "ንጹህ ፎጣዎች",
+    "ar": "مناشف نظيفة",
+    "fr": "Serviettes propres"
+  },
+  "Apartment cleaning": {
+    "am": "የአፓርታማ ጽዳት",
+    "ar": "تنظيف الشقة",
+    "fr": "Ménage de l’appartement"
+  },
+  "Fresh bed linen": {
+    "am": "ንጹህ የአልጋ ልብስ",
+    "ar": "أغطية سرير نظيفة",
+    "fr": "Linge de lit propre"
+  },
+  "Toiletries": {
+    "am": "የመታጠቢያ እቃዎች",
+    "ar": "مستلزمات النظافة",
+    "fr": "Articles de toilette"
+  },
+  "Laundry pickup": {
+    "am": "ልብስ ለማጠብ መውሰድ",
+    "ar": "استلام الغسيل",
+    "fr": "Collecte du linge"
+  },
+  "Ironing": {
+    "am": "ልብስ መተኮስ",
+    "ar": "الكي",
+    "fr": "Repassage"
+  },
+  "Extra bedding": {
+    "am": "ተጨማሪ የአልጋ እቃዎች",
+    "ar": "أغطية سرير إضافية",
+    "fr": "Literie supplémentaire"
+  },
+  "Extra pillows": {
+    "am": "ተጨማሪ ትራሶች",
+    "ar": "وسائد إضافية",
+    "fr": "Oreillers supplémentaires"
+  },
+  "Extra blankets": {
+    "am": "ተጨማሪ ብርድ ልብስ",
+    "ar": "بطانيات إضافية",
+    "fr": "Couvertures supplémentaires"
+  },
+  "Wi-Fi help": {
+    "am": "የWi-Fi እርዳታ",
+    "ar": "مساعدة الواي فاي",
+    "fr": "Aide Wi-Fi"
+  },
+  "Wi-Fi connection problem": {
+    "am": "የWi-Fi ግንኙነት ችግር",
+    "ar": "مشكلة اتصال الواي فاي",
+    "fr": "Problème de connexion Wi-Fi"
+  },
+  "TV or remote help": {
+    "am": "የTV ወይም ሪሞት እርዳታ",
+    "ar": "مساعدة التلفاز أو جهاز التحكم",
+    "fr": "Aide TV ou télécommande"
+  },
+  "Report a repair": {
+    "am": "የጥገና ጥያቄ",
+    "ar": "الإبلاغ عن إصلاح",
+    "fr": "Signaler une réparation"
+  },
+  "Plumbing issue": {
+    "am": "የቧንቧ ችግር",
+    "ar": "مشكلة سباكة",
+    "fr": "Problème de plomberie"
+  },
+  "No hot water": {
+    "am": "ሙቅ ውሃ የለም",
+    "ar": "لا يوجد ماء ساخن",
+    "fr": "Pas d’eau chaude"
+  },
+  "Electrical issue": {
+    "am": "የኤሌክትሪክ ችግር",
+    "ar": "مشكلة كهربائية",
+    "fr": "Problème électrique"
+  },
+  "Late checkout request": {
+    "am": "የዘገየ መውጫ ጥያቄ",
+    "ar": "طلب مغادرة متأخرة",
+    "fr": "Demande de départ tardif"
+  },
+  "Luggage storage enquiry": {
+    "am": "ሻንጣ ማስቀመጫ ጥያቄ",
+    "ar": "استفسار عن تخزين الأمتعة",
+    "fr": "Consigne à bagages"
+  },
+  "Airport transport enquiry": {
+    "am": "የአየር ማረፊያ መጓጓዣ ጥያቄ",
+    "ar": "استفسار عن النقل إلى المطار",
+    "fr": "Transport vers l’aéroport"
+  },
+  "Drinking water": {
+    "am": "የመጠጥ ውሃ",
+    "ar": "مياه الشرب",
+    "fr": "Eau potable"
+  },
+  "Coffee or tea": {
+    "am": "ቡና ወይም ሻይ",
+    "ar": "قهوة أو شاي",
+    "fr": "Café ou thé"
+  },
+  "Invoice request": {
+    "am": "ደረሰኝ ጥያቄ",
+    "ar": "طلب فاتورة",
+    "fr": "Demande de facture"
+  },
+  "Special assistance": {
+    "am": "ልዩ እርዳታ",
+    "ar": "مساعدة خاصة",
+    "fr": "Assistance spéciale"
+  },
+  "Around the neighborhood": {
+    "am": "በአካባቢው",
+    "ar": "في الحي",
+    "fr": "À proximité"
+  },
+  "Local shops, food & transport": {
+    "am": "ሱቆች፣ ምግብና መጓጓዣ",
+    "ar": "متاجر وطعام ونقل",
+    "fr": "Commerces, repas et transport"
+  },
+  "Find useful local businesses and transport contacts when available.": {
+    "am": "የአካባቢ ንግዶችና መጓጓዣ አድራሻዎችን ያግኙ።",
+    "ar": "اعثر على جهات اتصال للأعمال المحلية والنقل عند توفرها.",
+    "fr": "Trouvez des commerces et contacts de transport lorsqu’ils sont disponibles."
+  },
+  "Stay guide": {
+    "am": "የቆይታ መመሪያ",
+    "ar": "دليل الإقامة",
+    "fr": "Guide du séjour"
+  },
+  "House rules & service fees": {
+    "am": "የቤት ደንቦችና የአገልግሎት ክፍያዎች",
+    "ar": "قواعد الإقامة ورسوم الخدمات",
+    "fr": "Règlement et tarifs"
+  },
+  "Check-in & checkout, included services, extra charges and safety.": {
+    "am": "መግቢያና መውጫ፣ የተካተቱ አገልግሎቶች፣ ተጨማሪ ክፍያና ደህንነት።",
+    "ar": "الوصول والمغادرة والخدمات المشمولة والرسوم الإضافية والسلامة.",
+    "fr": "Arrivée, départ, services inclus, frais supplémentaires et sécurité."
+  },
+  "Read the stay guide": {
+    "am": "የቆይታ መመሪያ ያንብቡ",
+    "ar": "اقرأ دليل الإقامة",
+    "fr": "Lire le guide"
+  },
+  "Service information & fees": {
+    "am": "የአገልግሎት መረጃና ክፍያዎች",
+    "ar": "معلومات الخدمة والرسوم",
+    "fr": "Informations et tarifs"
+  },
+  "Please contact reception to confirm availability and any applicable charges before ordering.": {
+    "am": "ከማዘዝዎ በፊት አገልግሎቱና ክፍያውን ከሪሴፕሽን ያረጋግጡ።",
+    "ar": "يرجى تأكيد التوفر وأي رسوم مطبقة مع الاستقبال قبل الطلب.",
+    "fr": "Veuillez confirmer la disponibilité et les frais éventuels auprès de la réception avant de commander."
+  },
+  "Visit our website": {
+    "am": "ድረ ገጻችንን ይጎብኙ",
+    "ar": "زر موقعنا",
+    "fr": "Visiter notre site"
+  },
+  "Some custom content and messages may appear in their original language.": {
+    "am": "አንዳንድ ይዘቶችና መልዕክቶች በመጀመሪያ ቋንቋቸው ሊታዩ ይችላሉ።",
+    "ar": "قد يظهر بعض المحتوى المخصص والرسائل بلغتها الأصلية.",
+    "fr": "Certains contenus personnalisés et messages peuvent rester dans leur langue originale."
+  },
+  "Close guide": {
+    "am": "መመሪያውን ይዝጉ",
+    "ar": "إغلاق الدليل",
+    "fr": "Fermer le guide"
+  },
+  "Close modal": {
+    "am": "ይዝጉ",
+    "ar": "إغلاق",
+    "fr": "Fermer"
+  },
+  "Dismiss": {
+    "am": "ይዝጉ",
+    "ar": "إغلاق",
+    "fr": "Fermer"
+  },
+  "total": {
+    "am": "ጠቅላላ",
+    "ar": "إجمالي",
+    "fr": "au total"
+  },
+  "How do I request a service?": {
+    "am": "አገልግሎት እንዴት እጠይቃለሁ?",
+    "ar": "كيف أطلب خدمة؟",
+    "fr": "Comment demander un service ?"
+  },
+  "How can I contact the front desk?": {
+    "am": "ሪሴፕሽንን እንዴት አነጋግራለሁ?",
+    "ar": "كيف أتواصل مع الاستقبال؟",
+    "fr": "Comment contacter la réception ?"
+  },
+  "Where can I find the Wi-Fi details?": {
+    "am": "የWi-Fi መረጃውን የት አገኛለሁ?",
+    "ar": "أين أجد معلومات الواي فاي؟",
+    "fr": "Où trouver les informations Wi-Fi ?"
+  },
+  "Can I attach a photo to a maintenance request?": {
+    "am": "ከጥገና ጥያቄ ጋር ፎቶ ማያያዝ እችላለሁ?",
+    "ar": "هل يمكن إرفاق صورة بطلب صيانة؟",
+    "fr": "Puis-je joindre une photo à une demande de maintenance ?"
+  },
+  "Do I need to scan the apartment QR code every time?": {
+    "am": "የአፓርታማውን QR ኮድ ሁልጊዜ ማንበብ አለብኝ?",
+    "ar": "هل يجب مسح رمز الشقة في كل مرة؟",
+    "fr": "Dois-je scanner le QR code à chaque fois ?"
+  },
+  "What if my request has not been resolved?": {
+    "am": "ጥያቄዬ ካልተፈታ ምን ላድርግ?",
+    "ar": "ماذا إذا لم يُحل طلبي؟",
+    "fr": "Que faire si ma demande n’est pas résolue ?"
+  },
+  "How can I request a late checkout?": {
+    "am": "የዘገየ መውጫ እንዴት እጠይቃለሁ?",
+    "ar": "كيف أطلب مغادرة متأخرة؟",
+    "fr": "Comment demander un départ tardif ?"
+  },
+  "How can I share feedback about my stay?": {
+    "am": "ስለ ቆይታዬ አስተያየት እንዴት እሰጣለሁ?",
+    "ar": "كيف أشارك رأيي حول الإقامة؟",
+    "fr": "Comment partager mon avis sur le séjour ?"
+  },
+  "Could not verify your stay. Please try again.": {
+    "am": "ቆይታዎን ማረጋገጥ አልተቻለም። እንደገና ይሞክሩ።",
+    "ar": "تعذر التحقق من إقامتك. حاول مجددًا.",
+    "fr": "Impossible de vérifier votre séjour. Réessayez."
+  },
+  "Your stay access has expired.": {
+    "am": "የቆይታዎ መግቢያ ጊዜ አብቅቷል።",
+    "ar": "انتهت صلاحية دخول إقامتك.",
+    "fr": "Votre accès au séjour a expiré."
+  },
+  "Invalid or expired access pass": {
+    "am": "የተሳሳተ ወይም ጊዜው ያለፈ መግቢያ",
+    "ar": "رمز دخول غير صالح أو منتهي الصلاحية",
+    "fr": "Accès invalide ou expiré"
+  },
+  "This access pass belongs to a different apartment.": {
+    "am": "ይህ የመግቢያ ኮድ የሌላ አፓርታማ ነው።",
+    "ar": "رمز الدخول يخص شقة أخرى.",
+    "fr": "Ce code appartient à un autre appartement."
+  },
+  "Could not load your stay. Check your connection and try again.": {
+    "am": "ቆይታዎን መጫን አልተቻለም። ግንኙነትዎን ያረጋግጡና ይሞክሩ።",
+    "ar": "تعذر تحميل إقامتك. تحقق من اتصالك وحاول مجددًا.",
+    "fr": "Impossible de charger votre séjour. Vérifiez votre connexion et réessayez."
+  },
+  "Unable to verify your stay.": {
+    "am": "ቆይታዎን ማረጋገጥ አልተቻለም።",
+    "ar": "تعذر التحقق من إقامتك.",
+    "fr": "Impossible de vérifier votre séjour."
+  },
+  "Invalid apartment QR. Please scan the label in your apartment.": {
+    "am": "የአፓርታማ QR ትክክል አይደለም። በአፓርታማዎ ያለውን ኮድ ያንብቡ።",
+    "ar": "رمز الشقة غير صالح. امسح الملصق الموجود في شقتك.",
+    "fr": "QR code invalide. Scannez celui de votre appartement."
+  },
+  "Signed out on this device.": {
+    "am": "ከዚህ መሣሪያ ወጥተዋል።",
+    "ar": "تم تسجيل الخروج من هذا الجهاز.",
+    "fr": "Déconnecté sur cet appareil."
+  },
+  "Received": {
+    "am": "ደርሷል",
+    "ar": "تم الاستلام",
+    "fr": "Reçue"
+  },
+  "Confirmed Closed": {
+    "am": "መዘጋቱ ተረጋግጧል",
+    "ar": "تم تأكيد الإغلاق",
+    "fr": "Clôture confirmée"
+  },
+  "Timeline & messages": {
+    "am": "የሂደት ታሪክና መልዕክቶች",
+    "ar": "المراحل والرسائل",
+    "fr": "Chronologie et messages"
+  },
+  "Please enter your general issue/request or select items to deliver.": {
+    "am": "ችግርዎን ይጻፉ ወይም እቃዎችን ይምረጡ።",
+    "ar": "يرجى كتابة المشكلة أو اختيار عناصر للتوصيل.",
+    "fr": "Saisissez votre demande ou sélectionnez des articles à livrer."
+  },
+  "Could not send request. Please try again.": {
+    "am": "ጥያቄውን መላክ አልተቻለም። እንደገና ይሞክሩ።",
+    "ar": "تعذر إرسال الطلب. حاول مجددًا.",
+    "fr": "Impossible d’envoyer la demande. Réessayez."
+  },
+  "Could not send reply. Please try again.": {
+    "am": "ምላሹን መላክ አልተቻለም። እንደገና ይሞክሩ።",
+    "ar": "تعذر إرسال الرد. حاول مجددًا.",
+    "fr": "Impossible d’envoyer la réponse. Réessayez."
+  },
+  "Message not sent. Please try again.": {
+    "am": "መልዕክት አልተላከም። እንደገና ይሞክሩ።",
+    "ar": "لم تُرسل الرسالة. حاول مجددًا.",
+    "fr": "Message non envoyé. Réessayez."
+  },
+  "Unable to load messages.": {
+    "am": "መልዕክቶችን መጫን አልተቻለም።",
+    "ar": "تعذر تحميل الرسائل.",
+    "fr": "Impossible de charger les messages."
+  },
+  "Find local contacts configured by your front desk.": {
+    "am": "ሪሴፕሽን ያዘጋጃቸውን የአካባቢ አድራሻዎች ያግኙ።",
+    "ar": "اعثر على جهات الاتصال التي أعدها الاستقبال.",
+    "fr": "Trouvez les contacts locaux configurés par la réception."
+  },
+  "Local directory": {
+    "am": "የአካባቢ አድራሻዎች",
+    "ar": "الدليل المحلي",
+    "fr": "Annuaire local"
+  },
+  "Local services": {
+    "am": "የአካባቢ አገልግሎቶች",
+    "ar": "الخدمات المحلية",
+    "fr": "Services locaux"
+  },
+  "Please bring fresh towels to my apartment.": {
+    "am": "እባክዎ ንጹህ ፎጣዎችን ወደ አፓርታማዬ ያምጡ።",
+    "ar": "يرجى إحضار مناشف نظيفة إلى شقتي.",
+    "fr": "Merci d’apporter des serviettes propres à mon appartement."
+  },
+  "Please arrange a laundry pickup and confirm when it is available.": {
+    "am": "እባክዎ ልብስ ለማጠብ ይውሰዱ፣ ጊዜውንም ያረጋግጡ።",
+    "ar": "يرجى ترتيب استلام الغسيل وتأكيد الموعد المتاح.",
+    "fr": "Merci d’organiser la collecte du linge et de confirmer le créneau."
+  },
+  "Please bring extra pillows or blankets to my apartment.": {
+    "am": "እባክዎ ተጨማሪ ትራስ ወይም ብርድ ልብስ ያምጡ።",
+    "ar": "يرجى إحضار وسائد أو بطانيات إضافية إلى شقتي.",
+    "fr": "Merci d’apporter des oreillers ou couvertures supplémentaires."
+  },
+  "I need help connecting to the apartment Wi-Fi.": {
+    "am": "ከአፓርታማው Wi-Fi ጋር ለመገናኘት እርዳታ እፈልጋለሁ።",
+    "ar": "أحتاج مساعدة للاتصال بواي فاي الشقة.",
+    "fr": "J’ai besoin d’aide pour me connecter au Wi-Fi de l’appartement."
+  },
+  "I would like to report a maintenance issue in my apartment.": {
+    "am": "በአፓርታማዬ ያለውን የጥገና ችግር ማሳወቅ እፈልጋለሁ።",
+    "ar": "أود الإبلاغ عن مشكلة صيانة في شقتي.",
+    "fr": "Je souhaite signaler un problème de maintenance dans mon appartement."
+  },
+  "Request sent": {
+    "am": "ጥያቄ ተልኳል",
+    "ar": "تم إرسال الطلب",
+    "fr": "Demande envoyée"
+  },
+  "Feedback sent directly to management. Thank you!": {
+    "am": "አስተያየትዎ ለማኔጅመንት ተልኳል። እናመሰግናለን!",
+    "ar": "تم إرسال ملاحظاتك إلى الإدارة مباشرةً. شكرًا!",
+    "fr": "Votre avis a été envoyé à la direction. Merci !"
+  }
+}

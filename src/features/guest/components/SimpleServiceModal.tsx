@@ -1,13 +1,16 @@
+import { useGuestLanguage } from '@/features/guest/i18n/GuestLanguage';
 import React, { useState, useEffect, useMemo } from 'react';
 import { Category, Priority, RequestedItemPayload, LocalServiceProvider } from '@/types/guestcare';
 import { portalConfigService } from '@/features/config/portalConfigService';
 import { Modal } from '@/components/ui/Modal';
 import { Button } from '@/components/ui/Button';
+import { ServiceFeeNotice } from "./StayGuideCard";
 import { PhotoUploader, UploadedFile } from './PhotoUploader';
 import { Plus, Minus, Check, AlertCircle, Phone, MessageCircle, Store, X, ShoppingBag } from 'lucide-react';
 
 interface SimpleServiceModalProps {
   isOpen: boolean;
+  stayGuide?: unknown;
   onClose: () => void;
   category: Category | null;
   initialPreset?: string;
@@ -24,13 +27,16 @@ interface SimpleServiceModalProps {
 
 export const SimpleServiceModal: React.FC<SimpleServiceModalProps> = ({
   isOpen,
+  stayGuide,
   onClose,
   category,
   initialPreset,
   apartmentRef = 'My Apartment',
   onSubmit,
 }) => {
+  const {t} = useGuestLanguage();
   const [generalIssue, setGeneralIssue] = useState<string>('');
+  const [isPresetText,setIsPresetText]=useState(false);
   const [itemQuantities, setItemQuantities] = useState<Record<string, number>>({});
   const [note, setNote] = useState('');
   const [isUrgent, setIsUrgent] = useState(false);
@@ -43,6 +49,7 @@ export const SimpleServiceModal: React.FC<SimpleServiceModalProps> = ({
   useEffect(() => {
     if (category && isOpen) {
       setGeneralIssue(initialPreset || '');
+      setIsPresetText(Boolean(initialPreset));
       setItemQuantities({});
       setNote('');
       setIsUrgent(false);
@@ -139,25 +146,26 @@ export const SimpleServiceModal: React.FC<SimpleServiceModalProps> = ({
     <Modal
       isOpen={isOpen}
       onClose={()=>{if(!photoProcessing&&!loading)onClose();}}
-      title={category.shortName || category.name}
-      description={`Estimated response: ~${category.slaMinutes} min`}
+      title={t(category.shortName || category.name)}
+      description={t("Estimated response: ~{minutes} min", {minutes:category.slaMinutes})}
       size="md"
     >
-      <form onSubmit={handleSubmit} className="space-y-4 text-left">
+      <form onSubmit={handleSubmit} className="space-y-4 text-start">
+        <ServiceFeeNotice value={stayGuide} category={category.code} />
         {/* 1. Quick Tap Common Options */}
         {quickChips.length > 0 && (
           <div className="space-y-2">
             <label className="text-[11px] font-semibold uppercase tracking-[0.06em] text-slate-400">
-              Quick select
+              {t("Quick select")}
             </label>
             <div className="flex flex-wrap gap-1.5">
               {quickChips.map((chip, idx) => {
-                const active = generalIssue === chip;
+                const active = isPresetText && generalIssue === chip;
                 return (
                   <button
                     key={idx}
                     type="button"
-                    onClick={() => setGeneralIssue(active ? '' : chip)}
+                    onClick={() => {setGeneralIssue(active ? '' : chip);setIsPresetText(!active);}}
                     className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium transition-all active:scale-95 ${
                       active
                         ? 'bg-[#0F4C40] text-white shadow-[0_2px_8px_-2px_rgba(15,76,64,0.4)]'
@@ -165,7 +173,7 @@ export const SimpleServiceModal: React.FC<SimpleServiceModalProps> = ({
                     }`}
                   >
                     {active && <Check className="h-3 w-3 stroke-[2.5]" />}
-                    <span>{chip}</span>
+                    <span>{t(chip)}</span>
                   </button>
                 );
               })}
@@ -177,7 +185,7 @@ export const SimpleServiceModal: React.FC<SimpleServiceModalProps> = ({
         {deliverableItems.length > 0 && (
           <div className="space-y-2.5">
             <label className="text-[11px] font-semibold uppercase tracking-[0.06em] text-slate-400">
-              Or add items to deliver
+              {t("Or add items to deliver")}
             </label>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
               {deliverableItems.map(item => {
@@ -193,7 +201,7 @@ export const SimpleServiceModal: React.FC<SimpleServiceModalProps> = ({
                   >
                     <div className="min-w-0 pr-2">
                       <span className="block text-xs font-semibold text-slate-800 truncate">
-                        {item.name}
+                        {t(item.name)}
                       </span>
                       {item.priceLabel && (
                         <span className="block text-[10px] text-slate-400">{item.priceLabel}</span>
@@ -202,7 +210,7 @@ export const SimpleServiceModal: React.FC<SimpleServiceModalProps> = ({
                     <div className="flex items-center gap-1.5 shrink-0">
                       <button
                         type="button"
-                        onClick={() => updateQty(item.id, -1, item.maxQty)}
+                        aria-label={`− ${t(item.name)}`} onClick={() => updateQty(item.id, -1, item.maxQty)}
                         disabled={qty === 0}
                         className="flex h-6 w-6 items-center justify-center rounded-full bg-white ring-1 ring-slate-900/[0.08] text-slate-600 disabled:opacity-30 active:scale-90 transition-all"
                       >
@@ -213,7 +221,7 @@ export const SimpleServiceModal: React.FC<SimpleServiceModalProps> = ({
                       </span>
                       <button
                         type="button"
-                        onClick={() => updateQty(item.id, 1, item.maxQty)}
+                        aria-label={`+ ${t(item.name)}`} onClick={() => updateQty(item.id, 1, item.maxQty)}
                         className="flex h-6 w-6 items-center justify-center rounded-full bg-[#0F4C40] hover:bg-[#0B3B31] text-white active:scale-90 transition-all"
                       >
                         <Plus className="h-3 w-3" />
@@ -230,14 +238,14 @@ export const SimpleServiceModal: React.FC<SimpleServiceModalProps> = ({
                 <div className="flex items-center justify-between">
                   <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0F4C40] tabular-nums">
                     <ShoppingBag className="h-3.5 w-3.5" />
-                    <span>Selected to Deliver ({totalSelectedCount})</span>
+                    <span>{t("Selected to Deliver")} ({totalSelectedCount})</span>
                   </span>
                   <button
                     type="button"
                     onClick={() => setItemQuantities({})}
                     className="text-[11px] font-medium text-slate-500 hover:text-rose-600 transition-colors"
                   >
-                    Clear all
+                    {t("Clear all")}
                   </button>
                 </div>
 
@@ -250,12 +258,12 @@ export const SimpleServiceModal: React.FC<SimpleServiceModalProps> = ({
                       <span className="text-[#0F4C40] font-mono tabular-nums font-bold">
                         {item.quantity}x
                       </span>
-                      <span>{item.name}</span>
+                      <span>{t(item.name)}</span>
                       <button
                         type="button"
                         onClick={() => removeItem(item.id)}
                         className="ml-0.5 text-slate-400 hover:text-rose-600"
-                        aria-label={`Remove ${item.name}`}
+                        aria-label={`Remove ${t(item.name)}`}
                       >
                         <X className="h-3 w-3" />
                       </button>
@@ -270,18 +278,18 @@ export const SimpleServiceModal: React.FC<SimpleServiceModalProps> = ({
         {/* 3. General Issue / Request Box (BEFORE Additional Note) */}
         <div className="space-y-1.5">
           <label className="text-xs font-semibold text-slate-700">
-            General issue / What do you need?
+            {t("General issue / What do you need?")}
           </label>
           <input
             type="text"
-            value={generalIssue}
-            onChange={e => setGeneralIssue(e.target.value)}
+            value={isPresetText?t(generalIssue):generalIssue}
+            onChange={e => {setIsPresetText(false);setGeneralIssue(e.target.value);}}
             placeholder={
               category.code === 'shop_delivery'
-                ? 'e.g. 2 hot coffees, mobile recharge card, bottle of water...'
+                ? t("e.g. 2 hot coffees, mobile recharge card, bottle of water...")
                 : category.code === 'laundry'
-                ? 'e.g. Wash & fold pickup for 1 laundry bag...'
-                : 'Describe your main issue or request...'
+                ? t("e.g. Wash & fold pickup for 1 laundry bag...")
+                : t("Describe your main issue or request...")
             }
             className="w-full rounded-xl ring-1 ring-slate-900/[0.1] bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:ring-2 focus:ring-[#0F4C40]/40 focus:outline-none transition-all"
           />
@@ -290,13 +298,13 @@ export const SimpleServiceModal: React.FC<SimpleServiceModalProps> = ({
         {/* 4. Additional Note (Optional) */}
         <div className="space-y-1.5">
           <label className="text-xs font-medium text-slate-500">
-            Additional note (optional)
+            {t("Additional note (optional)")}
           </label>
           <textarea
             rows={2}
             value={note}
             onChange={e => setNote(e.target.value)}
-            placeholder="Preferred time, brand preference, or extra details..."
+            placeholder={t("Preferred time, brand preference, or extra details...")}
             className="w-full rounded-xl ring-1 ring-slate-900/[0.07] bg-[#F6F8FA] px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:bg-white focus:ring-2 focus:ring-[#0F4C40]/40 focus:outline-none transition-all"
           />
         </div>
@@ -306,7 +314,7 @@ export const SimpleServiceModal: React.FC<SimpleServiceModalProps> = ({
           <div className="space-y-2 pt-2.5 border-t border-slate-100">
             <div className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.06em] text-slate-400">
               <Store className="h-3.5 w-3.5 text-[#0F4C40]" />
-              <span>Or call local service directly</span>
+              <span>{t("Or call local service directly")}</span>
             </div>
             <div className="space-y-1.5 max-h-40 overflow-y-auto pr-0.5">
               {providers.map(p => (
@@ -359,21 +367,21 @@ export const SimpleServiceModal: React.FC<SimpleServiceModalProps> = ({
               onChange={e => setIsUrgent(e.target.checked)}
               className="h-4 w-4 rounded border-slate-300 text-rose-600 focus:ring-rose-500"
             />
-            <span>Mark as urgent (active water leak, power outage, lockout)</span>
+            <span>{t("Mark as urgent (active water leak, power outage, lockout)")}</span>
           </label>
         )}
 
         {error && (
           <div className="flex items-center gap-2 rounded-xl bg-rose-50 px-3 py-2 text-xs text-rose-700">
             <AlertCircle className="h-4 w-4 shrink-0" />
-            <span>{error}</span>
+            <span>{t(error)}</span>
           </div>
         )}
 
         {/* Submit Footer */}
         <div className="flex items-center justify-end gap-2 pt-3 border-t border-slate-100">
           <Button type="button" variant="ghost" onClick={onClose} disabled={loading||photoProcessing} className="rounded-full text-xs">
-            Cancel
+            {t("Cancel")}
           </Button>
           <Button
             type="submit"
@@ -381,7 +389,7 @@ export const SimpleServiceModal: React.FC<SimpleServiceModalProps> = ({
             disabled={photoProcessing}
             className="bg-[#0F4C40] hover:bg-[#0B3B31] text-white rounded-full px-5 text-xs font-semibold shadow-[0_2px_10px_-2px_rgba(15,76,64,0.4)]"
           >
-            Send Request
+            {t("Send Request")}
           </Button>
         </div>
       </form>

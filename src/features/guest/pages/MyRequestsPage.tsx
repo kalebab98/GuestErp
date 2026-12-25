@@ -1,3 +1,4 @@
+import { LanguagePicker, useGuestLanguage } from '@/features/guest/i18n/GuestLanguage';
 import { isDemoMode } from '@/lib/supabase';
 import React, { useState, useEffect, useMemo } from 'react';
 import { Navigate, useNavigate, useSearchParams } from 'react-router-dom';
@@ -32,6 +33,7 @@ import { formatDate, formatTimeAgo } from '@/lib/utils';
 type RequestFilter = 'all' | 'active' | 'completed';
 
 export const MyRequestsPage: React.FC = () => {
+  const {t} = useGuestLanguage();
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const {session, loading, accessUnit} = useGuestStay();
@@ -102,13 +104,13 @@ export const MyRequestsPage: React.FC = () => {
     return requests;
   }, [requests, filter]);
 
-  if (loading) return <main role="status" className="min-h-[100dvh] flex items-center justify-center p-6 text-sm text-slate-600">Verifying your stay…</main>;
+  if (loading) return <main role="status" className="min-h-[100dvh] flex items-center justify-center p-6 text-sm text-slate-600">{t("Verifying your stay…")}</main>;
   if (!session) return <Navigate to={accessUnit ? `/portal?unit=${encodeURIComponent(accessUnit)}` : '/portal'} replace />;
 
   const unitLabel = session?.apartmentRef.split(' - ')[0];
 
   return (
-    <div className="porcelain-canvas min-h-[100dvh] overflow-x-hidden text-slate-900 font-sans pb-28 md:pb-14 antialiased text-left">
+    <div className="porcelain-canvas min-h-[100dvh] overflow-x-hidden text-slate-900 font-sans pb-28 lg:pb-14 antialiased text-left">
       {/* Frosted Porcelain Header */}
       <header className="sticky top-0 z-30 border-b border-slate-200/65 bg-[#F6F8FA]/80 backdrop-blur-xl">
         <div className="mx-auto flex max-w-[1200px] items-center justify-between px-4 sm:px-6 lg:px-10 h-14 sm:h-16 lg:h-[76px]">
@@ -118,18 +120,18 @@ export const MyRequestsPage: React.FC = () => {
             className="inline-flex items-center gap-1.5 rounded-full bg-white ring-1 ring-slate-900/[0.07] hover:ring-[#0F4C40]/35 px-3 h-8 text-xs font-semibold text-slate-700 hover:text-[#0F4C40] shadow-[0_1px_2px_rgba(15,23,42,0.03)] active:scale-95 transition-all"
           >
             <ArrowLeft className="h-3.5 w-3.5 stroke-[2]" />
-            <span>Back to Portal</span>
+            <span>{t("Back to Portal")}</span>
           </button>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2"><LanguagePicker />
             {unitLabel && (
               <span className="inline-flex items-center gap-1.5 rounded-full bg-white ring-1 ring-slate-900/[0.06] px-2.5 py-1 text-[11px] font-medium text-slate-600">
                 <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
-                <span>Apt {unitLabel}</span>
+                <span>{t("Apt")} {unitLabel}</span>
               </span>
             )}
             <span className="text-[11px] font-mono tabular-nums font-medium text-slate-400">
-              {requests.length} total
+              {requests.length} {t("total")}
             </span>
           </div>
         </div>
@@ -140,18 +142,18 @@ export const MyRequestsPage: React.FC = () => {
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
           <div>
             <h1 className="text-xl sm:text-2xl lg:text-3xl font-bold text-slate-900 tracking-[-0.025em]">
-              My Requests & History
+              {t("My Requests & History")}
             </h1>
             <p className="text-xs lg:text-sm text-slate-500 mt-1">
-              Track service requests and message the team
+              {t("Track service requests and message the team")}
             </p>
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
-          <Button variant="secondary" onClick={()=>navigate('/portal/messages')}><MessageCircle className="h-4 w-4"/> Message desk</Button>
-          {session && <Button variant="outline" className="hidden md:inline-flex" onClick={() => setContactOpen(true)} aria-haspopup="dialog"><Phone className="h-4 w-4"/> Front Desk</Button>}
+          <Button variant="secondary" onClick={()=>navigate('/portal/messages')}><MessageCircle className="h-4 w-4"/> {t("Message desk")}</Button>
+          {session && <Button variant="outline" className="hidden md:inline-flex" onClick={() => setContactOpen(true)} aria-haspopup="dialog"><Phone className="h-4 w-4"/> {t("Front Desk")}</Button>}
           <Button variant="outline" size="md" loading={refreshing} onClick={refreshRequests}>
-            <RefreshCw className="h-4 w-4" /> Refresh
+            <RefreshCw className="h-4 w-4" /> {t("Refresh")}
           </Button>
           <button
             type="button"
@@ -159,7 +161,7 @@ export const MyRequestsPage: React.FC = () => {
             className="self-start sm:self-auto inline-flex items-center gap-1.5 rounded-full bg-[#0F4C40] hover:bg-[#0B3B31] text-white px-4 h-9 text-xs font-semibold shadow-[0_2px_10px_-2px_rgba(15,76,64,0.4)] active:scale-95 transition-all"
           >
             <Plus className="h-3.5 w-3.5 stroke-[2.2]" />
-            <span>New Request</span>
+            <span>{t("New Request")}</span>
           </button>
           </div>
         </div>
@@ -168,9 +170,9 @@ export const MyRequestsPage: React.FC = () => {
         {requests.length > 0 && (
           <div className="no-scrollbar inline-flex max-w-full overflow-x-auto items-center gap-1 rounded-full bg-white ring-1 ring-slate-900/[0.06] p-1 shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
             {[
-              { id: 'all' as const, label: `All (${requests.length})` },
-              { id: 'active' as const, label: `Active (${activeCount})` },
-              { id: 'completed' as const, label: `Completed (${completedCount})` },
+              { id: 'all' as const, label: `${t("All")} (${requests.length})` },
+              { id: 'active' as const, label: `${t("Active")} (${activeCount})` },
+              { id: 'completed' as const, label: `${t("Completed")} (${completedCount})` },
             ].map(tab => {
               const isSelected = filter === tab.id;
               return (
@@ -198,17 +200,17 @@ export const MyRequestsPage: React.FC = () => {
                 <Inbox className="h-5 w-5 stroke-[1.6]" />
               </div>
               <p className="text-sm font-semibold text-slate-900">
-                {requests.length === 0 ? 'No requests submitted yet' : 'No requests in this view'}
+                {requests.length === 0 ? t("No requests submitted yet") : t("No requests in this view")}
               </p>
               <p className="text-xs text-slate-500 max-w-xs mx-auto leading-relaxed">
-                Whenever you need housekeeping, extra towels, laundry, maintenance, or local delivery, tap below to send a request.
+                {t("Whenever you need housekeeping, extra towels, laundry, maintenance, or local delivery, tap below to send a request.")}
               </p>
               <button
                 type="button"
                 onClick={() => navigate('/portal')}
                 className="inline-flex items-center gap-1.5 rounded-full bg-[#0F4C40] hover:bg-[#0B3B31] text-white px-4 h-9 text-xs font-semibold active:scale-95 transition-all"
               >
-                Browse Services
+                {t("Browse Services")}
               </button>
             </div>
           </div>
@@ -277,7 +279,7 @@ export const MyRequestsPage: React.FC = () => {
                         {req.ticketNumber}
                       </span>
                       <div className="inline-flex items-center gap-1 text-[#0F4C40] font-semibold text-[11.5px]">
-                        <span>{isExpanded ? 'Hide details' : `Timeline & messages (${guestVisibleComments.length})`}</span>
+                        <span>{isExpanded ? t("Hide details") : `${t("Timeline & messages")} (${guestVisibleComments.length})`}</span>
                         {isExpanded ? (
                           <ChevronUp className="h-3.5 w-3.5" />
                         ) : (
@@ -293,10 +295,10 @@ export const MyRequestsPage: React.FC = () => {
                       <div className="text-xs text-emerald-950">
                         <p className="font-semibold flex items-center gap-1.5">
                           <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0" />
-                          <span>Staff marked this request as resolved.</span>
+                          <span>{t("Staff marked this request as resolved.")}</span>
                         </p>
                         <p className="text-[11px] text-emerald-800/90 mt-0.5">
-                          Please confirm if everything is completed to your satisfaction.
+                          {t("Please confirm if everything is completed to your satisfaction.")}
                         </p>
                       </div>
                       <Button
@@ -305,7 +307,7 @@ export const MyRequestsPage: React.FC = () => {
                         className="text-xs shrink-0 font-semibold rounded-full px-4"
                         onClick={() => setConfirmModalRequest(req)}
                       >
-                        Confirm or Reopen
+                        {t("Confirm or Reopen")}
                       </Button>
                     </div>
                   )}
@@ -315,9 +317,9 @@ export const MyRequestsPage: React.FC = () => {
                     <div className="bg-rose-50/80 px-4 sm:px-5 py-3 border-t border-b border-rose-200/70 text-xs text-rose-900 flex items-start gap-2">
                       <AlertTriangle className="h-4 w-4 text-rose-600 shrink-0 mt-0.5" />
                       <div>
-                        <span className="font-semibold">Reopened by you.</span>
+                        <span className="font-semibold">{t("Reopened by you.")}</span>
                         <p className="text-rose-700 text-[11px] mt-0.5">
-                          {req.reopenReason || 'Priority escalation sent to duty manager.'}
+                          {req.reopenReason || t("Priority escalation sent to duty manager.")}
                         </p>
                       </div>
                     </div>
@@ -331,7 +333,7 @@ export const MyRequestsPage: React.FC = () => {
                       {req.attachments && req.attachments.length > 0 && (
                         <div>
                           <p className="text-[11px] font-semibold uppercase tracking-[0.06em] text-slate-400 mb-2">
-                            Attached Photos ({req.attachments.length})
+                            {t("Attached Photos")} ({req.attachments.length})
                           </p>
                           <div className="flex flex-wrap gap-2">
                             {req.attachments.map(att=><RequestPhoto key={att.id} attachment={att}/>) }
@@ -347,15 +349,15 @@ export const MyRequestsPage: React.FC = () => {
                       <div className="order-1 lg:order-2 min-w-0 w-full rounded-2xl border border-slate-200/80 bg-white p-4 lg:p-5 space-y-3 shadow-sm">
                         <h4 className="text-sm font-semibold text-slate-900 flex items-center gap-1.5">
                           <MessageSquare className="h-3.5 w-3.5 text-[#0F4C40]" />
-                          <span>Messages with staff</span>
+                          <span>{t("Messages with staff")}</span>
                         </h4>
 
                         {guestVisibleComments.length === 0 ? (
                           <p className="text-xs text-slate-400">
-                            No messages yet. Send a quick note to the team below if needed.
+                            {t("No messages yet. Send a quick note to the team below if needed.")}
                           </p>
                         ) : (
-                          <div className="space-y-3 max-h-[380px] overflow-y-auto px-1 py-1" aria-label="Conversation">
+                          <div className="space-y-3 max-h-[380px] overflow-y-auto px-1 py-1" aria-label={t("Conversation")}>
                             {guestVisibleComments.map(c => {
                               const isGuest = c.authorType === 'guest';
                               return (
@@ -396,8 +398,8 @@ export const MyRequestsPage: React.FC = () => {
                           <div className="flex items-center gap-2">
                             <input
                               type="text"
-                              aria-label="Write a message to staff"
-                              placeholder="Write a message to staff..."
+                              aria-label={t("Write a message to staff")}
+                              placeholder={t("Write a message to staff...")}
                               maxLength={4000}
                               disabled={sending[req.id]}
                               value={replyText[req.id] || ''}
@@ -409,14 +411,14 @@ export const MyRequestsPage: React.FC = () => {
                             <button
                               type="submit"
                               disabled={!replyText[req.id]?.trim() || sending[req.id]}
-                              aria-label="Send message"
+                              aria-label={t("Send message")}
                               className="inline-flex h-11 w-11 lg:w-auto lg:px-4 gap-2 shrink-0 items-center justify-center rounded-xl bg-[#0F4C40] hover:bg-[#0B3B31] text-white disabled:opacity-35 active:scale-95 transition-all"
                             >
                               <Send className="h-4 w-4" />
-                              <span className="hidden lg:inline text-xs font-semibold">{sending[req.id] ? 'Sending…' : 'Send'}</span>
+                              <span className="hidden lg:inline text-xs font-semibold">{sending[req.id] ? t("Sending…") : t("Send")}</span>
                             </button>
                           </div>
-                          {replyErrors[req.id] && <p role="alert" className="text-xs text-rose-700">{replyErrors[req.id]}</p>}
+                          {replyErrors[req.id] && <p role="alert" className="text-xs text-rose-700">{t(replyErrors[req.id])}</p>}
                           </form>
                         )}
                       </div>

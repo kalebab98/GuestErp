@@ -1,3 +1,4 @@
+import { LanguagePicker, useGuestLanguage } from '@/features/guest/i18n/GuestLanguage';
 import React, { useState, useEffect, useMemo } from 'react';
 import { useSearchParams, useNavigate } from 'react-router-dom';
 import { stayMessagingService, StayMessage } from '@/features/messaging/stayMessagingService';
@@ -11,6 +12,7 @@ import {
   PopularServiceConfig,
 } from '@/features/config/portalConfigService';
 import { Category, GuestRequest, FAQItem, LocalServiceProvider } from '@/types/guestcare';
+import { StayGuideCard } from "../components/StayGuideCard";
 import { ServiceGrid } from '../components/ServiceGrid';
 import { PopularServicesRow, PopularServiceItem } from '../components/PopularServicesRow';
 import { LocalProvidersSection } from '../components/LocalProvidersSection';
@@ -53,6 +55,7 @@ function getTimeGreeting(): string {
 }
 
 export const GuestPortalPage: React.FC = () => {
+  const {t,language} = useGuestLanguage();
   const [searchParams] = useSearchParams();
   const navigate = useNavigate();
   const tokenParam = searchParams.get('token');
@@ -169,14 +172,14 @@ export const GuestPortalPage: React.FC = () => {
     const q = searchQuery.toLowerCase().trim();
     return categories.filter(
       c =>
-        c.name.toLowerCase().includes(q) ||
-        (c.shortName && c.shortName.toLowerCase().includes(q)) ||
-        c.description.toLowerCase().includes(q) ||
-        (c.tagline && c.tagline.toLowerCase().includes(q)) ||
-        (c.commonIssues && c.commonIssues.some(issue => issue.toLowerCase().includes(q))) ||
-        (c.presetItems && c.presetItems.some(item => item.name.toLowerCase().includes(q)))
+        (c.name+" "+t(c.name)).toLowerCase().includes(q) ||
+        (c.shortName && (c.shortName+" "+t(c.shortName)).toLowerCase().includes(q)) ||
+        (c.description+" "+t(c.description)).toLowerCase().includes(q) ||
+        (c.tagline && (c.tagline+" "+t(c.tagline)).toLowerCase().includes(q)) ||
+        (c.commonIssues && c.commonIssues.some(issue => (issue+" "+t(issue)).toLowerCase().includes(q))) ||
+        (c.presetItems && c.presetItems.some(item => (item.name+" "+t(item.name)).toLowerCase().includes(q)))
     );
-  }, [categories, searchQuery]);
+  }, [categories, searchQuery, t]);
 
   const filteredProviders = useMemo(() => {
     if (!searchQuery.trim()) return [];
@@ -194,9 +197,9 @@ export const GuestPortalPage: React.FC = () => {
     if (!searchQuery.trim()) return [];
     const q = searchQuery.toLowerCase().trim();
     return faqs.filter(
-      f => f.question.toLowerCase().includes(q) || f.answer.toLowerCase().includes(q)
+      f => (f.question+" "+t(f.question)).toLowerCase().includes(q) || (f.answer+" "+t(f.answer)).toLowerCase().includes(q)
     );
-  }, [faqs, searchQuery]);
+  }, [faqs, searchQuery, t]);
 
   const handleCreateRequest = async (data: {
     categoryId: string;
@@ -218,7 +221,7 @@ export const GuestPortalPage: React.FC = () => {
       requestedItems: data.requestedItems,
       attachments: data.attachments,
     });
-    showToast(`Request sent (${created.ticketNumber})`, 'Track', () => navigate('/portal/requests'));
+    showToast(`${t("Request sent")} (${created.ticketNumber})`, 'Track', () => navigate('/portal/requests'));
   };
 
   const handleSelectPopular = (item: PopularServiceItem) => {
@@ -282,7 +285,7 @@ export const GuestPortalPage: React.FC = () => {
         <div className="flex flex-col items-center space-y-3">
           <div className="h-8 w-8 animate-spin rounded-full border-2 border-[#0F4C40] border-t-transparent" />
           <p className="text-xs font-medium tracking-[-0.01em] text-slate-500">
-            Loading your stay portal...
+            {t("Loading your stay portal...")}
           </p>
         </div>
       </div>
@@ -294,38 +297,39 @@ export const GuestPortalPage: React.FC = () => {
       <div className="porcelain-canvas flex min-h-[100dvh] flex-col items-center justify-center p-5 text-center">
         <div className="bezel-shell max-w-md w-full rounded-[1.5rem] p-1.5">
           <div className="bezel-core rounded-[1.15rem] p-7 space-y-5">
+            <div className="flex justify-center"><LanguagePicker /></div>
             <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-teal-50 ring-1 ring-teal-200 text-teal-800">
               <QrCode className="h-6 w-6" />
             </div>
             <div className="space-y-2">
               <h2 className="text-xl font-semibold tracking-tight text-slate-900">
-                {accessUnit ? `Welcome to Apartment ${accessUnit}` : 'GuestCare access'}
+                {accessUnit ? t("Welcome to Apartment {unit}", {unit:accessUnit}) : t("GuestCare access")}
               </h2>
               <p className="text-sm text-slate-600 leading-relaxed">
-                {retryable ? 'Your sign-in is remembered. Reconnect to verify your stay.' : accessUnit ? 'Enter the four-digit stay code from reception to open your private guest portal. On your next visit, this browser will remember your sign-in.' : 'Scan the permanent QR label inside your apartment.'}
+                {retryable ? t("Your sign-in is remembered. Reconnect to verify your stay.") : accessUnit ? t("Enter the four-digit stay code from reception to open your private guest portal. On your next visit, this browser will remember your sign-in.") : t("Scan the permanent QR label inside your apartment.")}
               </p>
             </div>
             {retryable ? (
               <div className="space-y-3">
-                <p role="alert" className="rounded-lg bg-rose-50 p-2.5 text-sm text-rose-700">{authError}</p>
-                <Button type="button" className="w-full rounded-xl" onClick={retry}>Retry connection</Button>
-                <button type="button" onClick={forget} className="text-xs text-slate-600 underline">Use a new stay code</button>
+                <p role="alert" className="rounded-lg bg-rose-50 p-2.5 text-sm text-rose-700">{t(authError || "")}</p>
+                <Button type="button" className="w-full rounded-xl" onClick={retry}>{t("Retry connection")}</Button>
+                <button type="button" onClick={forget} className="text-xs text-slate-600 underline">{t("Use a new stay code")}</button>
               </div>
             ) : accessUnit && (
               <form className="space-y-3 text-left" onSubmit={unlockStay}>
-                <label htmlFor="stay-access-code" className="block text-sm font-semibold text-slate-700">Stay access code</label>
+                <label htmlFor="stay-access-code" className="block text-sm font-semibold text-slate-700">{t("Stay access code")}</label>
                 <input id="stay-access-code" value={stayAccessCode} onChange={e => setStayAccessCode(e.target.value.replace(/[^0-9]/g, '').slice(0,4))}
                   autoComplete="one-time-code" inputMode="numeric" pattern="[0-9]{4}" spellCheck={false} maxLength={4} required
                   placeholder="0000" className="w-full rounded-xl border border-slate-300 px-3 py-3 text-center font-mono text-base tracking-wider focus:outline-none focus:ring-2 focus:ring-teal-600" />
-                {authError && <p role="alert" className="rounded-lg bg-rose-50 p-2.5 text-sm text-rose-700">{authError}</p>}
-                <Button type="submit" className="w-full rounded-xl" loading={unlocking} disabled={stayAccessCode.length!==4}>Unlock Guest Portal</Button>
+                {authError && <p role="alert" className="rounded-lg bg-rose-50 p-2.5 text-sm text-rose-700">{t(authError || "")}</p>}
+                <Button type="submit" className="w-full rounded-xl" loading={unlocking} disabled={stayAccessCode.length!==4}>{t("Unlock Guest Portal")}</Button>
               </form>
             )}
-            {!retryable && !accessUnit && authError && <p role="alert" className="text-sm text-rose-700">{authError}</p>}
-            <p className="text-xs text-slate-500">Need a code? Contact reception.</p>
+            {!retryable && !accessUnit && authError && <p role="alert" className="text-sm text-rose-700">{t(authError || "")}</p>}
+            <p className="text-xs text-slate-500">{t("Need a code? Contact reception.")}</p>
             <Button variant="outline" className="w-full text-xs rounded-xl" onClick={() => {
               navigate('/');
-            }}>Return to Home</Button>
+            }}>{t("Return to Home")}</Button>
           </div>
         </div>
       </div>
@@ -345,35 +349,35 @@ export const GuestPortalPage: React.FC = () => {
   const latestReplyPath = latestStaffReply ? `/portal/requests?request=${encodeURIComponent(latestStaffReply.requestId)}` : '/portal/requests';
 
   return (
-    <div className="porcelain-canvas min-h-[100dvh] overflow-x-hidden text-slate-900 font-sans pb-28 md:pb-14 antialiased">
+    <div className="porcelain-canvas min-h-[100dvh] overflow-x-hidden text-slate-900 font-sans pb-28 lg:pb-14 antialiased">
       {/* Frosted Porcelain Header Bar */}
       <header className="sticky top-0 z-30 border-b border-slate-200/65 bg-[#F6F8FA]/80 backdrop-blur-xl">
-        <div className="mx-auto flex max-w-[1320px] items-center justify-between px-4 sm:px-6 lg:px-10 h-14 sm:h-16 lg:h-[76px]">
+        <div className="mx-auto flex max-w-[1320px] items-center justify-between px-3 sm:px-6 lg:px-10 gap-2 min-h-14 sm:min-h-16 lg:min-h-[76px] py-2">
           {/* Brand Lockup + Full Word + Live Apt Pill */}
-          <div className="flex items-center gap-2.5">
+          <div className="flex min-w-0 items-center gap-2.5">
             <span className="flex h-8 w-8 sm:h-9 sm:w-9 shrink-0 items-center justify-center rounded-xl bg-[#0F4C40] text-white font-bold text-[11px] tracking-wider shadow-[inset_0_1px_0_rgba(255,255,255,0.22),0_4px_12px_-4px_rgba(15,76,64,0.5)]">
               GC
             </span>
             <div className="text-left leading-tight">
-              <span className="block text-[14px] sm:text-[15px] lg:text-lg font-bold tracking-[-0.02em] text-slate-900">
+              <span className="block break-words text-[13px] sm:text-[15px] lg:text-lg font-bold tracking-[-0.02em] text-slate-900">
                 {branding.portalBrandName || 'GuestCare'}
               </span>
               <span className="inline-flex items-center gap-1 text-[11px] font-medium text-slate-500">
                 <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
-                <span>Apt {unitLabel}</span>
+                <span>{t("Apt")} {unitLabel}</span>
               </span>
             </div>
           </div>
 
           {/* Desktop / Tablet Segmented Nav */}
-          <div className="hidden md:flex items-center gap-1 rounded-full bg-white/85 ring-1 ring-slate-900/[0.06] p-1 shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
+          <div className="hidden lg:flex items-center gap-1 rounded-full bg-white/85 ring-1 ring-slate-900/[0.06] p-1 shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
             <button
               type="button"
               onClick={() => navigate('/portal/requests')}
               className="inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 lg:px-5 lg:py-2.5 text-xs lg:text-sm font-semibold text-slate-600 hover:bg-[#F2F7F5] hover:text-[#0F4C40] transition-colors"
             >
               <ClipboardList className="h-3.5 w-3.5 text-[#0F4C40]" />
-              <span>My Requests</span>
+              <span>{t("My Requests")}</span>
               {myRequests.length > 0 && (
                 <span className="flex h-4 min-w-[16px] items-center justify-center rounded-full bg-[#0F4C40] px-1 text-[10px] font-bold text-white tabular-nums">
                   {myRequests.length}
@@ -381,27 +385,28 @@ export const GuestPortalPage: React.FC = () => {
               )}
             </button>
 
-            <button type="button" onClick={() => navigate('/portal/messages')} className="inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 lg:px-5 lg:py-2.5 text-xs lg:text-sm font-semibold text-slate-600 hover:bg-[#F2F7F5] hover:text-[#0F4C40]"><MessageCircle className="h-4 w-4"/> Messages</button>
+            <button type="button" onClick={() => navigate('/portal/messages')} className="inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 lg:px-5 lg:py-2.5 text-xs lg:text-sm font-semibold text-slate-600 hover:bg-[#F2F7F5] hover:text-[#0F4C40]"><MessageCircle className="h-4 w-4"/> {t("Messages")}</button>
             <button
               type="button"
               onClick={() => setFeedbackOpen(true)}
               className="inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 lg:px-5 lg:py-2.5 text-xs lg:text-sm font-semibold text-slate-600 hover:bg-rose-50/70 hover:text-rose-600 transition-colors"
             >
               <MessageSquareHeart className="h-3.5 w-3.5 text-rose-500" />
-              <span>Feedback</span>
+              <span>{t("Feedback")}</span>
             </button>
           </div>
 
           {/* Front Desk contact chooser */}
-          <button
+          <div className="flex items-center gap-2 shrink-0"><LanguagePicker /><button
             type="button"
             onClick={() => setContactOpen(true)}
+            aria-label={t("Front Desk")}
             aria-haspopup="dialog"
             className="inline-flex items-center gap-1.5 rounded-full bg-white ring-1 ring-slate-900/[0.08] hover:ring-[#0F4C40]/35 px-3 sm:px-3.5 h-8 sm:h-9 text-[11.5px] sm:text-xs font-semibold text-slate-800 hover:text-[#0F4C40] shadow-[0_1px_2px_rgba(15,23,42,0.04)] active:scale-95 transition-all"
           >
             <Phone className="h-3.5 w-3.5 text-[#0F4C40] stroke-[1.75]" />
-            <span>Front Desk</span>
-          </button>
+            <span className="hidden sm:inline">{t("Front Desk")}</span>
+          </button></div>
         </div>
       </header>
 
@@ -410,7 +415,7 @@ export const GuestPortalPage: React.FC = () => {
         <div className="fixed top-16 sm:top-20 left-4 right-4 z-50 flex justify-center pointer-events-none">
           <div className="pointer-events-auto animate-toast-in inline-flex items-center gap-2.5 rounded-full bg-[#0B231E] text-white pl-3.5 pr-2.5 py-2 text-xs font-medium ring-1 ring-white/15 shadow-[0_14px_36px_-10px_rgba(11,35,30,0.65)] max-w-md">
             <CheckCircle2 className="h-4 w-4 text-emerald-400 shrink-0" />
-            <span className="truncate">{toast.message}</span>
+            <span className="truncate">{t(toast.message)}</span>
             {toast.actionLabel && toast.onAction && (
               <button
                 type="button"
@@ -420,13 +425,13 @@ export const GuestPortalPage: React.FC = () => {
                 }}
                 className="shrink-0 rounded-full bg-white/15 hover:bg-white/25 px-2.5 py-0.5 text-[11px] font-semibold text-teal-200 transition-colors"
               >
-                {toast.actionLabel} &rarr;
+                {t(toast.actionLabel)} &rarr;
               </button>
             )}
             <button
               type="button"
               onClick={() => setToast(null)}
-              aria-label="Dismiss"
+              aria-label={t("Dismiss")}
               className="shrink-0 rounded-full p-0.5 text-white/50 hover:text-white transition-colors"
             >
               <X className="h-3.5 w-3.5" />
@@ -441,7 +446,7 @@ export const GuestPortalPage: React.FC = () => {
         {branding.noticeBanner?.trim() && (
           <div className="order-0 flex items-center gap-2.5 rounded-2xl bg-white ring-1 ring-[#0F4C40]/20 px-4 py-2.5 text-xs font-medium text-[#0F4C40] shadow-[0_2px_10px_-4px_rgba(15,76,64,0.12)] animate-fadeIn">
             <span className="h-2 w-2 rounded-full bg-emerald-500 shrink-0 animate-pulse" />
-            <span className="leading-snug">{branding.noticeBanner}</span>
+            <span className="leading-snug">{t(branding.noticeBanner)}</span>
           </div>
         )}
 
@@ -450,8 +455,8 @@ export const GuestPortalPage: React.FC = () => {
           <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400 stroke-[1.75]" />
           <input
             type="text"
-            aria-label="Search guest services and information"
-            placeholder="Search for services, local contacts or information..."
+            aria-label={t("Search guest services and information")}
+            placeholder={t("Search for services, local contacts or information...")}
             value={searchQuery}
             onChange={e => setSearchQuery(e.target.value)}
             className="w-full rounded-2xl bg-white pl-10 pr-10 h-11 sm:h-12 lg:h-14 text-xs sm:text-[13.5px] lg:text-base text-slate-900 placeholder:text-slate-400 ring-1 ring-slate-900/[0.07] shadow-[0_1px_2px_rgba(15,23,42,0.03),0_6px_18px_-12px_rgba(15,23,42,0.12)] focus:ring-2 focus:ring-[#0F4C40]/35 focus:outline-none transition-all"
@@ -460,7 +465,7 @@ export const GuestPortalPage: React.FC = () => {
             <button
               type="button"
               onClick={() => setSearchQuery('')}
-              aria-label="Clear search"
+              aria-label={t("Clear search")}
               className="absolute right-2.5 top-1/2 -translate-y-1/2 inline-flex h-6 w-6 items-center justify-center rounded-full bg-slate-100 text-slate-500 hover:bg-slate-200 hover:text-slate-800 transition-colors"
             >
               <X className="h-3.5 w-3.5" />
@@ -495,15 +500,15 @@ export const GuestPortalPage: React.FC = () => {
                       <span className="inline-flex items-center gap-1.5 rounded-full bg-white/[0.09] ring-1 ring-white/[0.14] px-2.5 py-0.5 text-[11px] font-medium text-teal-100 backdrop-blur-md">
                         <MapPin className="h-3 w-3 text-teal-300" />
                         <span>
-                          {getTimeGreeting()}, {session.guestName.split(' ')[0]} • Apt {unitLabel}
+                          {t(getTimeGreeting())}, {session.guestName.split(' ')[0]} • {t("Apt")} {unitLabel}
                         </span>
                       </span>
                       {session.checkOutDate && (
                         <span className="hidden sm:inline-flex items-center gap-1 rounded-full bg-white/[0.06] ring-1 ring-white/[0.1] px-2.5 py-0.5 text-[10.5px] font-mono tabular-nums text-teal-200/80">
                           <Calendar className="h-2.5 w-2.5" />
                           <span>
-                            Until{' '}
-                            {new Date(session.checkOutDate).toLocaleDateString(undefined, {
+                            {t("Until")}{' '}
+                            {new Date(session.checkOutDate).toLocaleDateString(language, {
                               month: 'short',
                               day: 'numeric',
                             })}
@@ -513,11 +518,11 @@ export const GuestPortalPage: React.FC = () => {
                     </div>
 
                     <h1 className="text-[22px] sm:text-[28px] md:text-[32px] lg:text-[40px] xl:text-[44px] font-bold tracking-[-0.03em] text-white leading-[1.1] [text-wrap:balance]">
-                      {branding.heroHeadline}
+                      {t(branding.heroHeadline)}
                     </h1>
 
                     <p className="text-xs sm:text-[13.5px] lg:text-base text-teal-100/90 leading-relaxed max-w-lg font-normal">
-                      {branding.heroSubtitle}
+                      {t(branding.heroSubtitle)}
                     </p>
 
                     <div className="pt-0.5 hidden sm:block">
@@ -529,7 +534,7 @@ export const GuestPortalPage: React.FC = () => {
                         }}
                         className="group inline-flex items-center gap-2 rounded-full bg-white hover:bg-teal-50 text-[#0B231E] font-semibold text-xs lg:text-sm px-4 lg:px-5 py-2 lg:py-3 shadow-[0_6px_20px_-6px_rgba(0,0,0,0.4)] active:scale-95 transition-all"
                       >
-                        <span>{branding.heroCtaLabel || 'Explore Services'}</span>
+                        <span>{t(branding.heroCtaLabel || "Explore Services")}</span>
                         <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
                       </button>
                     </div>
@@ -545,7 +550,7 @@ export const GuestPortalPage: React.FC = () => {
                             <Wifi className="h-3.5 w-3.5 stroke-[1.8]" />
                           </div>
                           <span className="text-[10.5px] uppercase tracking-[0.08em] text-teal-200/85 font-semibold truncate">
-                            Room Wi-Fi
+                            {t("Room Wi-Fi")}
                           </span>
                         </div>
 
@@ -553,8 +558,8 @@ export const GuestPortalPage: React.FC = () => {
                           <button
                             type="button"
                             onClick={() => setWifiQrOpen(true)}
-                            aria-label="Show Wi-Fi QR Code"
-                            title="Scan to connect Wi-Fi"
+                            aria-label={t("Show Wi-Fi QR Code")}
+                            title={t("Scan to connect Wi-Fi")}
                             className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-white/15 hover:bg-white/25 ring-1 ring-white/20 text-teal-100 active:scale-95 transition-all"
                           >
                             <QrCode className="h-3.5 w-3.5" />
@@ -572,12 +577,12 @@ export const GuestPortalPage: React.FC = () => {
                             {wifiCopied ? (
                               <>
                                 <Check className="h-3 w-3 stroke-[2.5]" />
-                                <span>Copied</span>
+                                <span>{t("Copied")}</span>
                               </>
                             ) : (
                               <>
                                 <Copy className="h-3 w-3" />
-                                <span>Copy</span>
+                                <span>{t("Copy")}</span>
                               </>
                             )}
                           </button>
@@ -587,18 +592,18 @@ export const GuestPortalPage: React.FC = () => {
                       {/* Full Untruncated Network & Password Rows */}
                       {wifiAvailable ? <div className="rounded-xl bg-black/25 ring-1 ring-white/[0.08] divide-y divide-white/[0.07]">
                         <div className="flex items-center justify-between gap-2 px-3 py-2">
-                          <span className="text-[11px] text-teal-200/70 font-medium shrink-0">Network</span>
+                          <span className="text-[11px] text-teal-200/70 font-medium shrink-0">{t("Network")}</span>
                           <span className="font-mono text-[12.5px] lg:text-sm font-semibold text-white break-all text-right">
                             {wifi.networkName}
                           </span>
                         </div>
                         <div className="flex items-center justify-between gap-2 px-3 py-2">
-                          <span className="text-[11px] text-teal-200/70 font-medium shrink-0">Password</span>
+                          <span className="text-[11px] text-teal-200/70 font-medium shrink-0">{t("Password")}</span>
                           <span className="font-mono tabular-nums text-[12.5px] lg:text-sm font-semibold tracking-wide text-white select-all break-all text-right">
-                            {wifi.password || 'Not provided'}
+                            {wifi.password || t("Not provided")}
                           </span>
                         </div>
-                      </div> : <p className="text-xs lg:text-sm text-teal-100/90">Wi-Fi details are not available yet. Please contact the front desk.</p>}
+                      </div> : <p className="text-xs lg:text-sm text-teal-100/90">{t("Wi-Fi details are not available yet. Please contact the front desk.")}</p>}
                     </div>
                   </div>
                 </div>
@@ -607,14 +612,14 @@ export const GuestPortalPage: React.FC = () => {
 
             {/* One-Tap Native Quick Actions Pill Rail */}
             <div className="no-scrollbar flex lg:hidden items-center gap-2 overflow-x-auto -mx-4 px-4 sm:mx-0 sm:px-0 py-0.5">
-              <button type="button" onClick={()=>navigate('/portal/messages')} className="shrink-0 inline-flex items-center gap-1.5 rounded-full bg-[#ECF5F2] ring-1 ring-[#0F4C40]/15 px-3.5 h-9 text-xs font-semibold text-[#0F4C40]"><MessageCircle className="h-3.5 w-3.5"/> Message desk</button>
+              <button type="button" onClick={()=>navigate('/portal/messages')} className="shrink-0 inline-flex items-center gap-1.5 rounded-full bg-[#ECF5F2] ring-1 ring-[#0F4C40]/15 px-3.5 h-9 text-xs font-semibold text-[#0F4C40]"><MessageCircle className="h-3.5 w-3.5"/> {t("Message desk")}</button>
               {providers.length > 0 && <button
                 type="button"
                 onClick={() => setDirectoryOpen(true)}
                 className="shrink-0 inline-flex items-center gap-1.5 rounded-full bg-white ring-1 ring-slate-900/[0.07] hover:ring-[#0F4C40]/35 px-3.5 h-9 text-xs font-semibold text-slate-800 shadow-[0_1px_2px_rgba(15,23,42,0.03)] active:scale-95 transition-all"
               >
                 <Store className="h-3.5 w-3.5 text-[#0F4C40]" />
-                <span>Quick Dial & Rides</span>
+                <span>{t("Quick Dial & Rides")}</span>
               </button>}
 
               <button
@@ -623,7 +628,7 @@ export const GuestPortalPage: React.FC = () => {
                 className="shrink-0 inline-flex items-center gap-1.5 rounded-full bg-white ring-1 ring-slate-900/[0.07] hover:ring-[#0F4C40]/35 px-3.5 h-9 text-xs font-semibold text-slate-800 shadow-[0_1px_2px_rgba(15,23,42,0.03)] active:scale-95 transition-all"
               >
                 <ClipboardList className="h-3.5 w-3.5 text-[#0F4C40]" />
-                <span>My Requests</span>
+                <span>{t("My Requests")}</span>
                 {myRequests.length > 0 && (
                   <span className="rounded-full bg-[#ECF5F2] px-1.5 py-0.5 text-[10px] font-mono tabular-nums font-bold text-[#0F4C40]">
                     {myRequests.length}
@@ -637,7 +642,7 @@ export const GuestPortalPage: React.FC = () => {
                 className="shrink-0 inline-flex items-center gap-1.5 rounded-full bg-white ring-1 ring-slate-900/[0.07] hover:ring-[#0F4C40]/35 px-3.5 h-9 text-xs font-semibold text-slate-800 shadow-[0_1px_2px_rgba(15,23,42,0.03)] active:scale-95 transition-all"
               >
                 <QrCode className="h-3.5 w-3.5 text-[#0F4C40]" />
-                <span>Wi-Fi QR</span>
+                <span>{t("Wi-Fi QR")}</span>
               </button>}
 
               {contact.medicalStorePhone && <a
@@ -645,7 +650,7 @@ export const GuestPortalPage: React.FC = () => {
                 className="shrink-0 inline-flex items-center gap-1.5 rounded-full bg-white ring-1 ring-slate-900/[0.07] hover:ring-rose-300 px-3.5 h-9 text-xs font-semibold text-slate-800 shadow-[0_1px_2px_rgba(15,23,42,0.03)] active:scale-95 transition-all"
               >
                 <Cross className="h-3.5 w-3.5 text-rose-500" />
-                <span>Medical Store</span>
+                <span>{t("Medical Store")}</span>
               </a>}
 
               {contact.frontDeskWhatsapp && (
@@ -658,7 +663,7 @@ export const GuestPortalPage: React.FC = () => {
                   className="shrink-0 inline-flex items-center gap-1.5 rounded-full bg-white ring-1 ring-slate-900/[0.07] hover:ring-[#25D366]/50 px-3.5 h-9 text-xs font-semibold text-slate-800 shadow-[0_1px_2px_rgba(15,23,42,0.03)] active:scale-95 transition-all"
                 >
                   <MessageCircle className="h-3.5 w-3.5 text-[#16A34A]" />
-                  <span>WhatsApp Desk</span>
+                  <span>{t("WhatsApp Desk")}</span>
                 </a>
               )}
             </div>
@@ -671,14 +676,14 @@ export const GuestPortalPage: React.FC = () => {
             <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-2 text-emerald-950 font-semibold text-xs sm:text-sm">
                 <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0" />
-                <span>Service Marked Completed by Staff</span>
+                <span>{t("Service Marked Completed by Staff")}</span>
               </div>
               <span className="rounded-full bg-emerald-50 ring-1 ring-emerald-200 px-2.5 py-0.5 text-[10px] font-semibold text-emerald-700">
-                Action Required
+                {t("Action Required")}
               </span>
             </div>
             <p className="text-xs text-slate-600 leading-relaxed">
-              Our team marked "<strong className="text-slate-900">{resolvedPendingConfirmation[0].title}</strong>" as resolved. Was everything completed to your satisfaction?
+              {t("Staff marked this request as resolved.")} <strong className="text-slate-900">{resolvedPendingConfirmation[0].title}</strong>. {t("Please confirm if everything is completed to your satisfaction.")}
             </p>
             <Button
               size="sm"
@@ -686,12 +691,12 @@ export const GuestPortalPage: React.FC = () => {
               className="w-full sm:w-auto text-xs font-semibold rounded-full px-4 py-2"
               onClick={() => setConfirmModalRequest(resolvedPendingConfirmation[0])}
             >
-              Confirm Satisfaction or Reopen
+              {t("Confirm Satisfaction or Reopen")}
             </Button>
           </div>
         )}
 
-        {latestDeskMessage && !searchQuery && <button type="button" onClick={()=>navigate('/portal/messages')} className="order-3 lg:hidden rounded-2xl bg-white border border-emerald-200 p-3.5 text-left flex items-center gap-3"><MessageCircle className="h-5 w-5 text-[#0F4C40] shrink-0"/><div className="min-w-0 flex-1"><p className="text-xs font-semibold text-[#0F4C40]">Latest front-desk message</p><p className="truncate text-sm text-slate-600">{latestDeskMessage.content}</p></div><ArrowRight className="h-4 w-4 text-[#0F4C40] shrink-0"/></button>}
+        {latestDeskMessage && !searchQuery && <button type="button" onClick={()=>navigate('/portal/messages')} className="order-3 lg:hidden rounded-2xl bg-white border border-emerald-200 p-3.5 text-left flex items-center gap-3"><MessageCircle className="h-5 w-5 text-[#0F4C40] shrink-0"/><div className="min-w-0 flex-1"><p className="text-xs font-semibold text-[#0F4C40]">{t("Latest front-desk message")}</p><p className="truncate text-sm text-slate-600">{latestDeskMessage.content}</p></div><ArrowRight className="h-4 w-4 text-[#0F4C40] shrink-0"/></button>}
 
         {/* Active In-Progress Banner */}
         {(activeRequests.length > 0 || latestStaffReply) && resolvedPendingConfirmation.length === 0 && !searchQuery && (
@@ -699,7 +704,7 @@ export const GuestPortalPage: React.FC = () => {
             onClick={() => navigate(latestReplyPath)}
             role="button"
             tabIndex={0}
-            aria-label={latestStaffReply ? 'Open latest staff reply' : 'Track active requests'}
+            aria-label={latestStaffReply ? t("Open latest staff reply") : 'Track active requests'}
             onKeyDown={e => {
               if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); navigate(latestReplyPath); }
             }}
@@ -711,7 +716,7 @@ export const GuestPortalPage: React.FC = () => {
               </div>
               <div className="min-w-0">
                 <p className="text-xs font-semibold text-slate-900 tabular-nums">
-                  {latestStaffReply ? 'Latest reply from staff' : `${activeRequests.length} active request${activeRequests.length !== 1 ? 's' : ''}`}
+                  {latestStaffReply ? t("Latest reply from staff") : `${activeRequests.length} ${t("Active requests")}`}
                 </p>
                 <p className="text-[11px] text-slate-500 truncate max-w-[200px] sm:max-w-md">
                   {latestStaffReply?.content || activeRequests[0]?.title}
@@ -719,12 +724,16 @@ export const GuestPortalPage: React.FC = () => {
               </div>
             </div>
             <span className="shrink-0 inline-flex items-center gap-1 rounded-full bg-[#F2F7F5] px-3 py-1 text-[11px] font-semibold text-[#0F4C40]">
-              <span>{latestStaffReply ? 'Read' : 'Track'}</span>
+              <span>{latestStaffReply ? t("Read") : t("Track")}</span>
               <ArrowRight className="h-3 w-3" />
             </span>
           </div>
         )}
 
+        {!searchQuery && <div className="order-3">
+          <StayGuideCard value={branding.stayGuide} />
+          {language !== 'en' && <p className="mt-2 text-xs text-slate-500">{t('Some custom content and messages may appear in their original language.')}</p>}
+        </div>}
         <div className={`order-4 grid grid-cols-1 gap-5 sm:gap-7 items-start ${!searchQuery ? 'lg:grid-cols-[minmax(0,1fr)_340px] xl:grid-cols-[minmax(0,1fr)_360px] lg:gap-8' : ''}`}>
           <div className="min-w-0 space-y-5 sm:space-y-7">
         {/* Section 1: Service Categories */}
@@ -747,7 +756,7 @@ export const GuestPortalPage: React.FC = () => {
         {searchQuery && filteredProviders.length > 0 && (
           <section className="space-y-2.5 animate-fadeIn">
             <h2 className="text-xs font-semibold uppercase tracking-[0.06em] text-slate-400 px-0.5">
-              Quick Dial Matches ({filteredProviders.length})
+              {t("Quick Dial Matches")} ({filteredProviders.length})
             </h2>
             <div className="overflow-hidden rounded-2xl bg-white ring-1 ring-slate-900/[0.06] divide-y divide-slate-100">
               {filteredProviders.map(p => (
@@ -783,17 +792,17 @@ export const GuestPortalPage: React.FC = () => {
           filteredFaqs.length === 0 && (
             <div className="rounded-2xl border border-dashed border-slate-200 bg-white p-8 text-center space-y-2 animate-fadeIn">
               <p className="text-sm font-semibold text-slate-800">
-                No matches for "{searchQuery}"
+                {t("No matches for")} "{searchQuery}"
               </p>
               <p className="text-xs text-slate-500">
-                Try searching towels, laundry, coffee, RIDE, pharmacy, or checkout — or contact Front Desk.
+                {t("Try searching towels, laundry, coffee, RIDE, pharmacy, or checkout — or contact Front Desk.")}
               </p>
               <button
                 type="button"
                 onClick={() => setSearchQuery('')}
                 className="inline-flex items-center rounded-full bg-[#0F4C40] text-white px-4 h-8 text-xs font-semibold mt-1"
               >
-                Clear Search
+                {t("Clear Search")}
               </button>
             </div>
           )}
@@ -817,31 +826,31 @@ export const GuestPortalPage: React.FC = () => {
 
           </div>
 
-          {!searchQuery && <aside aria-label="Stay information and help" className="min-w-0 flex flex-col gap-5 sm:gap-7">
-            <section aria-label="Your stay" className="hidden lg:block rounded-2xl border border-slate-200 bg-white shadow-sm p-5 xl:p-6">
+          {!searchQuery && <aside aria-label={t("Stay information and help")} className="min-w-0 flex flex-col gap-5 sm:gap-7">
+            <section aria-label={t("Your stay")} className="hidden lg:block rounded-2xl border border-slate-200 bg-white shadow-sm p-5 xl:p-6">
               <div className="flex items-center gap-3 border-b border-slate-100 pb-4">
                 <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#ECF5F2] text-[#0F4C40]"><MapPin className="h-5 w-5" /></span>
                 <div className="min-w-0">
-                  <h2 className="text-base font-semibold text-slate-900">Your stay</h2>
-                  <p className="text-sm text-slate-500 break-words">Apartment {unitLabel} · {session.guestName}</p>
+                  <h2 className="text-base font-semibold text-slate-900">{t("Your stay")}</h2>
+                  <p className="text-sm text-slate-500 break-words">{t("Apartment")} {unitLabel} · {session.guestName}</p>
                 </div>
               </div>
               <div className="grid grid-cols-2 gap-3 py-4">
-                <div><p className="text-2xl font-semibold text-[#0F4C40] tabular-nums">{activeRequests.length}</p><p className="text-xs text-slate-500">Active requests</p></div>
-                <div><p className="text-2xl font-semibold text-slate-900 tabular-nums">{myRequests.length}</p><p className="text-xs text-slate-500">Total requests</p></div>
+                <div><p className="text-2xl font-semibold text-[#0F4C40] tabular-nums">{activeRequests.length}</p><p className="text-xs text-slate-500">{t("Active requests")}</p></div>
+                <div><p className="text-2xl font-semibold text-slate-900 tabular-nums">{myRequests.length}</p><p className="text-xs text-slate-500">{t("Total requests")}</p></div>
               </div>
               {latestStaffReply && (
-                <button type="button" aria-label="Open latest staff reply" onClick={() => navigate(latestReplyPath)} className="block w-full text-left rounded-xl bg-[#F1F7F4] hover:bg-[#E4F1EA] px-3 py-3 mb-4 transition-colors">
-                  <p className="flex items-center gap-1.5 text-xs font-semibold text-[#0F4C40]"><MessageCircle className="h-3.5 w-3.5" /> Latest staff reply</p>
+                <button type="button" aria-label={t("Open latest staff reply")} onClick={() => navigate(latestReplyPath)} className="block w-full text-left rounded-xl bg-[#F1F7F4] hover:bg-[#E4F1EA] px-3 py-3 mb-4 transition-colors">
+                  <p className="flex items-center gap-1.5 text-xs font-semibold text-[#0F4C40]"><MessageCircle className="h-3.5 w-3.5" /> {t("Latest staff reply")}</p>
                   <p className="text-xs text-slate-500 mt-1 truncate">{latestStaffReply.requestTitle}</p>
                   <p className="text-sm text-slate-800 mt-1 line-clamp-2 break-words">{latestStaffReply.content}</p>
-                  <span className="mt-2 inline-flex items-center gap-1 text-xs font-medium text-[#0F4C40]">Open conversation <ArrowRight className="h-3 w-3" /></span>
+                  <span className="mt-2 inline-flex items-center gap-1 text-xs font-medium text-[#0F4C40]">{t("Open conversation")} <ArrowRight className="h-3 w-3" /></span>
                 </button>
               )}
-              {latestDeskMessage && <button type="button" onClick={()=>navigate('/portal/messages')} className="block w-full text-left rounded-xl bg-[#F1F7F4] hover:bg-[#E4F1EA] px-3 py-3 mb-3"><span className="block text-xs font-semibold text-[#0F4C40]">Latest front-desk message</span><span className="block text-sm text-slate-800 mt-1 line-clamp-2 break-words">{latestDeskMessage.content}</span></button>}
-              <button type="button" onClick={() => navigate('/portal/messages')} className="flex w-full items-center justify-between gap-2 rounded-xl bg-[#ECF5F2] hover:bg-[#DEF0E9] text-[#0F4C40] px-4 py-3 text-sm font-semibold mb-2"><span className="flex items-center gap-2"><MessageCircle className="h-4 w-4"/> Message front desk</span><ArrowRight className="h-4 w-4"/></button>
+              {latestDeskMessage && <button type="button" onClick={()=>navigate('/portal/messages')} className="block w-full text-left rounded-xl bg-[#F1F7F4] hover:bg-[#E4F1EA] px-3 py-3 mb-3"><span className="block text-xs font-semibold text-[#0F4C40]">{t("Latest front-desk message")}</span><span className="block text-sm text-slate-800 mt-1 line-clamp-2 break-words">{latestDeskMessage.content}</span></button>}
+              <button type="button" onClick={() => navigate('/portal/messages')} className="flex w-full items-center justify-between gap-2 rounded-xl bg-[#ECF5F2] hover:bg-[#DEF0E9] text-[#0F4C40] px-4 py-3 text-sm font-semibold mb-2"><span className="flex items-center gap-2"><MessageCircle className="h-4 w-4"/> {t("Message front desk")}</span><ArrowRight className="h-4 w-4"/></button>
               <button type="button" onClick={() => navigate('/portal/requests')} className="flex w-full items-center justify-between gap-2 rounded-xl bg-[#0F4C40] hover:bg-[#0B3B31] text-white px-4 py-3 text-sm font-semibold transition-colors">
-                <span>View my requests</span><ArrowRight className="h-4 w-4" />
+                <span>{t("View my requests")}</span><ArrowRight className="h-4 w-4" />
               </button>
             </section>
 
@@ -854,13 +863,13 @@ export const GuestPortalPage: React.FC = () => {
               <div className="space-y-0.5 min-w-0">
                 <span className="inline-flex items-center gap-1 text-[10.5px] font-semibold text-rose-500">
                   <MessageSquareHeart className="h-3 w-3" />
-                  <span>Direct to Management</span>
+                  <span>{t("Direct to Management")}</span>
                 </span>
                 <h3 className="text-[13.5px] font-semibold tracking-[-0.01em] text-slate-900">
-                  Private Feedback
+                  {t("Private Feedback")}
                 </h3>
                 <p className="text-[11.5px] text-slate-500">
-                  Share thoughts anytime during your stay
+                  {t("Share thoughts anytime during your stay")}
                 </p>
               </div>
               <button
@@ -868,7 +877,7 @@ export const GuestPortalPage: React.FC = () => {
                 onClick={() => setFeedbackOpen(true)}
                 className="shrink-0 rounded-full ring-1 ring-slate-200 bg-white hover:ring-rose-300 hover:text-rose-600 px-3.5 h-8 text-xs font-semibold text-slate-700 active:scale-95 transition-all"
               >
-                Rate Stay
+                {t("Rate Stay")}
               </button>
             </div>
 
@@ -876,13 +885,13 @@ export const GuestPortalPage: React.FC = () => {
               <div className="space-y-0.5 min-w-0">
                 <span className="inline-flex items-center gap-1 text-[10.5px] font-semibold text-[#0F4C40]">
                   <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
-                  <span>Front Desk</span>
+                  <span>{t("Front Desk")}</span>
                 </span>
                 <h3 className="text-[13.5px] font-semibold tracking-[-0.01em] text-slate-900">
-                  Need Immediate Help?
+                  {t("Need Immediate Help?")}
                 </h3>
                 <p className="text-[11.5px] text-slate-500 font-mono tabular-nums">
-                  {contact.frontDeskPhone || 'Contact the team through your requests.'}
+                  {contact.frontDeskPhone || t("Contact the team through your requests.")}
                 </p>
               </div>
               <div className="flex items-center gap-1.5 shrink-0">
@@ -893,8 +902,8 @@ export const GuestPortalPage: React.FC = () => {
                     )}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    aria-label="WhatsApp Front Desk"
-                    title="WhatsApp Front Desk"
+                    aria-label={t("WhatsApp Front Desk")}
+                    title={t("WhatsApp Front Desk")}
                     className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#25D366]/10 text-[#15803D] ring-1 ring-[#25D366]/25 hover:bg-[#25D366] hover:text-white active:scale-95 transition-all"
                   >
                     <MessageCircle className="h-3.5 w-3.5" />
@@ -905,11 +914,11 @@ export const GuestPortalPage: React.FC = () => {
                   className="inline-flex items-center gap-1.5 rounded-full bg-[#0F4C40] hover:bg-[#0B3B31] px-3.5 h-8 text-xs font-semibold text-white shadow-[0_2px_10px_-2px_rgba(15,76,64,0.4)] active:scale-95 transition-all"
                 >
                   <Phone className="h-3 w-3" />
-                  <span>Call</span>
-                </a> : <button type="button" onClick={() => navigate('/portal/requests')} className="rounded-full bg-[#0F4C40] text-white px-3 h-8 text-xs font-semibold">View</button>}
+                  <span>{t("Call")}</span>
+                </a> : <button type="button" onClick={() => navigate('/portal/requests')} className="rounded-full bg-[#0F4C40] text-white px-3 h-8 text-xs font-semibold">{t("View")}</button>}
               </div>
             </div>
-            {contact.medicalStorePhone && <a href={`tel:${contact.medicalStorePhone.replace(/\s+/g, '')}`} className="hidden lg:flex items-center gap-3 rounded-2xl border border-slate-200 bg-white p-4 text-sm font-semibold text-slate-800 hover:border-[#0F4C40]/40"><span className="rounded-xl bg-rose-50 p-2 text-rose-600"><Cross className="h-4 w-4" /></span><span className="flex-1">Medical store</span><ArrowRight className="h-4 w-4 text-slate-400" /></a>}
+            {contact.medicalStorePhone && <a href={`tel:${contact.medicalStorePhone.replace(/\s+/g, '')}`} className="hidden lg:flex items-center gap-3 rounded-2xl border border-slate-200 bg-white p-4 text-sm font-semibold text-slate-800 hover:border-[#0F4C40]/40"><span className="rounded-xl bg-rose-50 p-2 text-rose-600"><Cross className="h-4 w-4" /></span><span className="flex-1">{t("Medical store")}</span><ArrowRight className="h-4 w-4 text-slate-400" /></a>}
           </div>
           </aside>}
         </div>
@@ -917,7 +926,7 @@ export const GuestPortalPage: React.FC = () => {
 
       <footer className="mx-auto max-w-[1320px] px-4 sm:px-6 lg:px-10 pt-5 flex items-center justify-center">
         <button type="button" onClick={() => { setStayAccessCode(''); forget(); }} className="inline-flex items-center gap-2 rounded-xl px-4 py-3 text-xs font-semibold text-slate-500 hover:bg-white hover:text-slate-800 focus-visible:ring-2 focus-visible:ring-teal-600">
-          <LogOut className="h-4 w-4" /> Sign out on this device
+          <LogOut className="h-4 w-4" /> {t("Sign out on this device")}
         </button>
       </footer>
 
@@ -925,8 +934,8 @@ export const GuestPortalPage: React.FC = () => {
       <Modal
         isOpen={wifiQrOpen}
         onClose={() => setWifiQrOpen(false)}
-        title="Connect to Apartment Wi-Fi"
-        description="Point another phone or tablet camera at this code to join automatically"
+        title={t("Connect to Apartment Wi-Fi")}
+        description={t("Point another phone or tablet camera at this code to join automatically")}
         size="sm"
       >
         <div className="space-y-4 text-center">
@@ -939,18 +948,18 @@ export const GuestPortalPage: React.FC = () => {
               />
             ) : (
               <div className="h-48 w-48 flex items-center justify-center text-xs text-slate-400">
-                Generating Wi-Fi QR...
+                {t("Generating Wi-Fi QR...")}
               </div>
             )}
           </div>
 
           <div className="rounded-xl bg-[#F6F8FA] ring-1 ring-slate-900/[0.05] p-3.5 text-left space-y-2 text-xs">
             <div className="flex items-center justify-between">
-              <span className="text-slate-500">Network</span>
+              <span className="text-slate-500">{t("Network")}</span>
               <span className="font-mono font-semibold text-slate-900">{wifi.networkName}</span>
             </div>
             <div className="flex items-center justify-between border-t border-slate-200/70 pt-2">
-              <span className="text-slate-500">Password</span>
+              <span className="text-slate-500">{t("Password")}</span>
               <span className="font-mono tabular-nums font-semibold text-slate-900 select-all">
                 {wifi.password}
               </span>
@@ -963,7 +972,7 @@ export const GuestPortalPage: React.FC = () => {
             className="w-full inline-flex items-center justify-center gap-1.5 rounded-full bg-[#0F4C40] hover:bg-[#0B3B31] text-white h-10 text-xs font-semibold active:scale-[0.98] transition-all"
           >
             {wifiCopied ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
-            <span>{wifiCopied ? 'Password Copied' : 'Copy Wi-Fi Password'}</span>
+            <span>{wifiCopied ? t("Password Copied") : t("Copy Wi-Fi Password")}</span>
           </button>
         </div>
       </Modal>
@@ -976,6 +985,7 @@ export const GuestPortalPage: React.FC = () => {
           setInitialPreset(undefined);
         }}
         category={selectedCategory}
+        stayGuide={branding.stayGuide}
         initialPreset={initialPreset}
         apartmentRef={session.apartmentRef}
         onSubmit={handleCreateRequest}

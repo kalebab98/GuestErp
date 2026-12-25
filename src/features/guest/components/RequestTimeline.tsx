@@ -1,3 +1,4 @@
+import { useGuestLanguage } from '@/features/guest/i18n/GuestLanguage';
 import React from 'react';
 import { GuestRequest, RequestStatus } from '@/types/guestcare';
 import { CheckCircle2, Clock, Wrench, AlertTriangle, UserCheck, Check } from 'lucide-react';
@@ -16,6 +17,7 @@ const steps: Array<{ status: RequestStatus; label: string; icon: React.FC<{ clas
 ];
 
 export const RequestTimeline: React.FC<RequestTimelineProps> = ({ request }) => {
+  const {t} = useGuestLanguage();
   const currentStatus = request.status;
 
   const getStepStatus = (stepStatus: RequestStatus) => {
@@ -44,7 +46,7 @@ export const RequestTimeline: React.FC<RequestTimelineProps> = ({ request }) => 
     <div className="py-1 text-left">
       <div className="flex items-center justify-between pb-3.5">
         <h4 className="text-[11px] font-semibold uppercase tracking-[0.06em] text-slate-400">
-          Progress Timeline
+          {t("Progress Timeline")}
         </h4>
         <span className="text-[11px] text-slate-400 font-mono tabular-nums">
           #{request.ticketNumber}
@@ -55,9 +57,9 @@ export const RequestTimeline: React.FC<RequestTimelineProps> = ({ request }) => 
         <div className="mb-4 flex items-start gap-2.5 rounded-xl bg-rose-50/90 p-3 text-xs text-rose-800 ring-1 ring-rose-200/80">
           <AlertTriangle className="h-4 w-4 shrink-0 text-rose-600 mt-0.5" />
           <div>
-            <p className="font-semibold">Reopened by you</p>
+            <p className="font-semibold">{t("Reopened by you")}</p>
             <p className="text-rose-700 text-[11px] mt-0.5">
-              {request.reopenReason || 'Marked unresolved. Our team has been alerted for priority follow-up.'}
+              {request.reopenReason || t("Marked unresolved. Our team has been alerted for priority follow-up.")}
             </p>
           </div>
         </div>
@@ -94,7 +96,7 @@ export const RequestTimeline: React.FC<RequestTimelineProps> = ({ request }) => 
                       state === 'upcoming' ? 'text-slate-400' : 'text-slate-900'
                     }`}
                   >
-                    {s.label}
+                    {t(s.label)}
                   </p>
                   {hist && (
                     <span className="text-[10.5px] font-mono tabular-nums text-slate-400">
@@ -105,14 +107,14 @@ export const RequestTimeline: React.FC<RequestTimelineProps> = ({ request }) => 
 
                 {s.status === 'in_progress' && request.assignedStaffName && (
                   <p className="text-[11px] text-slate-500 mt-0.5">
-                    Attending: <span className="font-medium text-slate-700">{request.assignedStaffName}</span> ({request.assignedDepartment})
+                    {t("Attending:")} <span className="font-medium text-slate-700">{request.assignedStaffName}</span> ({request.assignedDepartment})
                   </p>
                 )}
 
                 {s.status === 'resolved' && request.resolutionNotes && (
                   <div className="mt-1.5 rounded-xl bg-emerald-50/75 p-2.5 text-xs text-emerald-900 ring-1 ring-emerald-200/70">
                     <p className="font-semibold text-[10.5px] uppercase tracking-wider text-emerald-700">
-                      Resolution Note
+                      {t("Resolution Note")}
                     </p>
                     <p className="mt-0.5 leading-relaxed">{request.resolutionNotes}</p>
                   </div>

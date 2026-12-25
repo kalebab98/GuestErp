@@ -1,3 +1,4 @@
+import { useGuestLanguage } from '@/features/guest/i18n/GuestLanguage';
 import React, { useState } from 'react';
 import { Modal } from '@/components/ui/Modal';
 import { Button } from '@/components/ui/Button';
@@ -22,6 +23,7 @@ export const PrivateFeedbackModal: React.FC<PrivateFeedbackModalProps> = ({
   onClose,
   onSubmit,
 }) => {
+  const {t} = useGuestLanguage();
   const [overallRating, setOverallRating] = useState(5);
   const [cleanlinessRating, setCleanlinessRating] = useState(5);
   const [staffRating, setStaffRating] = useState(5);
@@ -87,12 +89,12 @@ export const PrivateFeedbackModal: React.FC<PrivateFeedbackModalProps> = ({
     <Modal
       isOpen={isOpen}
       onClose={onClose}
-      title="Private In-Stay Feedback"
-      description="Shared directly with general management to ensure your stay exceeds expectations"
+      title={t("Private In-Stay Feedback")}
+      description={t("Shared directly with general management to ensure your stay exceeds expectations")}
     >
       <form onSubmit={handleSubmit} className="space-y-4 text-left">
         <div className="rounded-lg bg-teal-50 p-3 text-xs text-teal-800 border border-teal-200">
-          Your feedback is reviewed in real-time by leadership so we can immediately address anything during your stay.
+          {t("Your feedback is reviewed in real-time by leadership so we can immediately address anything during your stay.")}
         </div>
 
         <div className="space-y-2 rounded-xl border border-slate-100 bg-slate-50/70 p-3.5">
@@ -120,7 +122,7 @@ export const PrivateFeedbackModal: React.FC<PrivateFeedbackModalProps> = ({
 
         <Textarea
           label="Private Comments / Suggestions"
-          placeholder="Is there anything we could do to make your stay more comfortable today?"
+          placeholder={t("Is there anything we could do to make your stay more comfortable today?")}
           rows={3}
           value={comments}
           onChange={e => setComments(e.target.value)}
@@ -135,16 +137,16 @@ export const PrivateFeedbackModal: React.FC<PrivateFeedbackModalProps> = ({
             className="h-4 w-4 rounded border-slate-300 text-teal-600 focus:ring-teal-500"
           />
           <label htmlFor="anon-check" className="text-xs text-slate-600 cursor-pointer">
-            Submit anonymously (keep my name private from staff)
+            {t("Submit anonymously (keep my name private from staff)")}
           </label>
         </div>
 
         <div className="flex items-center justify-end gap-2.5 pt-3 border-t border-slate-100">
           <Button type="button" variant="outline" onClick={onClose} disabled={loading}>
-            Cancel
+            {t("Cancel")}
           </Button>
           <Button type="submit" loading={loading}>
-            Send Private Feedback
+            {t("Send Private Feedback")}
           </Button>
         </div>
       </form>

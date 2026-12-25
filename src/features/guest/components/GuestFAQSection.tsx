@@ -1,3 +1,4 @@
+import { useGuestLanguage } from '@/features/guest/i18n/GuestLanguage';
 import React, { useState } from 'react';
 import { FAQItem } from '@/types/guestcare';
 import { ChevronDown } from 'lucide-react';
@@ -8,6 +9,7 @@ interface GuestFAQSectionProps {
 }
 
 export const GuestFAQSection: React.FC<GuestFAQSectionProps> = ({ faqs, compactDesktop = false }) => {
+  const {t} = useGuestLanguage();
   const [openId, setOpenId] = useState<string | null>(null);
 
   if (faqs.length === 0) return null;
@@ -17,14 +19,14 @@ export const GuestFAQSection: React.FC<GuestFAQSectionProps> = ({ faqs, compactD
       <div className="flex items-end justify-between px-0.5">
         <div>
           <h2 className="text-[16px] sm:text-[18px] font-semibold text-slate-900 tracking-[-0.025em]">
-            Frequently Asked Questions
+            {t("Frequently Asked Questions")}
           </h2>
           <p className="text-[11.5px] sm:text-xs text-slate-500 mt-0.5">
-            Quick answers about your apartment and stay
+            {t("Quick answers about your apartment and stay")}
           </p>
         </div>
         <span className="text-[11px] font-mono tabular-nums text-slate-400">
-          {faqs.length} topics
+          {faqs.length} {t("topics")}
         </span>
       </div>
 
@@ -48,7 +50,7 @@ export const GuestFAQSection: React.FC<GuestFAQSectionProps> = ({ faqs, compactD
               >
                 <div className="flex items-center gap-2.5 min-w-0">
                   <span className="text-[12.5px] sm:text-[13.5px] font-semibold tracking-[-0.01em] text-slate-900 leading-snug">
-                    {faq.question}
+                    {t(faq.question)}
                   </span>
                 </div>
                 <span
@@ -68,7 +70,7 @@ export const GuestFAQSection: React.FC<GuestFAQSectionProps> = ({ faqs, compactD
               >
                 <div className="overflow-hidden">
                   <div className="px-4 pb-4 pt-2.5 text-xs sm:text-[13px] text-slate-600 leading-relaxed border-t border-slate-100 bg-[#FAFBFD]">
-                    {faq.answer}
+                    {t(faq.answer)}
                   </div>
                 </div>
               </div>

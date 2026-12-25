@@ -208,3 +208,9 @@ body {
   background-size: 64px 64px;
   animation: driftGrid 28s linear infinite;
 }
+
+/* Locale follows the guest route only. Staff remains English/LTR. */
+html[dir="rtl"] .text-left { text-align: right; }
+html[dir="rtl"] .text-right { text-align: left; }
+html[dir="rtl"] input:not([type="checkbox"]):not([inputmode="numeric"]), html[dir="rtl"] textarea { text-align: start; }
+html[dir="rtl"] .font-mono, html[dir="rtl"] input[inputmode="numeric"], html[dir="rtl"] a[href^="tel:"] { direction: ltr; unicode-bidi: isolate; }

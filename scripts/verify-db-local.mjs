@@ -36,4 +36,19 @@ try { await db.exec(readFileSync(root+'/tests/permanent_apartment_qr.sql','utf8'
 console.log('PASS permanent QR issuance, reuse, apartment isolation, rotation, checkout, replacement, direct messaging and unread isolation');
 try { await db.exec(readFileSync(root+'/tests/short_codes_photo_attachments.sql','utf8')); } catch(e) { console.error('FAIL four-digit PIN and photo test',e.message,e.detail,e.where,e.code); process.exit(1); }
 console.log('PASS four-digit PIN issuance, attempt lockout, token rotation, private photo persistence and isolation');
+
+// Rehearse the idempotent, nested guide seed against existing branding.
+const guideSql=readFileSync(root+'/migrations/20261226000012_stadium_stay_guide.sql','utf8');
+const initialGuide=(await db.query("SELECT value->'stayGuide' AS guide FROM guestcare.settings WHERE key='portal_branding'")).rows[0]?.guide;
+if(initialGuide?.sections?.length!==14) throw new Error('Stay guide seed must contain all fourteen sections');
+await db.exec("UPDATE guestcare.settings SET value=jsonb_build_object('portalBrandName','QA existing property','heroHeadline','Do not overwrite') WHERE key='portal_branding'");
+await db.exec(guideSql);
+const first=(await db.query("SELECT value FROM guestcare.settings WHERE key='portal_branding'")).rows[0].value;
+if(first.heroHeadline!=='Do not overwrite'||first.portalBrandName!=='QA existing property'||first.stayGuide?.sections?.length!==14)throw new Error('Guide seed did not preserve branding');
+await db.exec("UPDATE guestcare.settings SET value=jsonb_set(value,'{stayGuide,website}',to_jsonb('https://example.test/'::text)) WHERE key='portal_branding'");
+await db.exec(guideSql);
+const second=(await db.query("SELECT value FROM guestcare.settings WHERE key='portal_branding'")).rows[0].value;
+if(second.stayGuide.website!=='https://example.test/'||second.heroHeadline!=='Do not overwrite')throw new Error('Guide seed is not idempotent');
+console.log('PASS stay guide seed preserves staff branding and existing guide edits');
+
 await db.close();

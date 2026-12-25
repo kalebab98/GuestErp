@@ -1,3 +1,4 @@
+import { useGuestLanguage } from '@/features/guest/i18n/GuestLanguage';
 import React, { useState } from 'react';
 import { GuestRequest } from '@/types/guestcare';
 import { Modal } from '@/components/ui/Modal';
@@ -18,6 +19,7 @@ export const ConfirmResolutionModal: React.FC<ConfirmResolutionModalProps> = ({
   request,
   onConfirm,
 }) => {
+  const {t} = useGuestLanguage();
   const [decision, setDecision] = useState<'satisfied' | 'unsatisfied' | null>(null);
   const [notes, setNotes] = useState('');
   const [loading, setLoading] = useState(false);
@@ -48,19 +50,19 @@ export const ConfirmResolutionModal: React.FC<ConfirmResolutionModalProps> = ({
     <Modal
       isOpen={isOpen}
       onClose={onClose}
-      title="Confirm Service Resolution"
+      title={t("Confirm Service Resolution")}
       description={`Ticket #${request.ticketNumber}: ${request.title}`}
     >
       <div className="space-y-4 text-left">
         {request.resolutionNotes && (
           <div className="rounded-lg bg-slate-50 p-3 text-xs border border-slate-200">
-            <span className="font-semibold text-slate-700">Team notes: </span>
+            <span className="font-semibold text-slate-700">{t("Team notes:")} </span>
             <span className="text-slate-600">{request.resolutionNotes}</span>
           </div>
         )}
 
         <p className="text-sm font-medium text-slate-800">
-          Has this issue been resolved to your full satisfaction?
+          {t("Has this issue been resolved to your full satisfaction?")}
         </p>
 
         {/* Choice buttons */}
@@ -78,8 +80,8 @@ export const ConfirmResolutionModal: React.FC<ConfirmResolutionModalProps> = ({
               <ThumbsUp className="h-5 w-5" />
             </div>
             <div>
-              <p className="text-xs font-semibold">Yes, fully resolved</p>
-              <p className="text-[11px] text-slate-500 mt-0.5">Close this ticket</p>
+              <p className="text-xs font-semibold">{t("Yes, fully resolved")}</p>
+              <p className="text-[11px] text-slate-500 mt-0.5">{t("Close this ticket")}</p>
             </div>
           </button>
 
@@ -96,8 +98,8 @@ export const ConfirmResolutionModal: React.FC<ConfirmResolutionModalProps> = ({
               <ThumbsDown className="h-5 w-5" />
             </div>
             <div>
-              <p className="text-xs font-semibold">No, problem persists</p>
-              <p className="text-[11px] text-slate-500 mt-0.5">Reopen immediately</p>
+              <p className="text-xs font-semibold">{t("No, problem persists")}</p>
+              <p className="text-[11px] text-slate-500 mt-0.5">{t("Reopen immediately")}</p>
             </div>
           </button>
         </div>
@@ -106,7 +108,7 @@ export const ConfirmResolutionModal: React.FC<ConfirmResolutionModalProps> = ({
           <div className="space-y-1.5 animate-fadeIn">
             <Textarea
               label="Compliments / Feedback (Optional)"
-              placeholder="Any kind words for the attending team member..."
+              placeholder={t("Any kind words for the attending team member...")}
               rows={2}
               value={notes}
               onChange={e => setNotes(e.target.value)}
@@ -118,11 +120,11 @@ export const ConfirmResolutionModal: React.FC<ConfirmResolutionModalProps> = ({
           <div className="space-y-1.5 animate-fadeIn">
             <div className="flex items-center gap-1.5 text-xs text-rose-700 font-medium">
               <AlertOctagon className="h-4 w-4 shrink-0 text-rose-600" />
-              <span>This ticket will reopen as high priority for immediate escalation.</span>
+              <span>{t("This ticket will reopen as high priority for immediate escalation.")}</span>
             </div>
             <Textarea
               label="What remains unresolved? (Required)"
-              placeholder="e.g., The shower valve was checked, but hot water pressure is still low..."
+              placeholder={t("e.g., The shower valve was checked, but hot water pressure is still low...")}
               rows={3}
               value={notes}
               onChange={e => setNotes(e.target.value)}
@@ -133,7 +135,7 @@ export const ConfirmResolutionModal: React.FC<ConfirmResolutionModalProps> = ({
 
         <div className="flex items-center justify-end gap-2.5 pt-3 border-t border-slate-100">
           <Button type="button" variant="outline" onClick={onClose} disabled={loading}>
-            Cancel
+            {t("Cancel")}
           </Button>
           <Button
             type="button"
@@ -142,7 +144,7 @@ export const ConfirmResolutionModal: React.FC<ConfirmResolutionModalProps> = ({
             loading={loading}
             onClick={handleSubmit}
           >
-            {decision === 'unsatisfied' ? 'Reopen Ticket' : 'Confirm & Close'}
+            {decision === 'unsatisfied' ? t("Reopen Ticket") : t("Confirm & Close")}
           </Button>
         </div>
       </div>

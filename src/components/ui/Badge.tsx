@@ -1,3 +1,4 @@
+import {useGuestLanguage} from '@/features/guest/i18n/GuestLanguage';
 import React from 'react';
 import { cn } from '@/lib/utils';
 import { RequestStatus, Priority, GuestHealthStatus } from '@/types/guestcare';
@@ -50,6 +51,7 @@ export function Badge({
 }
 
 export function StatusBadge({ status }: { status: RequestStatus }) {
+  const {t}=useGuestLanguage();
   const config: Record<RequestStatus, { label: string; variant: BadgeProps['variant'] }> = {
     new: { label: 'New', variant: 'warning' },
     acknowledged: { label: 'Acknowledged', variant: 'info' },
@@ -65,12 +67,13 @@ export function StatusBadge({ status }: { status: RequestStatus }) {
   const item = config[status] || { label: status, variant: 'default' };
   return (
     <Badge variant={item.variant} dot>
-      {item.label}
+      {t(item.label)}
     </Badge>
   );
 }
 
 export function PriorityBadge({ priority }: { priority: Priority }) {
+  const {t}=useGuestLanguage();
   const config: Record<Priority, { label: string; variant: BadgeProps['variant'] }> = {
     low: { label: 'Low', variant: 'default' },
     medium: { label: 'Medium', variant: 'info' },
@@ -79,7 +82,7 @@ export function PriorityBadge({ priority }: { priority: Priority }) {
   };
 
   const item = config[priority] || { label: priority, variant: 'default' };
-  return <Badge variant={item.variant}>{item.label}</Badge>;
+  return <Badge variant={item.variant}>{t(item.label)}</Badge>;
 }
 
 export function HealthStatusBadge({ status }: { status: GuestHealthStatus }) {

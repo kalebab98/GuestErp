@@ -394,3 +394,59 @@ test('remembered guest survives closing tabs, returns from the homepage, and loc
   await expect(guest.getByLabel('Stay access code')).toBeVisible();
   expect(await guest.evaluate(k=>localStorage.getItem(k),key)).toBeNull();
 });
+
+test('prominent returning guest, translated stay guide and service fees, locale survives navigation', async ({page,context})=>{
+  // Use the exact database seed as a demo fixture; never access or write production.
+  const {readFile}=await import('node:fs/promises');
+  const sql=await readFile('supabase/migrations/20261226000012_stadium_stay_guide.sql','utf8');
+  const guide=JSON.parse(sql.split('$guide$')[1]);
+  await signIn(page);
+  await page.goto('/staff/qr-codes');
+  const card=page.locator('.porcelain-card').filter({has:page.getByText('Apt 1A',{exact:true})});
+  const code=(await card.getByRole('button',{name:'Copy stay access code for apartment 1A'}).textContent())!.trim();
+  const guest=await context.newPage();
+  await guest.goto('/portal?unit=1A');
+  // Populate demo settings before reload and authentication.
+  await guest.evaluate(guide=>{
+    const key='guestcare_config_branding_v1';
+    const current=JSON.parse(localStorage.getItem(key)||'{}');
+    localStorage.setItem(key,JSON.stringify({...current,stayGuide:guide}));
+  },guide);
+  await guest.reload();
+  await guest.getByLabel('Stay access code').fill(code);
+  await guest.getByRole('button',{name:'Unlock Guest Portal'}).click();
+  await expect(guest.getByRole('heading',{name:'How can we help?'})).toBeVisible();
+  await expect(guest.getByRole('button',{name:/House rules & service fees/})).toBeVisible();
+  await guest.getByRole('button',{name:/House rules & service fees/}).click();
+  await expect(guest.getByText('Extra laundry load: $10 (1,600 ETB) per load.',{exact:false})).toBeVisible();
+  await expect(guest.getByText('Lost key card replacement fee: $30 (5,000 ETB).',{exact:false})).toBeVisible();
+  await guest.getByRole('button',{name:'Close modal'}).click();
+  await guest.getByLabel('Language',{exact:true}).selectOption('fr');
+  await expect(guest.getByRole('heading',{name:'Comment pouvons-nous vous aider ?'})).toBeVisible();
+  await guest.getByRole('button',{name:/Règlement et tarifs/}).click();
+  await expect(guest.getByText(/Lessive supplémentaire : 10 \$/)).toBeVisible();
+  await guest.getByRole('button',{name:'Fermer',exact:true}).click();
+  await guest.getByRole('button',{name:/Blanchisserie/}).first().click();
+  await expect(guest.getByText('Informations et tarifs',{exact:true})).toBeVisible();
+  await expect(guest.getByRole('button',{name:'Envoyer la demande'})).toBeVisible();
+  await guest.getByRole('button',{name:'Annuler'}).click();
+  await guest.getByRole('combobox',{name:'Langue'}).selectOption('ar');
+  await expect(guest.locator('html')).toHaveAttribute('dir','rtl');
+  await expect(guest.getByRole('heading',{name:'كيف يمكننا مساعدتك؟'})).toBeVisible();
+  expect(await guest.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth)).toBe(true);
+  await guest.goto('/portal/messages');
+  await expect(guest.getByRole('heading',{name:'راسل الاستقبال'})).toBeVisible();
+  await guest.reload();
+  await expect(guest.locator('html')).toHaveAttribute('lang','ar');
+  await guest.goto('/');
+  const resume=guest.getByRole('button',{name:'متابعة إلى بوابة الضيوف'});
+  await expect(resume).toBeVisible();
+  const resumeBox=(await resume.boundingBox())!;
+  const staffBox=(await guest.getByLabel('Staff Email').boundingBox())!;
+  expect(resumeBox.y).toBeLessThan(staffBox.y);
+  await resume.click();
+  await expect(guest.getByRole('heading',{name:'كيف يمكننا مساعدتك؟'})).toBeVisible();
+  await guest.getByRole('combobox',{name:'اللغة'}).selectOption('am');
+  await expect(guest.getByRole('heading',{name:'እንዴት እንርዳዎት?'})).toBeVisible();
+  await guest.close();
+});

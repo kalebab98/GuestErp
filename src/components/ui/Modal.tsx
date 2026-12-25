@@ -1,3 +1,4 @@
+import {useGuestLanguage} from '@/features/guest/i18n/GuestLanguage';
 import React, { useEffect } from 'react';
 import { cn } from '@/lib/utils';
 import { X } from 'lucide-react';
@@ -21,6 +22,7 @@ export function Modal({
   className,
   size = 'md',
 }: ModalProps) {
+  const {t}=useGuestLanguage();
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose();
@@ -77,7 +79,7 @@ export function Modal({
           <button
             type="button"
             onClick={onClose}
-            aria-label="Close modal"
+            aria-label={t("Close modal")}
             className="shrink-0 inline-flex h-7 w-7 sm:h-8 sm:w-8 items-center justify-center rounded-full bg-slate-100/80 text-slate-500 hover:bg-slate-200/80 hover:text-slate-800 active:scale-95 transition-all"
           >
             <X className="h-4 w-4 stroke-[1.75]" />

@@ -1,3 +1,4 @@
+import { useGuestLanguage } from '@/features/guest/i18n/GuestLanguage';
 import { useEffect, useId, useRef, useState } from 'react';
 import { PhoneCall, MessageCircle, ChevronRight, X } from 'lucide-react';
 import { portalConfigService } from '@/features/config/portalConfigService';
@@ -9,6 +10,7 @@ interface FrontDeskContactDialogProps {
 }
 
 export function FrontDeskContactDialog({ isOpen, onClose, apartmentUnit }: FrontDeskContactDialogProps) {
+  const {t} = useGuestLanguage();
   const dialogRef = useRef<HTMLDialogElement>(null);
   const titleId = useId();
   const descriptionId = useId();
@@ -62,10 +64,10 @@ export function FrontDeskContactDialog({ isOpen, onClose, apartmentUnit }: Front
       <div className="p-5 pb-[max(1.5rem,env(safe-area-inset-bottom))] sm:p-6">
         <div className="mb-5 flex items-start justify-between gap-4">
           <div>
-            <h2 id={titleId} className="text-lg font-bold tracking-tight">Contact Front Desk</h2>
-            <p id={descriptionId} className="mt-1 text-sm text-slate-500">Choose how you would like to get in touch.</p>
+            <h2 id={titleId} className="text-lg font-bold tracking-tight">{t("Contact Front Desk")}</h2>
+            <p id={descriptionId} className="mt-1 text-sm text-slate-500">{t("Choose how you would like to get in touch.")}</p>
           </div>
-          <button type="button" autoFocus aria-label="Close contact options" onClick={onClose} className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-slate-100 text-slate-600 hover:bg-slate-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#0F4C40]">
+          <button type="button" autoFocus aria-label={t("Close contact options")} onClick={onClose} className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-slate-100 text-slate-600 hover:bg-slate-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#0F4C40]">
             <X className="h-4 w-4" />
           </button>
         </div>
@@ -74,8 +76,8 @@ export function FrontDeskContactDialog({ isOpen, onClose, apartmentUnit }: Front
             const content = <>
               <span className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl ${color}`}><Icon className="h-5 w-5" /></span>
               <span className="min-w-0 flex-1 text-left">
-                <span className="block text-sm font-semibold">{label}</span>
-                <span className="mt-0.5 block break-words text-xs text-slate-500">{href ? number : 'Not configured'}</span>
+                <span className="block text-sm font-semibold">{t(label)}</span>
+                <span className="mt-0.5 block break-words text-xs text-slate-500">{href ? number : t("Not configured")}</span>
               </span>
               {href && <ChevronRight className="h-4 w-4 shrink-0 text-slate-400" />}
             </>;
@@ -85,7 +87,7 @@ export function FrontDeskContactDialog({ isOpen, onClose, apartmentUnit }: Front
               : <div key={label} aria-disabled="true" className={`${classes} bg-slate-50 opacity-65`}>{content}</div>;
           })}
         </div>
-        {!callUrl && !whatsappUrl && <p className="mt-4 text-xs text-slate-500">Contact details are not available. You can still use Messages to reach the front desk.</p>}
+        {!callUrl && !whatsappUrl && <p className="mt-4 text-xs text-slate-500">{t("Contact details are not available. You can still use Messages to reach the front desk.")}</p>}
       </div>
     </dialog>
   );

@@ -1,3 +1,4 @@
+import { useGuestLanguage } from '@/features/guest/i18n/GuestLanguage';
 import React,{useRef,useState} from 'react';
 import {Camera,X,ImagePlus} from 'lucide-react';
 
@@ -37,6 +38,7 @@ async function compressPhoto(file:File):Promise<UploadedFile>{
 }
 interface PhotoUploaderProps {files:UploadedFile[];onFilesChange:(files:UploadedFile[])=>void;maxFiles?:number;disabled?:boolean;onProcessingChange?:(processing:boolean)=>void;}
 export const PhotoUploader:React.FC<PhotoUploaderProps>=({files,onFilesChange,maxFiles=2,disabled,onProcessingChange})=>{
+  const {t} = useGuestLanguage();
   const input=useRef<HTMLInputElement>(null);
   const camera=useRef<HTMLInputElement>(null);
   const [processing,setProcessing]=useState(false);
@@ -55,16 +57,16 @@ export const PhotoUploader:React.FC<PhotoUploaderProps>=({files,onFilesChange,ma
     }finally{setProcessing(false);onProcessingChange?.(false);}
   }
   return <div className="space-y-2 text-left">
-    <label className="block text-sm font-semibold text-slate-700">Attach photos (optional)</label>
-    <p className="text-xs text-slate-500">Add up to {maxFiles} photos of the issue. Photos are compressed and visible only to your stay and authorized staff.</p>
+    <label className="block text-sm font-semibold text-slate-700">{t("Attach photos (optional)")}</label>
+    <p className="text-xs text-slate-500">{t("Add up to {count} photos of the issue. Photos are compressed and visible only to your stay and authorized staff.", {count:maxFiles})}</p>
     {files.length>0&&<div className="flex flex-wrap gap-2.5">{files.map((file,i)=><div key={i} className="relative h-24 w-24 rounded-xl overflow-hidden border border-slate-200 bg-slate-100"><img src={file.previewUrl} alt={file.fileName} className="h-full w-full object-cover"/><button type="button" disabled={disabled||processing} aria-label={`Remove photo ${i+1}`} onClick={()=>onFilesChange(files.filter((_,j)=>j!==i))} className="absolute top-1 right-1 rounded-full bg-slate-900/80 p-1.5 text-white"><X className="w-3.5 h-3.5"/></button></div>)}</div>}
-    <input ref={input} type="file" accept="image/*" multiple aria-label="Attach request photos" onChange={select} className="sr-only" disabled={disabled||processing}/>
-    <input ref={camera} type="file" accept="image/*" capture="environment" aria-label="Take request photo" onChange={select} className="sr-only" disabled={disabled||processing}/>
+    <input ref={input} type="file" accept="image/*" multiple aria-label={t("Attach request photos")} onChange={select} className="sr-only" disabled={disabled||processing}/>
+    <input ref={camera} type="file" accept="image/*" capture="environment" aria-label={t("Take request photo")} onChange={select} className="sr-only" disabled={disabled||processing}/>
     {files.length<maxFiles&&<div className="grid grid-cols-2 gap-2">
-      <button type="button" disabled={disabled||processing} onClick={()=>input.current?.click()} className="flex items-center justify-center gap-2 rounded-xl border border-dashed border-slate-300 p-3 text-xs font-semibold text-[#0F4C40] hover:bg-[#ECF5F2] disabled:opacity-50"><ImagePlus className="h-4 w-4"/> Choose photos</button>
-      <button type="button" disabled={disabled||processing} onClick={()=>camera.current?.click()} className="flex items-center justify-center gap-2 rounded-xl border border-dashed border-slate-300 p-3 text-xs font-semibold text-[#0F4C40] hover:bg-[#ECF5F2] disabled:opacity-50"><Camera className="h-4 w-4"/> Take photo</button>
+      <button type="button" disabled={disabled||processing} onClick={()=>input.current?.click()} className="flex items-center justify-center gap-2 rounded-xl border border-dashed border-slate-300 p-3 text-xs font-semibold text-[#0F4C40] hover:bg-[#ECF5F2] disabled:opacity-50"><ImagePlus className="h-4 w-4"/> {t("Choose photos")}</button>
+      <button type="button" disabled={disabled||processing} onClick={()=>camera.current?.click()} className="flex items-center justify-center gap-2 rounded-xl border border-dashed border-slate-300 p-3 text-xs font-semibold text-[#0F4C40] hover:bg-[#ECF5F2] disabled:opacity-50"><Camera className="h-4 w-4"/> {t("Take photo")}</button>
     </div>}
-    {processing&&<p role="status" className="text-xs text-[#0F4C40]">Preparing photos…</p>}
+    {processing&&<p role="status" className="text-xs text-[#0F4C40]">{t("Preparing photos…")}</p>}
     {error&&<p role="alert" className="text-xs text-rose-700">{error}</p>}
   </div>;
 };

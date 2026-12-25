@@ -1,3 +1,5 @@
+import { GuestTranslationEditor } from "../components/GuestTranslationEditor";
+import { StayGuideEditor } from '../components/StayGuideEditor';
 import { isDemoMode } from '@/lib/supabase';
 import React, { useState, useEffect } from 'react';
 import {
@@ -51,7 +53,7 @@ const CATEGORY_OPTIONS: Array<{ value: CategoryCode; label: string }> = [
   { value: 'other', label: 'Other' },
 ];
 
-type ConfigTab = 'branding' | 'categories' | 'popular' | 'items' | 'providers' | 'faqs' | 'presets';
+type ConfigTab = 'translations' | 'guide' | 'branding' | 'categories' | 'popular' | 'items' | 'providers' | 'faqs' | 'presets';
 
 export const PortalConfigPage: React.FC = () => {
   const [activeTab, setActiveTab] = useState<ConfigTab>('providers');
@@ -399,6 +401,8 @@ export const PortalConfigPage: React.FC = () => {
   const tabs: Array<{ id: ConfigTab; label: string; icon: React.ComponentType<any> }> = [
     { id: 'providers', label: `Local Directory (${providers.length})`, icon: Store },
     { id: 'branding', label: 'Hero & Branding', icon: Megaphone },
+    { id: 'guide', label: 'Stay Guide & Fees', icon: HelpCircle },
+    { id: 'translations', label: 'Translations', icon: Sliders },
     { id: 'categories', label: `Categories (${categories.length})`, icon: LayoutGrid },
     { id: 'popular', label: `Popular Cards (${popularCards.length})`, icon: Flame },
     { id: 'items', label: `Deliverable Items (${items.length})`, icon: Package },
@@ -497,6 +501,13 @@ export const PortalConfigPage: React.FC = () => {
       </div>
 
       {/* TAB: BRANDING, HERO & LIVE NOTICE BANNER */}
+      {activeTab === 'guide' && <StayGuideEditor value={branding.stayGuide} />}
+      {activeTab === 'translations' && <GuestTranslationEditor value={branding.guestTranslations} sources={[
+        branding.heroHeadline,branding.heroSubtitle,branding.heroCtaLabel,branding.noticeBanner,branding.directorySectionTitle,branding.directoryCardTitle,branding.directoryCardDescription,
+        ...categories.flatMap(c=>[c.name,c.shortName||'',c.tagline||'',c.description]),
+        ...faqs.flatMap(f=>[f.question,f.answer]),...popularCards.flatMap(c=>[c.title,c.subtitle,c.eta,c.presetText]),
+        ...presets.map(p=>p.label),...items.map(i=>i.name),
+      ]} />}
       {activeTab === 'branding' && (
         <Card className="p-5 bg-white">
           <form onSubmit={handleSaveBranding} className="space-y-4">

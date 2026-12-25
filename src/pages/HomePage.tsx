@@ -1,3 +1,4 @@
+import { LanguagePicker, useGuestLanguage } from '@/features/guest/i18n/GuestLanguage';
 import { signInStaff } from '@/lib/staffAuth';
 import { getRememberedGuest } from '@/lib/guestAccessStorage';
 import React, { useState } from 'react';
@@ -17,6 +18,7 @@ import {
 
 export const HomePage: React.FC = () => {
   const navigate = useNavigate();
+  const {t} = useGuestLanguage();
   const rememberedStay = getRememberedGuest();
 
   const [username, setUsername] = useState('');
@@ -79,14 +81,38 @@ export const HomePage: React.FC = () => {
               GuestCare
             </span>
           </div>
-          <span className="text-xs text-slate-400 tracking-wide">
-            Apartment Service Management
-          </span>
+          <LanguagePicker dark />
         </div>
       </header>
 
+      {/* Guest access comes before the staff sign-in and is visible on mobile. */}
+      <section className="relative z-10 mx-auto max-w-6xl w-full px-5 sm:px-8 pt-6 sm:pt-8" aria-label={t('Guest access')}>
+        {rememberedStay ? (
+          <div className="rounded-3xl bg-white text-[#0B231E] shadow-xl p-5 sm:p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-5 border-2 border-emerald-300">
+            <div className="flex gap-3.5 items-start">
+              <div className="hidden sm:flex rounded-2xl bg-emerald-100 p-3 text-[#0F4C40]"><QrCode className="h-7 w-7"/></div>
+              <div className="min-w-0 space-y-1">
+                <p className="text-sm font-bold text-[#0F4C40]">{t('Returning guest?')}</p>
+                <h2 className="text-2xl sm:text-3xl font-bold tracking-tight">{t('Continue your stay')}</h2>
+                <p className="font-semibold text-sm text-slate-700">{t('Apartment')} {rememberedStay.unit}</p>
+                <p className="text-sm text-slate-600">{t('Your previous sign-in is remembered on this device.')}</p>
+                <p className="text-xs text-slate-500">{t('We will securely verify your stay before opening the portal.')}</p>
+              </div>
+            </div>
+            <Button type="button" onClick={() => navigate(`/portal?unit=${encodeURIComponent(rememberedStay.unit)}`)} className="w-full sm:w-auto min-h-12 px-6 bg-[#0F4C40] hover:bg-[#187765] text-white text-sm font-bold rounded-xl justify-center">
+              {t('Continue to Guest Portal')} <ArrowRight className="h-5 w-5 shrink-0" />
+            </Button>
+          </div>
+        ) : (
+          <div className="rounded-2xl border border-teal-200/25 bg-white/5 px-4 py-4 flex gap-3 items-center">
+            <QrCode className="h-6 w-6 text-teal-300 shrink-0"/>
+            <div><h2 className="text-sm font-semibold text-white">{t('Guest access')}</h2><p className="text-xs text-slate-300 mt-1">{t('Scan the apartment QR code to begin.')}</p></div>
+          </div>
+        )}
+      </section>
+
       {/* Main Content: Editorial Overview + Dark Smoked-Glass Staff Login */}
-      <main className="relative z-10 mx-auto w-full max-w-6xl px-5 sm:px-8 py-12 sm:py-16 flex-1 flex items-center">
+      <main className="relative z-10 mx-auto w-full max-w-6xl px-5 sm:px-8 py-8 sm:py-12 flex-1 flex items-center">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center w-full">
           {/* Left: What GuestCare Is About (7 Cols) */}
           <div className="lg:col-span-7 text-left space-y-8">
@@ -101,13 +127,6 @@ export const HomePage: React.FC = () => {
                 Guests scan the QR code inside their apartment to request housekeeping, laundry, maintenance, or local shop delivery without downloading an app. Staff receive, assign, and resolve every request from one calm dashboard.
               </p>
             </div>
-
-            {rememberedStay && (
-              <div className="rounded-2xl border border-teal-300/25 bg-teal-400/10 p-4 flex flex-wrap items-center justify-between gap-3">
-                <div><p className="text-sm font-semibold text-white">Returning guest?</p><p className="text-xs text-slate-300 mt-1">Your stay is remembered on this browser.</p></div>
-                <Button type="button" onClick={() => navigate(`/portal?unit=${encodeURIComponent(rememberedStay.unit)}`)} className="bg-[#187765] hover:bg-[#1E8C77]">Continue to Guest Portal <ArrowRight className="h-4 w-4" /></Button>
-              </div>
-            )}
 
             {/* Clean Architectural Feature List (No cheesy boxes) */}
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 pt-4 border-t border-white/10">

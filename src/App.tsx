@@ -2,6 +2,7 @@ import React, { useSyncExternalStore } from 'react';
 import { isDemoMode, isSupabaseConfigured } from '@/lib/supabase';
 import { backendStatus } from '@/lib/backendStatus';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+import { GuestLanguageProvider } from '@/features/guest/i18n/GuestLanguage';
 import { HomePage } from './pages/HomePage';
 import { GuestPortalPage } from './features/guest/pages/GuestPortalPage';
 import { GuestMessagesPage } from './features/guest/pages/GuestMessagesPage';
@@ -32,6 +33,7 @@ export function App() {
   }
   return (
     <BrowserRouter>
+      <GuestLanguageProvider>
       {error && <div role="alert" className="bg-red-50 border-b border-red-200 text-red-900 p-3 text-sm text-center">{error}</div>}
       {isDemoMode && <div className="bg-amber-100 text-amber-900 p-2 text-xs text-center">Demo mode — data is not saved to the live database.</div>}
       <Routes>
@@ -61,6 +63,7 @@ export function App() {
         {/* Fallback */}
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
+    </GuestLanguageProvider>
     </BrowserRouter>
   );
 }
