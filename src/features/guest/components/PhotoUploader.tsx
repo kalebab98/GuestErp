@@ -1,5 +1,6 @@
 import React, { useRef } from 'react';
 import { Camera, X } from 'lucide-react';
+import { isDemoMode } from '@/lib/supabase';
 import { uploadAttachmentToSupabase } from '@/lib/supabaseSync';
 
 export interface UploadedFile {
@@ -39,6 +40,11 @@ export const PhotoUploader: React.FC<PhotoUploaderProps> = ({
 
       const previewUrl = URL.createObjectURL(file);
       const uploadedPath = await uploadAttachmentToSupabase(file, 'requests');
+      if (!uploadedPath && !isDemoMode) {
+        URL.revokeObjectURL(previewUrl);
+        alert('Photo could not be uploaded. Please try again.');
+        continue;
+      }
       newFiles.push({
         fileName: file.name,
         filePath: uploadedPath || `uploads/${Date.now()}-${file.name.replace(/\s+/g, '_')}`,
@@ -59,6 +65,8 @@ export const PhotoUploader: React.FC<PhotoUploaderProps> = ({
     const updated = files.filter((_, i) => i !== index);
     onFilesChange(updated);
   };
+
+  if (!isDemoMode) return <p className="text-xs text-slate-500">Photo uploads are currently unavailable. Describe the issue in your request.</p>;
 
   return (
     <div className="space-y-2 text-left">

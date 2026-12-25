@@ -1,3 +1,4 @@
+import { isDemoMode } from '@/lib/supabase';
 import React, { useState, useEffect, useMemo } from 'react';
 import { useSearchParams, useNavigate } from 'react-router-dom';
 import { tokenService } from '@/lib/tokenService';
@@ -115,6 +116,25 @@ export const GuestPortalPage: React.FC = () => {
       setLoading(true);
       setAuthError(null);
 
+      if (!isDemoMode) {
+        setSession(null);
+        const token = tokenParam || sessionStorage.getItem('guestcare_token');
+        try {
+          if (!token) throw new Error('Scan the QR code issued by reception for your current stay.');
+          const result = await tokenService.validateToken(token);
+          if (!result.valid || !result.session) throw new Error(result.error || 'Invalid access pass.');
+          sessionStorage.setItem('guestcare_token', token);
+          if (tokenParam) window.history.replaceState(window.history.state, '', '/portal');
+          setSession(result.session);
+          await Promise.all([requestService.syncFromSupabase(), portalConfigService.syncFromSupabase()]);
+        } catch (error) {
+          sessionStorage.removeItem('guestcare_token');
+          sessionStorage.removeItem('guestcare_active_session');
+          setAuthError(error instanceof Error ? error.message : 'Access pass could not be verified.');
+        } finally { setLoading(false); }
+        return;
+      }
+
       // Helper to resolve a session directly for a building apartment unit (1A - 8B)
       const resolveByUnit = async (unitCode: string): Promise<boolean> => {
         const normalized = unitCode.trim().toUpperCase();
@@ -223,6 +243,20 @@ export const GuestPortalPage: React.FC = () => {
     initSession();
   }, [tokenParam, unitParam]);
 
+  useEffect(() => {
+    if (isDemoMode || !session) return;
+    const timer = window.setInterval(async () => {
+      const token = sessionStorage.getItem('guestcare_token');
+      const result = token ? await tokenService.validateToken(token) : { valid: false };
+      if (!result.valid) {
+        sessionStorage.removeItem('guestcare_token');
+        setSession(null);
+        setAuthError('This access pass is no longer valid. Contact reception.');
+      }
+    }, 30000);
+    return () => window.clearInterval(timer);
+  }, [session]);
+
   // Load live data & subscribe to requestService, staff portalConfigService, and apartment stays
   useEffect(() => {
     if (!session) return;
@@ -239,6 +273,7 @@ export const GuestPortalPage: React.FC = () => {
     };
 
     const refreshGuestNameFromPMS = async () => {
+      if (!isDemoMode) return;
       const unitCode = session.apartmentRef.split(' - ')[0];
       const latestRes = await mockPMSAdapter.getReservationByApartmentUnit(unitCode);
       if (latestRes && latestRes.primaryGuest.fullName !== session.guestName) {

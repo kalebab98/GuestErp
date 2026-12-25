@@ -7,22 +7,22 @@ describe('Staff Portal Content & Catalog Configuration Service', () => {
     portalConfigService.resetDefaults();
   });
 
-  it('provides editable FAQs and reflects staff additions, updates, and deletions', () => {
+  it('provides editable FAQs and reflects staff additions, updates, and deletions', async () => {
     const initialCount = portalConfigService.getFaqs().length;
     expect(initialCount).toBeGreaterThan(0);
 
-    const added = portalConfigService.addFaq('Is breakfast available?', 'Yes, order via Local Shops & Delivery.');
+    const added = await portalConfigService.addFaq('Is breakfast available?', 'Yes, order via Local Shops & Delivery.');
     expect(portalConfigService.getFaqs().length).toBe(initialCount + 1);
 
-    portalConfigService.updateFaq(added.id, { isActive: false });
+    await portalConfigService.updateFaq(added.id, { isActive: false });
     expect(portalConfigService.getFaqs(true).some(f => f.id === added.id)).toBe(false);
 
-    portalConfigService.deleteFaq(added.id);
+    await portalConfigService.deleteFaq(added.id);
     expect(portalConfigService.getFaqs().length).toBe(initialCount);
   });
 
-  it('syncs staff-edited deliverable items directly into guest service categories', () => {
-    const addedItem = portalConfigService.addDeliverableItem({
+  it('syncs staff-edited deliverable items directly into guest service categories', async () => {
+    const addedItem = await portalConfigService.addDeliverableItem({
       categoryCode: 'shop_delivery',
       name: 'Prepaid Data SIM Card',
       unit: 'cards',
@@ -35,7 +35,7 @@ describe('Staff Portal Content & Catalog Configuration Service', () => {
     expect(shopCategory?.presetItems?.some(i => i.id === addedItem.id && i.name === 'Prepaid Data SIM Card')).toBe(true);
   });
 
-  it('includes Laundry, Shop & Delivery, and Front Desk categories without AC support', () => {
+  it('includes Laundry, Shop & Delivery, and Front Desk categories without AC support', async () => {
     const categories = requestService.getCategories();
     const codes = categories.map(c => c.code);
 
@@ -52,11 +52,11 @@ describe('Staff Portal Content & Catalog Configuration Service', () => {
     expect(maintText).not.toContain('ac blowing');
   });
 
-  it('manages local service providers for cards, cigarettes, coffee, tea, and food', () => {
+  it('manages local service providers for cards, cigarettes, coffee, tea, and food', async () => {
     const providers = portalConfigService.getProviders(true);
     expect(providers.length).toBeGreaterThanOrEqual(3);
 
-    const newVendor = portalConfigService.addProvider({
+    const newVendor = await portalConfigService.addProvider({
       name: 'Express Tea & Snacks',
       category: 'Tea & Snacks',
       description: 'Hot spiced tea and local pastries',
@@ -67,12 +67,12 @@ describe('Staff Portal Content & Catalog Configuration Service', () => {
     });
 
     expect(portalConfigService.getProviders(true).some(p => p.id === newVendor.id)).toBe(true);
-    portalConfigService.deleteProvider(newVendor.id);
+    await portalConfigService.deleteProvider(newVendor.id);
     expect(portalConfigService.getProviders().some(p => p.id === newVendor.id)).toBe(false);
   });
 
-  it('allows staff to edit portal branding, popular cards, category labels, and presets', () => {
-    portalConfigService.updateBranding({
+  it('allows staff to edit portal branding, popular cards, category labels, and presets', async () => {
+    await portalConfigService.updateBranding({
       portalBrandName: 'Stadium Residences',
       heroHeadline: 'WELCOME HOME!',
       noticeBanner: 'Elevator check at 3 PM',
@@ -82,7 +82,7 @@ describe('Staff Portal Content & Catalog Configuration Service', () => {
     expect(branding.heroHeadline).toBe('WELCOME HOME!');
     expect(branding.noticeBanner).toBe('Elevator check at 3 PM');
 
-    portalConfigService.updateCategoryOverride('laundry', {
+    await portalConfigService.updateCategoryOverride('laundry', {
       shortName: 'Express Laundry',
       slaMinutes: 20,
     });
@@ -90,7 +90,7 @@ describe('Staff Portal Content & Catalog Configuration Service', () => {
     expect(laundry?.shortName).toBe('Express Laundry');
     expect(laundry?.slaMinutes).toBe(20);
 
-    const addedPop = portalConfigService.addPopularService({
+    const addedPop = await portalConfigService.addPopularService({
       title: 'Airport Pickup',
       subtitle: 'Front Desk',
       eta: '~15 min',
@@ -101,8 +101,8 @@ describe('Staff Portal Content & Catalog Configuration Service', () => {
     });
     expect(portalConfigService.getPopularServices(true).some(p => p.id === addedPop.id)).toBe(true);
 
-    const preset = portalConfigService.addPreset('maintenance', 'Check balcony lock');
-    portalConfigService.updatePreset(preset.id, { label: 'Check main door lock' });
+    const preset = await portalConfigService.addPreset('maintenance', 'Check balcony lock');
+    await portalConfigService.updatePreset(preset.id, { label: 'Check main door lock' });
     expect(portalConfigService.getPresets('maintenance').some(p => p.label === 'Check main door lock')).toBe(true);
   });
 });

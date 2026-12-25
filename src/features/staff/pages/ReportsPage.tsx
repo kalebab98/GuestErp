@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { requestService, CATEGORIES } from '@/features/requests/requestService';
+import { requestService } from '@/features/requests/requestService';
 import { GuestRequest } from '@/types/guestcare';
 import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/Card';
 import {
@@ -28,11 +28,13 @@ export const ReportsPage: React.FC = () => {
   const [requests, setRequests] = useState<GuestRequest[]>([]);
 
   useEffect(() => {
-    setRequests(requestService.listRequests());
+    const load = () => setRequests(requestService.listRequests());
+    load();
+    return requestService.subscribe(load);
   }, []);
 
   // 1. Requests by Category
-  const categoryData = CATEGORIES.map(cat => ({
+  const categoryData = requestService.getCategories(true).map(cat => ({
     name: cat.name.split(' & ')[0],
     count: requests.filter(r => r.categoryId === cat.id || r.category?.code === cat.code).length,
   }));
@@ -70,7 +72,16 @@ export const ReportsPage: React.FC = () => {
 
   const confirmedSatisfied = requests.filter(r => r.guestSatisfaction === 'satisfied').length;
   const confirmedResponses = requests.filter(r => r.guestSatisfaction !== undefined).length;
-  const guestConfirmRate = confirmedResponses > 0 ? Math.round((confirmedSatisfied / confirmedResponses) * 100) : 100;
+  const guestConfirmRate = confirmedResponses > 0 ? Math.round((confirmedSatisfied / confirmedResponses) * 100) : null;
+  const responseMinutes = requests.flatMap(r => {
+    const first = r.statusHistory?.filter(h => h.toStatus !== 'new' && h.changedByType !== 'guest')
+      .sort((a, b) => Date.parse(a.createdAt) - Date.parse(b.createdAt))[0];
+    return first ? [Math.max(0, (Date.parse(first.createdAt) - Date.parse(r.createdAt)) / 60000)] : [];
+  });
+  const resolutionMinutes = requests.flatMap(r => r.resolvedAt
+    ? [Math.max(0, (Date.parse(r.resolvedAt) - Date.parse(r.createdAt)) / 60000)] : []);
+  const average = (values: number[]) => values.length
+    ? `${Math.round(values.reduce((a, b) => a + b, 0) / values.length)} min` : '—';
 
   return (
     <div className="space-y-6 text-left">
@@ -91,16 +102,16 @@ export const ReportsPage: React.FC = () => {
           <span className="text-xs font-semibold text-slate-500">Avg. Initial Response</span>
           <div className="flex items-center gap-1.5 mt-2">
             <Clock className="h-4 w-4 text-teal-600" />
-            <span className="text-xl font-bold text-slate-900">14 min</span>
+            <span className="text-xl font-bold text-slate-900">{average(responseMinutes)}</span>
           </div>
-          <p className="text-[11px] text-emerald-600 mt-1">&darr; 4 min under SLA target</p>
+          <p className="text-[11px] text-emerald-600 mt-1">{responseMinutes.length} request(s) with response history</p>
         </Card>
 
         <Card className="p-4 bg-white">
           <span className="text-xs font-semibold text-slate-500">Avg. Resolution Time</span>
           <div className="flex items-center gap-1.5 mt-2">
             <Clock className="h-4 w-4 text-sky-600" />
-            <span className="text-xl font-bold text-slate-900">38 min</span>
+            <span className="text-xl font-bold text-slate-900">{average(resolutionMinutes)}</span>
           </div>
           <p className="text-[11px] text-slate-400 mt-1">Across all departments</p>
         </Card>
@@ -118,7 +129,7 @@ export const ReportsPage: React.FC = () => {
           <span className="text-xs font-semibold text-slate-500">Guest Confirmed Rate</span>
           <div className="flex items-center gap-1.5 mt-2">
             <CheckCircle2 className="h-4 w-4 text-emerald-600" />
-            <span className="text-xl font-bold text-emerald-700">{guestConfirmRate}%</span>
+            <span className="text-xl font-bold text-emerald-700">{guestConfirmRate === null ? '—' : `${guestConfirmRate}%`}</span>
           </div>
           <p className="text-[11px] text-slate-400 mt-1">Satisfaction on closure</p>
         </Card>

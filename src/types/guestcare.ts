@@ -169,6 +169,7 @@ export interface GuestRequest {
   assignedDepartment: Department;
   assignedStaffId?: string;
   assignedStaffName?: string;
+  assignmentNotes?: string;
   resolutionNotes?: string;
   resolvedAt?: string;
   closedAt?: string;

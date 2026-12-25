@@ -14,10 +14,7 @@ export function generateSecureToken(): string {
   if (cryptoObj && cryptoObj.getRandomValues) {
     cryptoObj.getRandomValues(bytes);
   } else {
-    // Fallback pseudo-random for legacy edge test environments
-    for (let i = 0; i < 32; i++) {
-      bytes[i] = Math.floor(Math.random() * 256);
-    }
+    throw new Error('Secure random generation is unavailable.');
   }
 
   return Array.from(bytes)

@@ -1,3 +1,4 @@
+import { signInStaff } from '@/lib/staffAuth';
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Button } from '@/components/ui/Button';
@@ -27,30 +28,21 @@ export const HomePage: React.FC = () => {
     const cleanedUser = username.trim();
 
     if (!cleanedUser || !password) {
-      setError('Please enter both username and password.');
+      setError('Please enter both email and password.');
       return;
     }
 
     setError(null);
     setLoading(true);
 
-    await new Promise(resolve => setTimeout(resolve, 250));
-
-    if (cleanedUser !== 'stadium@' || password !== '4892') {
-      setError('Invalid username or password. Please check your staff credentials.');
-      setLoading(false);
+    try {
+      await signInStaff(cleanedUser, password);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Sign-in failed.');
       return;
+    } finally {
+      setLoading(false);
     }
-
-    sessionStorage.setItem(
-      'guestcare_staff_session',
-      JSON.stringify({
-        username: cleanedUser,
-        signedInAt: new Date().toISOString(),
-      })
-    );
-
-    setLoading(false);
     navigate('/staff');
   };
 
@@ -145,15 +137,15 @@ export const HomePage: React.FC = () => {
                   Staff Command Center
                 </h2>
                 <p className="text-xs text-slate-400">
-                  Sign in with your staff username and password.
+                  Sign in with your staff email and password.
                 </p>
               </div>
 
               <form onSubmit={handleLogin} className="space-y-4">
-                {/* Staff Username */}
+                {/* Staff Email */}
                 <div className="space-y-1.5">
                   <label htmlFor="staff-username" className="block text-xs font-medium text-slate-300">
-                    Staff Username
+                    Staff Email
                   </label>
                   <div className="relative">
                     <User className="absolute left-3.5 top-3.5 h-4 w-4 text-slate-400" />
@@ -162,7 +154,7 @@ export const HomePage: React.FC = () => {
                       type="text"
                       value={username}
                       onChange={e => setUsername(e.target.value)}
-                      placeholder="Enter staff username"
+                      placeholder="Enter staff email"
                       autoComplete="username"
                       required
                       className="w-full h-11 rounded-xl border border-white/[0.12] bg-white/[0.05] pl-10 pr-3.5 text-sm text-white placeholder:text-slate-500 focus:border-teal-400/70 focus:bg-white/[0.08] focus:outline-none transition-colors"
