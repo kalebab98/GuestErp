@@ -4,6 +4,7 @@
 // Deliverable Items, Presets, and Local Directory) is 100% editable from the Staff Command Center
 // and synced live to Supabase `guestcare.settings`.
 
+import type { TranslationLanguage } from '@/features/guest/i18n/languages';
 import type { StayGuide } from '@/features/guest/i18n/stayGuide';
 import { isDemoMode } from '@/lib/supabase';
 import { backendStatus } from '@/lib/backendStatus';
@@ -49,7 +50,7 @@ export interface PortalBrandingConfig {
   directoryCardDescription: string;
   noticeBanner: string;
   stayGuide?: StayGuide;
-  guestTranslations?: Partial<Record<"am" | "ar" | "fr", Record<string, string>>>;
+  guestTranslations?: Partial<Record<TranslationLanguage, Record<string, string>>>;
 }
 
 export interface PopularServiceConfig {

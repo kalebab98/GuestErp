@@ -51,4 +51,26 @@ const second=(await db.query("SELECT value FROM guestcare.settings WHERE key='po
 if(second.stayGuide.website!=='https://example.test/'||second.heroHeadline!=='Do not overwrite')throw new Error('Guide seed is not idempotent');
 console.log('PASS stay guide seed preserves staff branding and existing guide edits');
 
+
+const languagesSql=readFileSync(root+'/migrations/20261226000013_expand_stay_guide_languages.sql','utf8');
+const langs=['zh-CN','es','de','ru','pt','tr','hi','ja'];
+for(const section of initialGuide.sections) {
+  if(Object.keys(section.text).length!==12||langs.some(lang=>!section.text[lang]?.title||!section.text[lang]?.body))throw new Error('Missing guide translations for '+section.id);
+}
+// Change English in one section, provide a custom Chinese translation in another,
+// and add a service-fee mapping. The seed must not overwrite these edits.
+const customized=second;
+customized.stayGuide.sections.find(s=>s.id==='housekeeping').text.en.body='Custom fee $8';
+customized.stayGuide.sections.find(s=>s.id==='arrival').text['zh-CN']={title:'自定义',body:'自定义时间'};
+customized.stayGuide.serviceFees={laundry:{enabled:true,sectionIds:['housekeeping'],note:{en:{title:'Laundry',body:'Custom note'}},showReminder:false}};
+await db.query("UPDATE guestcare.settings SET value=$1::jsonb WHERE key='portal_branding'",[JSON.stringify(customized)]);
+await db.exec(languagesSql);
+const after=(await db.query("SELECT value FROM guestcare.settings WHERE key='portal_branding'")).rows[0].value;
+if(after.stayGuide.sections.find(s=>s.id==='housekeeping').text.en.body!=='Custom fee $8'||after.stayGuide.sections.find(s=>s.id==='housekeeping').text['zh-CN'])throw new Error('Language seed reused stale fee text');
+if(after.stayGuide.sections.find(s=>s.id==='arrival').text['zh-CN'].body!=='自定义时间'||!after.stayGuide.sections.find(s=>s.id==='arrival').text.ja)throw new Error('Language seed overwrote an existing translation or failed to add missing ones');
+if(after.stayGuide.serviceFees.laundry.note.en.body!=='Custom note'||after.heroHeadline!=='Do not overwrite'||after.stayGuide.website!=='https://example.test/')throw new Error('Language seed modified unrelated config');
+await db.exec(languagesSql);
+const again=(await db.query("SELECT value FROM guestcare.settings WHERE key='portal_branding'")).rows[0].value;
+if(JSON.stringify(again)!==JSON.stringify(after))throw new Error('Language expansion not idempotent');
+console.log('PASS language seed adds eight locales to fourteen sections, preserves custom translations, changed fees and service mappings');
 await db.close();

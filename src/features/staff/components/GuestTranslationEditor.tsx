@@ -3,7 +3,7 @@ import {Button} from '@/components/ui/Button';
 import {Textarea} from '@/components/ui/Textarea';
 import {portalConfigService, PortalBrandingConfig} from '@/features/config/portalConfigService';
 import {translate,GUEST_LANGUAGES} from '@/features/guest/i18n/GuestLanguage';
-type Locale = 'am' | 'ar' | 'fr';
+import {TranslationLanguage as Locale,languageDirection} from '@/features/guest/i18n/languages';
 type Translations = NonNullable<PortalBrandingConfig['guestTranslations']>;
 export function GuestTranslationEditor({sources, value}:{sources:string[];value:PortalBrandingConfig['guestTranslations']}) {
   const [locale,setLocale]=useState<Locale>('am');
@@ -40,7 +40,7 @@ export function GuestTranslationEditor({sources, value}:{sources:string[];value:
         const custom=draft[locale]?.[source]||'';
         return <div key={source} className="border rounded-xl p-3 space-y-2">
           <p className="text-sm text-slate-800 break-words">{source}</p>
-          <Textarea label="Translation" rows={2} dir={locale==='ar'?'rtl':'ltr'} value={custom} placeholder={suggested===source?'Enter translation':suggested} onChange={e=>{const text=e.target.value;setDirty(true);setStatus('');setDraft(prev=>{const next={...prev[locale]};if(text.trim())next[source]=text;else delete next[source];return {...prev,[locale]:next};})}}/>
+          <Textarea label="Translation" rows={2} dir={languageDirection(locale)} value={custom} placeholder={suggested===source?'Enter translation':suggested} onChange={e=>{const text=e.target.value;setDirty(true);setStatus('');setDraft(prev=>{const next={...prev[locale]};if(text.trim())next[source]=text;else delete next[source];return {...prev,[locale]:next};})}}/>
         </div>;
       })}
     </div>

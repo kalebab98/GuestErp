@@ -2,1551 +2,4031 @@
   "Returning guest?": {
     "am": "ከዚህ በፊት ገብተዋል?",
     "ar": "هل أنت ضيف عائد؟",
-    "fr": "Vous revenez ?"
+    "fr": "Vous revenez ?",
+    "zh-CN": "再次入住的客人？",
+    "es": "¿Ya te alojaste aquí?",
+    "de": "Willkommen zurück?",
+    "ru": "Вы уже останавливаетесь у нас?",
+    "pt": "Já está hospedado?",
+    "tr": "Daha önce giriş yaptınız mı?",
+    "hi": "दोबारा आने वाले अतिथि?",
+    "ja": "滞在中のお客様ですか？"
   },
   "Continue to Guest Portal": {
     "am": "ወደ እንግዳ ፖርታል ይቀጥሉ",
     "ar": "متابعة إلى بوابة الضيوف",
-    "fr": "Accéder à votre espace"
+    "fr": "Accéder à votre espace",
+    "zh-CN": "继续进入住客门户",
+    "es": "Continuar al portal de huéspedes",
+    "de": "Zum Gästeportal weitergehen",
+    "ru": "Перейти в портал гостя",
+    "pt": "Continuar para o portal do hóspede",
+    "tr": "Misafir portalına devam edin",
+    "hi": "अतिथि पोर्टल पर जाएँ",
+    "ja": "ゲストポータルへ進む"
   },
   "Continue your stay": {
     "am": "ቆይታዎን ይቀጥሉ",
     "ar": "تابع إقامتك",
-    "fr": "Poursuivre votre séjour"
+    "fr": "Poursuivre votre séjour",
+    "zh-CN": "继续您的住宿",
+    "es": "Continúa tu estancia",
+    "de": "Aufenthalt fortsetzen",
+    "ru": "Продолжить проживание",
+    "pt": "Continue a sua estadia",
+    "tr": "Konaklamanıza devam edin",
+    "hi": "अपना प्रवास जारी रखें",
+    "ja": "滞在を続ける"
   },
   "Your previous sign-in is remembered on this device.": {
     "am": "የቀድሞ መግቢያዎ በዚህ መሣሪያ ተቀምጧል።",
     "ar": "تم حفظ تسجيل دخولك السابق على هذا الجهاز.",
-    "fr": "Votre connexion précédente est mémorisée sur cet appareil."
+    "fr": "Votre connexion précédente est mémorisée sur cet appareil.",
+    "zh-CN": "此设备已记住您之前的登录。",
+    "es": "Este dispositivo recuerda tu acceso anterior.",
+    "de": "Ihre vorherige Anmeldung ist auf diesem Gerät gespeichert.",
+    "ru": "Предыдущий вход сохранён на этом устройстве.",
+    "pt": "O acesso anterior está guardado neste dispositivo.",
+    "tr": "Önceki girişiniz bu cihazda hatırlanıyor.",
+    "hi": "इस डिवाइस पर आपका पिछला साइन-इन याद रखा गया है।",
+    "ja": "この端末に前回のログインが保存されています。"
   },
   "We will securely verify your stay before opening the portal.": {
     "am": "ፖርታሉን ከመክፈታችን በፊት ቆይታዎን በደህንነት እናረጋግጣለን።",
     "ar": "سنتحقق من إقامتك بأمان قبل فتح البوابة.",
-    "fr": "Nous vérifierons votre séjour avant d'ouvrir votre espace."
+    "fr": "Nous vérifierons votre séjour avant d'ouvrir votre espace.",
+    "zh-CN": "打开门户之前，我们将安全验证您的住宿。",
+    "es": "Verificaremos tu estancia de forma segura antes de abrir el portal.",
+    "de": "Vor dem Öffnen des Portals prüfen wir Ihren Aufenthalt sicher.",
+    "ru": "Перед открытием портала мы безопасно проверим ваше проживание.",
+    "pt": "Verificaremos a sua estadia em segurança antes de abrir o portal.",
+    "tr": "Portal açılmadan önce konaklamanızı güvenle doğrulayacağız.",
+    "hi": "पोर्टल खोलने से पहले हम आपके प्रवास की सुरक्षित पुष्टि करेंगे।",
+    "ja": "ポータルを開く前に滞在情報を安全に確認します。"
   },
   "Guest access": {
     "am": "የእንግዳ መግቢያ",
     "ar": "دخول الضيوف",
-    "fr": "Accès invité"
+    "fr": "Accès invité",
+    "zh-CN": "住客入口",
+    "es": "Acceso para huéspedes",
+    "de": "Gästezugang",
+    "ru": "Доступ гостя",
+    "pt": "Acesso de hóspedes",
+    "tr": "Misafir girişi",
+    "hi": "अतिथि प्रवेश",
+    "ja": "ゲストアクセス"
   },
   "Scan the apartment QR code to begin.": {
     "am": "ለመጀመር በአፓርታማዎ ውስጥ ያለውን QR ኮድ ያንብቡ።",
     "ar": "امسح رمز QR داخل شقتك للبدء.",
-    "fr": "Scannez le QR code de votre appartement pour commencer."
+    "fr": "Scannez le QR code de votre appartement pour commencer.",
+    "zh-CN": "扫描公寓二维码开始使用。",
+    "es": "Escanea el QR del apartamento para empezar.",
+    "de": "Scannen Sie den QR-Code der Wohnung.",
+    "ru": "Отсканируйте QR-код апартаментов.",
+    "pt": "Digitalize o QR do apartamento para começar.",
+    "tr": "Başlamak için dairenin QR kodunu tarayın.",
+    "hi": "शुरू करने के लिए अपार्टमेंट का QR कोड स्कैन करें।",
+    "ja": "アパートのQRコードを読み取って開始してください。"
   },
   "Language": {
     "am": "ቋንቋ",
     "ar": "اللغة",
-    "fr": "Langue"
+    "fr": "Langue",
+    "zh-CN": "语言",
+    "es": "Idioma",
+    "de": "Sprache",
+    "ru": "Язык",
+    "pt": "Idioma",
+    "tr": "Dil",
+    "hi": "भाषा",
+    "ja": "言語"
   },
   "Apartment": {
     "am": "አፓርታማ",
     "ar": "الشقة",
-    "fr": "Appartement"
+    "fr": "Appartement",
+    "zh-CN": "公寓",
+    "es": "Apartamento",
+    "de": "Wohnung",
+    "ru": "Апартаменты",
+    "pt": "Apartamento",
+    "tr": "Daire",
+    "hi": "अपार्टमेंट",
+    "ja": "アパート"
   },
   "Apt": {
     "am": "አፓርታማ",
     "ar": "شقة",
-    "fr": "App."
+    "fr": "App.",
+    "zh-CN": "公寓",
+    "es": "Apto.",
+    "de": "Whg.",
+    "ru": "Ап.",
+    "pt": "Apto.",
+    "tr": "Daire",
+    "hi": "अपार्टमेंट",
+    "ja": "部屋"
   },
   "Verifying your stay…": {
     "am": "ቆይታዎን በማረጋገጥ ላይ…",
     "ar": "جارٍ التحقق من إقامتك…",
-    "fr": "Vérification de votre séjour…"
+    "fr": "Vérification de votre séjour…",
+    "zh-CN": "正在验证您的住宿…",
+    "es": "Verificando tu estancia…",
+    "de": "Aufenthalt wird geprüft…",
+    "ru": "Проверяем проживание…",
+    "pt": "A verificar a sua estadia…",
+    "tr": "Konaklamanız doğrulanıyor…",
+    "hi": "आपके प्रवास की पुष्टि हो रही है…",
+    "ja": "滞在情報を確認中…"
   },
   "Loading your stay portal...": {
     "am": "ፖርታልዎ በመጫን ላይ…",
     "ar": "جارٍ تحميل بوابة إقامتك…",
-    "fr": "Chargement de votre espace…"
+    "fr": "Chargement de votre espace…",
+    "zh-CN": "正在加载住客门户…",
+    "es": "Cargando el portal de tu estancia…",
+    "de": "Gästeportal wird geladen…",
+    "ru": "Загрузка портала…",
+    "pt": "A carregar o portal…",
+    "tr": "Konaklama portalınız yükleniyor…",
+    "hi": "प्रवास पोर्टल लोड हो रहा है…",
+    "ja": "ゲストポータルを読み込み中…"
   },
   "GuestCare access": {
     "am": "የGuestCare መግቢያ",
     "ar": "الدخول إلى GuestCare",
-    "fr": "Accès GuestCare"
+    "fr": "Accès GuestCare",
+    "zh-CN": "GuestCare 入口",
+    "es": "Acceso a GuestCare",
+    "de": "GuestCare-Zugang",
+    "ru": "Вход в GuestCare",
+    "pt": "Acesso GuestCare",
+    "tr": "GuestCare girişi",
+    "hi": "GuestCare प्रवेश",
+    "ja": "GuestCare アクセス"
   },
   "Welcome to Apartment {unit}": {
     "am": "ወደ አፓርታማ {unit} እንኳን ደህና መጡ",
     "ar": "مرحبًا بك في الشقة {unit}",
-    "fr": "Bienvenue dans l’appartement {unit}"
+    "fr": "Bienvenue dans l’appartement {unit}",
+    "zh-CN": "欢迎入住 {unit} 号公寓",
+    "es": "Bienvenido al apartamento {unit}",
+    "de": "Willkommen in Wohnung {unit}",
+    "ru": "Добро пожаловать в апартаменты {unit}",
+    "pt": "Bem-vindo ao apartamento {unit}",
+    "tr": "{unit} numaralı daireye hoş geldiniz",
+    "hi": "अपार्टमेंट {unit} में आपका स्वागत है",
+    "ja": "アパート {unit} へようこそ"
   },
   "Your sign-in is remembered. Reconnect to verify your stay.": {
     "am": "መግቢያዎ ተቀምጧል። ቆይታዎን ለማረጋገጥ እንደገና ይገናኙ።",
     "ar": "تم حفظ تسجيل دخولك. أعد الاتصال للتحقق من إقامتك.",
-    "fr": "Votre connexion est mémorisée. Reconnectez-vous pour vérifier votre séjour."
+    "fr": "Votre connexion est mémorisée. Reconnectez-vous pour vérifier votre séjour.",
+    "zh-CN": "您的登录已保存。重新连接以验证住宿。",
+    "es": "Tu acceso está guardado. Vuelve a conectarte para verificar tu estancia.",
+    "de": "Ihre Anmeldung ist gespeichert. Verbinden Sie sich erneut zur Prüfung.",
+    "ru": "Вход сохранён. Подключитесь снова для проверки проживания.",
+    "pt": "O acesso está guardado. Volte a ligar-se para verificar a estadia.",
+    "tr": "Girişiniz hatırlanıyor. Konaklamanızı doğrulamak için yeniden bağlanın.",
+    "hi": "आपका साइन-इन याद है। प्रवास सत्यापित करने के लिए फिर कनेक्ट करें।",
+    "ja": "ログイン情報が保存されています。再接続して滞在を確認してください。"
   },
   "Enter the four-digit stay code from reception to open your private guest portal. On your next visit, this browser will remember your sign-in.": {
     "am": "የግል ፖርታልዎን ለመክፈት ከሪሴፕሽን ያገኙትን ባለአራት አሃዝ ኮድ ያስገቡ። በሚቀጥለው ጊዜ ይህ አሳሽ መግቢያዎን ያስታውሳል።",
     "ar": "أدخل رمز الإقامة المكوّن من أربعة أرقام من الاستقبال لفتح بوابتك الخاصة. سيتذكر هذا المتصفح دخولك في الزيارة القادمة.",
-    "fr": "Saisissez le code de séjour à quatre chiffres fourni par la réception. Ce navigateur mémorisera votre connexion lors de votre prochaine visite."
+    "fr": "Saisissez le code de séjour à quatre chiffres fourni par la réception. Ce navigateur mémorisera votre connexion lors de votre prochaine visite.",
+    "zh-CN": "输入前台提供的四位住宿验证码，即可打开您的私人住客门户。下次访问时，此浏览器会记住您的登录。",
+    "es": "Introduce el código de cuatro dígitos de recepción para abrir tu portal privado. El navegador recordará tu acceso en la próxima visita.",
+    "de": "Geben Sie den vierstelligen Aufenthaltscode von der Rezeption ein. Dieser Browser merkt sich Ihre Anmeldung für den nächsten Besuch.",
+    "ru": "Введите четырёхзначный код от стойки регистрации, чтобы открыть личный портал. Браузер запомнит вход для следующего посещения.",
+    "pt": "Introduza o código de quatro dígitos da receção para abrir o portal privado. O navegador guardará o seu acesso na próxima visita.",
+    "tr": "Özel misafir portalınızı açmak için resepsiyondan aldığınız dört haneli kodu girin. Tarayıcı sonraki ziyaretinizde girişinizi hatırlayacaktır.",
+    "hi": "निजी अतिथि पोर्टल खोलने के लिए रिसेप्शन से मिला चार अंकों का कोड डालें। अगली बार ब्राउज़र आपका साइन-इन याद रखेगा।",
+    "ja": "フロントから受け取った4桁の滞在コードを入力してください。次回はこのブラウザーがログインを記憶します。"
   },
   "Scan the permanent QR label inside your apartment.": {
     "am": "በአፓርታማዎ ውስጥ ያለውን ቋሚ QR ኮድ ያንብቡ።",
     "ar": "امسح رمز QR الدائم داخل شقتك.",
-    "fr": "Scannez le QR code permanent dans votre appartement."
+    "fr": "Scannez le QR code permanent dans votre appartement.",
+    "zh-CN": "扫描公寓内的固定二维码标签。",
+    "es": "Escanea el QR permanente de tu apartamento.",
+    "de": "Scannen Sie das feste QR-Schild in Ihrer Wohnung.",
+    "ru": "Отсканируйте постоянный QR-код внутри апартаментов.",
+    "pt": "Digitalize o QR permanente no apartamento.",
+    "tr": "Dairenizdeki kalıcı QR etiketini tarayın.",
+    "hi": "अपने अपार्टमेंट के अंदर स्थायी QR लेबल स्कैन करें।",
+    "ja": "アパート内の常設QRコードを読み取ってください。"
   },
   "Retry connection": {
     "am": "እንደገና ይሞክሩ",
     "ar": "إعادة الاتصال",
-    "fr": "Réessayer la connexion"
+    "fr": "Réessayer la connexion",
+    "zh-CN": "重新连接",
+    "es": "Reintentar conexión",
+    "de": "Verbindung erneut versuchen",
+    "ru": "Повторить подключение",
+    "pt": "Tentar ligação novamente",
+    "tr": "Yeniden bağlan",
+    "hi": "फिर कनेक्ट करें",
+    "ja": "再接続"
   },
   "Use a new stay code": {
     "am": "አዲስ የቆይታ ኮድ ይጠቀሙ",
     "ar": "استخدام رمز إقامة جديد",
-    "fr": "Utiliser un nouveau code"
+    "fr": "Utiliser un nouveau code",
+    "zh-CN": "使用新的住宿验证码",
+    "es": "Usar un código nuevo",
+    "de": "Neuen Aufenthaltscode verwenden",
+    "ru": "Использовать новый код",
+    "pt": "Usar novo código",
+    "tr": "Yeni konaklama kodu kullan",
+    "hi": "नया प्रवास कोड उपयोग करें",
+    "ja": "新しい滞在コードを使う"
   },
   "Stay access code": {
     "am": "የቆይታ መግቢያ ኮድ",
     "ar": "رمز دخول الإقامة",
-    "fr": "Code de séjour"
+    "fr": "Code de séjour",
+    "zh-CN": "住宿验证码",
+    "es": "Código de acceso",
+    "de": "Aufenthaltscode",
+    "ru": "Код доступа",
+    "pt": "Código de acesso",
+    "tr": "Konaklama kodu",
+    "hi": "प्रवास प्रवेश कोड",
+    "ja": "滞在コード"
   },
   "Unlock Guest Portal": {
     "am": "የእንግዳ ፖርታል ይክፈቱ",
     "ar": "فتح بوابة الضيوف",
-    "fr": "Ouvrir l’espace invité"
+    "fr": "Ouvrir l’espace invité",
+    "zh-CN": "解锁住客门户",
+    "es": "Abrir portal de huéspedes",
+    "de": "Gästeportal öffnen",
+    "ru": "Открыть портал гостя",
+    "pt": "Abrir portal do hóspede",
+    "tr": "Misafir portalını aç",
+    "hi": "अतिथि पोर्टल खोलें",
+    "ja": "ゲストポータルを開く"
   },
   "Need a code? Contact reception.": {
     "am": "ኮድ ያስፈልግዎታል? ሪሴፕሽንን ያነጋግሩ።",
     "ar": "تحتاج إلى رمز؟ تواصل مع الاستقبال.",
-    "fr": "Besoin d’un code ? Contactez la réception."
+    "fr": "Besoin d’un code ? Contactez la réception.",
+    "zh-CN": "需要验证码？请联系前台。",
+    "es": "¿Necesitas un código? Contacta con recepción.",
+    "de": "Code benötigt? Kontaktieren Sie die Rezeption.",
+    "ru": "Нужен код? Обратитесь на стойку регистрации.",
+    "pt": "Precisa de código? Contacte a receção.",
+    "tr": "Koda mı ihtiyacınız var? Resepsiyona ulaşın.",
+    "hi": "कोड चाहिए? रिसेप्शन से संपर्क करें।",
+    "ja": "コードが必要ですか？フロントへご連絡ください。"
   },
   "Return to Home": {
     "am": "ወደ መነሻ ይመለሱ",
     "ar": "العودة للرئيسية",
-    "fr": "Retour à l’accueil"
+    "fr": "Retour à l’accueil",
+    "zh-CN": "返回首页",
+    "es": "Volver al inicio",
+    "de": "Zur Startseite",
+    "ru": "На главную",
+    "pt": "Voltar ao início",
+    "tr": "Ana sayfaya dön",
+    "hi": "मुख्य पृष्ठ पर लौटें",
+    "ja": "ホームへ戻る"
   },
   "Home": {
     "am": "መነሻ",
     "ar": "الرئيسية",
-    "fr": "Accueil"
+    "fr": "Accueil",
+    "zh-CN": "首页",
+    "es": "Inicio",
+    "de": "Startseite",
+    "ru": "Главная",
+    "pt": "Início",
+    "tr": "Ana sayfa",
+    "hi": "होम",
+    "ja": "ホーム"
   },
   "Portal": {
     "am": "ፖርታል",
     "ar": "البوابة",
-    "fr": "Espace invité"
+    "fr": "Espace invité",
+    "zh-CN": "门户",
+    "es": "Portal",
+    "de": "Portal",
+    "ru": "Портал",
+    "pt": "Portal",
+    "tr": "Portal",
+    "hi": "पोर्टल",
+    "ja": "ポータル"
   },
   "My Requests": {
     "am": "ጥያቄዎቼ",
     "ar": "طلباتي",
-    "fr": "Mes demandes"
+    "fr": "Mes demandes",
+    "zh-CN": "我的请求",
+    "es": "Mis solicitudes",
+    "de": "Meine Anfragen",
+    "ru": "Мои заявки",
+    "pt": "Os meus pedidos",
+    "tr": "Taleplerim",
+    "hi": "मेरे अनुरोध",
+    "ja": "マイリクエスト"
   },
   "Requests": {
     "am": "ጥያቄዎች",
     "ar": "الطلبات",
-    "fr": "Demandes"
+    "fr": "Demandes",
+    "zh-CN": "请求",
+    "es": "Solicitudes",
+    "de": "Anfragen",
+    "ru": "Заявки",
+    "pt": "Pedidos",
+    "tr": "Talepler",
+    "hi": "अनुरोध",
+    "ja": "リクエスト"
   },
   "Messages": {
     "am": "መልዕክቶች",
     "ar": "الرسائل",
-    "fr": "Messages"
+    "fr": "Messages",
+    "zh-CN": "消息",
+    "es": "Mensajes",
+    "de": "Nachrichten",
+    "ru": "Сообщения",
+    "pt": "Mensagens",
+    "tr": "Mesajlar",
+    "hi": "संदेश",
+    "ja": "メッセージ"
   },
   "Feedback": {
     "am": "አስተያየት",
     "ar": "الملاحظات",
-    "fr": "Avis"
+    "fr": "Avis",
+    "zh-CN": "反馈",
+    "es": "Comentarios",
+    "de": "Feedback",
+    "ru": "Отзывы",
+    "pt": "Feedback",
+    "tr": "Geri bildirim",
+    "hi": "प्रतिक्रिया",
+    "ja": "ご意見"
   },
   "Front Desk": {
     "am": "ሪሴፕሽን",
     "ar": "الاستقبال",
-    "fr": "Réception"
+    "fr": "Réception",
+    "zh-CN": "前台",
+    "es": "Recepción",
+    "de": "Rezeption",
+    "ru": "Стойка регистрации",
+    "pt": "Receção",
+    "tr": "Resepsiyon",
+    "hi": "रिसेप्शन",
+    "ja": "フロント"
   },
   "Good morning": {
     "am": "እንደምን አደሩ",
     "ar": "صباح الخير",
-    "fr": "Bonjour"
+    "fr": "Bonjour",
+    "zh-CN": "早上好",
+    "es": "Buenos días",
+    "de": "Guten Morgen",
+    "ru": "Доброе утро",
+    "pt": "Bom dia",
+    "tr": "Günaydın",
+    "hi": "सुप्रभात",
+    "ja": "おはようございます"
   },
   "Good afternoon": {
     "am": "እንደምን ዋሉ",
     "ar": "مساء الخير",
-    "fr": "Bonjour"
+    "fr": "Bonjour",
+    "zh-CN": "下午好",
+    "es": "Buenas tardes",
+    "de": "Guten Tag",
+    "ru": "Добрый день",
+    "pt": "Boa tarde",
+    "tr": "İyi günler",
+    "hi": "नमस्कार",
+    "ja": "こんにちは"
   },
   "Good evening": {
     "am": "እንደምን አመሹ",
     "ar": "مساء الخير",
-    "fr": "Bonsoir"
+    "fr": "Bonsoir",
+    "zh-CN": "晚上好",
+    "es": "Buenas noches",
+    "de": "Guten Abend",
+    "ru": "Добрый вечер",
+    "pt": "Boa noite",
+    "tr": "İyi akşamlar",
+    "hi": "शुभ संध्या",
+    "ja": "こんばんは"
   },
   "Until": {
     "am": "እስከ",
     "ar": "حتى",
-    "fr": "Jusqu’au"
+    "fr": "Jusqu’au",
+    "zh-CN": "截至",
+    "es": "Hasta",
+    "de": "Bis",
+    "ru": "До",
+    "pt": "Até",
+    "tr": "Kadar",
+    "hi": "तक",
+    "ja": "まで"
   },
   "Explore Services": {
     "am": "አገልግሎቶችን ይመልከቱ",
     "ar": "استكشف الخدمات",
-    "fr": "Découvrir les services"
+    "fr": "Découvrir les services",
+    "zh-CN": "查看服务",
+    "es": "Explorar servicios",
+    "de": "Services entdecken",
+    "ru": "Посмотреть услуги",
+    "pt": "Explorar serviços",
+    "tr": "Hizmetleri keşfet",
+    "hi": "सेवाएँ देखें",
+    "ja": "サービスを見る"
   },
   "Explore services": {
     "am": "አገልግሎቶችን ይመልከቱ",
     "ar": "استكشف الخدمات",
-    "fr": "Découvrir les services"
+    "fr": "Découvrir les services",
+    "zh-CN": "查看服务",
+    "es": "Explorar servicios",
+    "de": "Services entdecken",
+    "ru": "Посмотреть услуги",
+    "pt": "Explorar serviços",
+    "tr": "Hizmetleri keşfet",
+    "hi": "सेवाएँ देखें",
+    "ja": "サービスを見る"
   },
   "Make yourself at home": {
     "am": "እንደ ቤትዎ ይሰማዎት",
     "ar": "اشعر وكأنك في منزلك",
-    "fr": "Faites comme chez vous"
+    "fr": "Faites comme chez vous",
+    "zh-CN": "像在家一样自在",
+    "es": "Siéntete como en casa",
+    "de": "Fühlen Sie sich wie zu Hause",
+    "ru": "Чувствуйте себя как дома",
+    "pt": "Sinta-se em casa",
+    "tr": "Evinizde gibi hissedin",
+    "hi": "घर जैसा महसूस करें",
+    "ja": "ご自宅のようにおくつろぎください"
   },
   "Your stay, made easier. Request services, report an issue or message the front desk — all in one place.": {
     "am": "ቆይታዎን ቀላል እናደርጋለን። አገልግሎት ይጠይቁ፣ ችግር ያሳውቁ ወይም ሪሴፕሽንን ያነጋግሩ።",
     "ar": "إقامة أسهل. اطلب الخدمات أو أبلغ عن مشكلة أو راسل الاستقبال، كل ذلك في مكان واحد.",
-    "fr": "Simplifiez votre séjour. Demandez un service, signalez un problème ou écrivez à la réception, au même endroit."
+    "fr": "Simplifiez votre séjour. Demandez un service, signalez un problème ou écrivez à la réception, au même endroit.",
+    "zh-CN": "让住宿更轻松。在这里申请服务、报告问题或联系前台。",
+    "es": "Tu estancia, más fácil. Pide servicios, informa de problemas o escribe a recepción en un solo lugar.",
+    "de": "Ihr Aufenthalt, ganz einfach. Services anfragen, Probleme melden oder der Rezeption schreiben – alles an einem Ort.",
+    "ru": "Сделайте проживание проще: заказывайте услуги, сообщайте о проблемах и пишите на стойку регистрации в одном месте.",
+    "pt": "A sua estadia, mais fácil. Peça serviços, relate problemas ou escreva à receção num só lugar.",
+    "tr": "Konaklamanız artık daha kolay. Hizmet isteyin, sorun bildirin veya resepsiyona yazın.",
+    "hi": "आपका प्रवास आसान। सेवाएँ माँगें, समस्या बताएँ या रिसेप्शन को संदेश भेजें—एक ही जगह।",
+    "ja": "快適な滞在を。サービス依頼、問題報告、フロントへの連絡が一か所でできます。"
   },
   "Guest services": {
     "am": "የእንግዳ አገልግሎቶች",
     "ar": "خدمات الضيوف",
-    "fr": "Services aux voyageurs"
+    "fr": "Services aux voyageurs",
+    "zh-CN": "住客服务",
+    "es": "Servicios para huéspedes",
+    "de": "Gästeservices",
+    "ru": "Услуги для гостей",
+    "pt": "Serviços para hóspedes",
+    "tr": "Misafir hizmetleri",
+    "hi": "अतिथि सेवाएँ",
+    "ja": "ゲストサービス"
   },
   "Search guest services and information": {
     "am": "አገልግሎትና መረጃ ይፈልጉ",
     "ar": "ابحث عن الخدمات والمعلومات",
-    "fr": "Rechercher des services et informations"
+    "fr": "Rechercher des services et informations",
+    "zh-CN": "搜索住客服务与信息",
+    "es": "Buscar servicios e información",
+    "de": "Gästeservices und Informationen suchen",
+    "ru": "Поиск услуг и информации",
+    "pt": "Pesquisar serviços e informações",
+    "tr": "Misafir hizmeti ve bilgi ara",
+    "hi": "अतिथि सेवाएँ और जानकारी खोजें",
+    "ja": "サービスと情報を検索"
   },
   "Search for services, local contacts or information...": {
     "am": "አገልግሎት፣ አድራሻ ወይም መረጃ ይፈልጉ…",
     "ar": "ابحث عن خدمات أو جهات اتصال أو معلومات…",
-    "fr": "Rechercher des services, contacts ou informations…"
+    "fr": "Rechercher des services, contacts ou informations…",
+    "zh-CN": "搜索服务、本地联系人或信息…",
+    "es": "Buscar servicios, contactos locales o información…",
+    "de": "Services, lokale Kontakte oder Informationen suchen…",
+    "ru": "Поиск услуг, местных контактов или информации…",
+    "pt": "Pesquisar serviços, contactos locais ou informações…",
+    "tr": "Hizmet, yerel iletişim veya bilgi ara…",
+    "hi": "सेवाएँ, स्थानीय संपर्क या जानकारी खोजें…",
+    "ja": "サービス、地域の連絡先、情報を検索…"
   },
   "Clear search": {
     "am": "ፍለጋን ያጥፉ",
     "ar": "مسح البحث",
-    "fr": "Effacer la recherche"
+    "fr": "Effacer la recherche",
+    "zh-CN": "清除搜索",
+    "es": "Borrar búsqueda",
+    "de": "Suche löschen",
+    "ru": "Очистить поиск",
+    "pt": "Limpar pesquisa",
+    "tr": "Aramayı temizle",
+    "hi": "खोज साफ़ करें",
+    "ja": "検索をクリア"
   },
   "Clear Search": {
     "am": "ፍለጋን ያጥፉ",
     "ar": "مسح البحث",
-    "fr": "Effacer la recherche"
+    "fr": "Effacer la recherche",
+    "zh-CN": "清除搜索",
+    "es": "Borrar búsqueda",
+    "de": "Suche löschen",
+    "ru": "Очистить поиск",
+    "pt": "Limpar pesquisa",
+    "tr": "Aramayı temizle",
+    "hi": "खोज साफ़ करें",
+    "ja": "検索をクリア"
   },
   "Room Wi-Fi": {
     "am": "የክፍል Wi-Fi",
     "ar": "واي فاي الشقة",
-    "fr": "Wi-Fi du logement"
+    "fr": "Wi-Fi du logement",
+    "zh-CN": "房间 Wi-Fi",
+    "es": "Wi-Fi de la habitación",
+    "de": "WLAN der Wohnung",
+    "ru": "Wi-Fi в номере",
+    "pt": "Wi-Fi do quarto",
+    "tr": "Oda Wi-Fi",
+    "hi": "कमरे का Wi-Fi",
+    "ja": "室内Wi-Fi"
   },
   "Show Wi-Fi QR Code": {
     "am": "የWi-Fi QR ኮድ ያሳዩ",
     "ar": "عرض رمز QR للواي فاي",
-    "fr": "Afficher le QR code Wi-Fi"
+    "fr": "Afficher le QR code Wi-Fi",
+    "zh-CN": "显示 Wi-Fi 二维码",
+    "es": "Mostrar QR de Wi-Fi",
+    "de": "WLAN-QR-Code anzeigen",
+    "ru": "Показать QR-код Wi-Fi",
+    "pt": "Mostrar QR de Wi-Fi",
+    "tr": "Wi-Fi QR kodunu göster",
+    "hi": "Wi-Fi QR कोड दिखाएँ",
+    "ja": "Wi-Fi QRコードを表示"
   },
   "Scan to connect Wi-Fi": {
     "am": "Wi-Fi ለመገናኘት ያንብቡ",
     "ar": "امسح للاتصال بالواي فاي",
-    "fr": "Scanner pour se connecter"
+    "fr": "Scanner pour se connecter",
+    "zh-CN": "扫描连接 Wi-Fi",
+    "es": "Escanear para conectar Wi-Fi",
+    "de": "Zum WLAN-Verbindungsaufbau scannen",
+    "ru": "Сканировать для подключения Wi-Fi",
+    "pt": "Digitalizar para ligar ao Wi-Fi",
+    "tr": "Wi-Fi'ye bağlanmak için tara",
+    "hi": "Wi-Fi कनेक्ट करने के लिए स्कैन करें",
+    "ja": "読み取ってWi-Fiに接続"
   },
   "Copied": {
     "am": "ተቀድቷል",
     "ar": "تم النسخ",
-    "fr": "Copié"
+    "fr": "Copié",
+    "zh-CN": "已复制",
+    "es": "Copiado",
+    "de": "Kopiert",
+    "ru": "Скопировано",
+    "pt": "Copiado",
+    "tr": "Kopyalandı",
+    "hi": "कॉपी हो गया",
+    "ja": "コピー済み"
   },
   "Copy": {
     "am": "ይቅዱ",
     "ar": "نسخ",
-    "fr": "Copier"
+    "fr": "Copier",
+    "zh-CN": "复制",
+    "es": "Copiar",
+    "de": "Kopieren",
+    "ru": "Копировать",
+    "pt": "Copiar",
+    "tr": "Kopyala",
+    "hi": "कॉपी करें",
+    "ja": "コピー"
   },
   "Network": {
     "am": "አውታረ መረብ",
     "ar": "الشبكة",
-    "fr": "Réseau"
+    "fr": "Réseau",
+    "zh-CN": "网络",
+    "es": "Red",
+    "de": "Netzwerk",
+    "ru": "Сеть",
+    "pt": "Rede",
+    "tr": "Ağ",
+    "hi": "नेटवर्क",
+    "ja": "ネットワーク"
   },
   "Password": {
     "am": "የይለፍ ቃል",
     "ar": "كلمة المرور",
-    "fr": "Mot de passe"
+    "fr": "Mot de passe",
+    "zh-CN": "密码",
+    "es": "Contraseña",
+    "de": "Passwort",
+    "ru": "Пароль",
+    "pt": "Palavra-passe",
+    "tr": "Şifre",
+    "hi": "पासवर्ड",
+    "ja": "パスワード"
   },
   "Not provided": {
     "am": "አልተሰጠም",
     "ar": "غير متوفر",
-    "fr": "Non renseigné"
+    "fr": "Non renseigné",
+    "zh-CN": "未提供",
+    "es": "No disponible",
+    "de": "Nicht angegeben",
+    "ru": "Не указано",
+    "pt": "Não fornecido",
+    "tr": "Belirtilmedi",
+    "hi": "उपलब्ध नहीं",
+    "ja": "未登録"
   },
   "Wi-Fi details are not available yet. Please contact the front desk.": {
     "am": "የWi-Fi መረጃ ገና አልተገኘም። ሪሴፕሽንን ያነጋግሩ።",
     "ar": "معلومات الواي فاي غير متوفرة بعد. يرجى التواصل مع الاستقبال.",
-    "fr": "Les informations Wi-Fi ne sont pas encore disponibles. Contactez la réception."
+    "fr": "Les informations Wi-Fi ne sont pas encore disponibles. Contactez la réception.",
+    "zh-CN": "Wi-Fi 信息尚未提供。请联系前台。",
+    "es": "Los datos de Wi-Fi aún no están disponibles. Contacta con recepción.",
+    "de": "WLAN-Daten sind noch nicht verfügbar. Bitte wenden Sie sich an die Rezeption.",
+    "ru": "Данные Wi-Fi пока недоступны. Обратитесь на стойку регистрации.",
+    "pt": "Os dados do Wi-Fi ainda não estão disponíveis. Contacte a receção.",
+    "tr": "Wi-Fi bilgileri henüz yok. Resepsiyonla iletişime geçin.",
+    "hi": "Wi-Fi का विवरण अभी उपलब्ध नहीं है। रिसेप्शन से संपर्क करें।",
+    "ja": "Wi-Fi情報はまだ登録されていません。フロントへお問い合わせください。"
   },
   "Message desk": {
     "am": "ለሪሴፕሽን መልዕክት",
     "ar": "راسل الاستقبال",
-    "fr": "Écrire à la réception"
+    "fr": "Écrire à la réception",
+    "zh-CN": "联系前台",
+    "es": "Escribir a recepción",
+    "de": "Rezeption kontaktieren",
+    "ru": "Написать на стойку регистрации",
+    "pt": "Escrever à receção",
+    "tr": "Resepsiyona yaz",
+    "hi": "रिसेप्शन को संदेश",
+    "ja": "フロントへ連絡"
   },
   "Message front desk": {
     "am": "ለሪሴፕሽን መልዕክት",
     "ar": "راسل الاستقبال",
-    "fr": "Écrire à la réception"
+    "fr": "Écrire à la réception",
+    "zh-CN": "联系前台",
+    "es": "Escribir a recepción",
+    "de": "Rezeption anschreiben",
+    "ru": "Написать на стойку регистрации",
+    "pt": "Escrever à receção",
+    "tr": "Resepsiyona yaz",
+    "hi": "रिसेप्शन को संदेश",
+    "ja": "フロントへ連絡"
   },
   "Message Front Desk": {
     "am": "ለሪሴፕሽን መልዕክት ይላኩ",
     "ar": "راسل الاستقبال",
-    "fr": "Écrire à la réception"
+    "fr": "Écrire à la réception",
+    "zh-CN": "联系前台",
+    "es": "Escribir a recepción",
+    "de": "Rezeption anschreiben",
+    "ru": "Написать на стойку регистрации",
+    "pt": "Escrever à receção",
+    "tr": "Resepsiyona yaz",
+    "hi": "रिसेप्शन को संदेश",
+    "ja": "フロントへ連絡"
   },
   "Quick Dial & Rides": {
     "am": "ፈጣን ጥሪና መጓጓዣ",
     "ar": "اتصال سريع ومواصلات",
-    "fr": "Appels et transport"
+    "fr": "Appels et transport",
+    "zh-CN": "快速拨号与出行",
+    "es": "Llamadas rápidas y transporte",
+    "de": "Kurzwahl & Fahrten",
+    "ru": "Быстрый набор и поездки",
+    "pt": "Chamadas rápidas e transporte",
+    "tr": "Hızlı arama ve ulaşım",
+    "hi": "त्वरित कॉल और यात्रा",
+    "ja": "クイック通話・移動"
   },
   "Wi-Fi QR": {
     "am": "የWi-Fi QR",
     "ar": "رمز Wi-Fi",
-    "fr": "QR Wi-Fi"
+    "fr": "QR Wi-Fi",
+    "zh-CN": "Wi-Fi 二维码",
+    "es": "QR de Wi-Fi",
+    "de": "WLAN-QR",
+    "ru": "QR Wi-Fi",
+    "pt": "QR Wi-Fi",
+    "tr": "Wi-Fi QR",
+    "hi": "Wi-Fi QR",
+    "ja": "Wi-Fi QR"
   },
   "Medical Store": {
     "am": "መድሃኒት ቤት",
     "ar": "الصيدلية",
-    "fr": "Pharmacie"
+    "fr": "Pharmacie",
+    "zh-CN": "药店",
+    "es": "Farmacia",
+    "de": "Apotheke",
+    "ru": "Аптека",
+    "pt": "Farmácia",
+    "tr": "Eczane",
+    "hi": "दवा की दुकान",
+    "ja": "薬局"
   },
   "Medical store": {
     "am": "መድሃኒት ቤት",
     "ar": "الصيدلية",
-    "fr": "Pharmacie"
+    "fr": "Pharmacie",
+    "zh-CN": "药店",
+    "es": "Farmacia",
+    "de": "Apotheke",
+    "ru": "Аптека",
+    "pt": "Farmácia",
+    "tr": "Eczane",
+    "hi": "दवा की दुकान",
+    "ja": "薬局"
   },
   "WhatsApp Desk": {
     "am": "የሪሴፕሽን WhatsApp",
     "ar": "واتساب الاستقبال",
-    "fr": "WhatsApp réception"
+    "fr": "WhatsApp réception",
+    "zh-CN": "WhatsApp 前台",
+    "es": "WhatsApp de recepción",
+    "de": "WhatsApp Rezeption",
+    "ru": "WhatsApp стойки регистрации",
+    "pt": "WhatsApp da receção",
+    "tr": "Resepsiyon WhatsApp",
+    "hi": "रिसेप्शन WhatsApp",
+    "ja": "フロント WhatsApp"
   },
   "WhatsApp Front Desk": {
     "am": "የሪሴፕሽን WhatsApp",
     "ar": "واتساب الاستقبال",
-    "fr": "WhatsApp réception"
+    "fr": "WhatsApp réception",
+    "zh-CN": "WhatsApp 前台",
+    "es": "WhatsApp de recepción",
+    "de": "WhatsApp Rezeption",
+    "ru": "WhatsApp стойки регистрации",
+    "pt": "WhatsApp da receção",
+    "tr": "Resepsiyon WhatsApp",
+    "hi": "रिसेप्शन WhatsApp",
+    "ja": "フロント WhatsApp"
   },
   "Service Marked Completed by Staff": {
     "am": "አገልግሎቱ ተጠናቋል",
     "ar": "أعلن الفريق إتمام الخدمة",
-    "fr": "Service terminé par l’équipe"
+    "fr": "Service terminé par l’équipe",
+    "zh-CN": "工作人员已标记服务完成",
+    "es": "Servicio completado por el personal",
+    "de": "Vom Personal als erledigt markiert",
+    "ru": "Услуга отмечена сотрудниками как выполненная",
+    "pt": "Serviço marcado como concluído pela equipa",
+    "tr": "Personel hizmeti tamamlandı olarak işaretledi",
+    "hi": "स्टाफ ने सेवा पूरी चिह्नित की",
+    "ja": "スタッフがサービスを完了しました"
   },
   "Action Required": {
     "am": "ማረጋገጫ ያስፈልጋል",
     "ar": "يلزم اتخاذ إجراء",
-    "fr": "Action requise"
+    "fr": "Action requise",
+    "zh-CN": "需要操作",
+    "es": "Acción necesaria",
+    "de": "Handlung erforderlich",
+    "ru": "Требуется действие",
+    "pt": "Ação necessária",
+    "tr": "İşlem gerekli",
+    "hi": "कार्रवाई आवश्यक",
+    "ja": "対応が必要です"
   },
   "Confirm Satisfaction or Reopen": {
     "am": "ያረጋግጡ ወይም እንደገና ይክፈቱ",
     "ar": "أكد رضاك أو أعد فتح الطلب",
-    "fr": "Confirmer ou rouvrir"
+    "fr": "Confirmer ou rouvrir",
+    "zh-CN": "确认满意或重新打开",
+    "es": "Confirmar satisfacción o reabrir",
+    "de": "Zufriedenheit bestätigen oder erneut öffnen",
+    "ru": "Подтвердить или открыть снова",
+    "pt": "Confirmar satisfação ou reabrir",
+    "tr": "Memnuniyeti onayla veya yeniden aç",
+    "hi": "संतुष्टि की पुष्टि करें या फिर खोलें",
+    "ja": "満足を確認または再開"
   },
   "Latest front-desk message": {
     "am": "የሪሴፕሽን የቅርብ መልዕክት",
     "ar": "آخر رسالة من الاستقبال",
-    "fr": "Dernier message de la réception"
+    "fr": "Dernier message de la réception",
+    "zh-CN": "前台最新消息",
+    "es": "Último mensaje de recepción",
+    "de": "Neueste Nachricht der Rezeption",
+    "ru": "Последнее сообщение стойки регистрации",
+    "pt": "Última mensagem da receção",
+    "tr": "Resepsiyondan son mesaj",
+    "hi": "रिसेप्शन का नवीनतम संदेश",
+    "ja": "フロントからの最新メッセージ"
   },
   "Latest reply from staff": {
     "am": "የሰራተኛ የቅርብ ምላሽ",
     "ar": "آخر رد من الفريق",
-    "fr": "Dernière réponse de l’équipe"
+    "fr": "Dernière réponse de l’équipe",
+    "zh-CN": "工作人员最新回复",
+    "es": "Última respuesta del personal",
+    "de": "Neueste Antwort des Personals",
+    "ru": "Последний ответ сотрудников",
+    "pt": "Última resposta da equipa",
+    "tr": "Personelden son yanıt",
+    "hi": "स्टाफ का नवीनतम उत्तर",
+    "ja": "スタッフからの最新返信"
   },
   "Latest staff reply": {
     "am": "የሰራተኛ የቅርብ ምላሽ",
     "ar": "آخر رد من الفريق",
-    "fr": "Dernière réponse de l’équipe"
+    "fr": "Dernière réponse de l’équipe",
+    "zh-CN": "工作人员最新回复",
+    "es": "Última respuesta del personal",
+    "de": "Neueste Antwort des Personals",
+    "ru": "Последний ответ сотрудников",
+    "pt": "Última resposta da equipa",
+    "tr": "Personelden son yanıt",
+    "hi": "स्टाफ का नवीनतम उत्तर",
+    "ja": "スタッフからの最新返信"
   },
   "Read": {
     "am": "ያንብቡ",
     "ar": "اقرأ",
-    "fr": "Lire"
+    "fr": "Lire",
+    "zh-CN": "已读",
+    "es": "Leer",
+    "de": "Lesen",
+    "ru": "Прочитать",
+    "pt": "Ler",
+    "tr": "Oku",
+    "hi": "पढ़ें",
+    "ja": "読む"
   },
   "Track": {
     "am": "ይከታተሉ",
     "ar": "تتبع",
-    "fr": "Suivre"
+    "fr": "Suivre",
+    "zh-CN": "跟踪",
+    "es": "Seguir",
+    "de": "Verfolgen",
+    "ru": "Отслеживать",
+    "pt": "Acompanhar",
+    "tr": "Takip et",
+    "hi": "ट्रैक करें",
+    "ja": "進捗確認"
   },
   "Quick Dial Matches": {
     "am": "ተመሳሳይ አድራሻዎች",
     "ar": "نتائج جهات الاتصال",
-    "fr": "Contacts correspondants"
+    "fr": "Contacts correspondants",
+    "zh-CN": "快速拨号匹配项",
+    "es": "Resultados de contactos",
+    "de": "Treffer für Kurzwahl",
+    "ru": "Найденные контакты",
+    "pt": "Resultados de contactos",
+    "tr": "Eşleşen hızlı aramalar",
+    "hi": "त्वरित कॉल के परिणाम",
+    "ja": "連絡先の検索結果"
   },
   "No matches for": {
     "am": "ምንም ውጤት የለም",
     "ar": "لا توجد نتائج لـ",
-    "fr": "Aucun résultat pour"
+    "fr": "Aucun résultat pour",
+    "zh-CN": "未找到匹配项：",
+    "es": "Sin resultados para",
+    "de": "Keine Treffer für",
+    "ru": "Нет результатов для",
+    "pt": "Sem resultados para",
+    "tr": "Şunun için sonuç yok",
+    "hi": "इसके लिए परिणाम नहीं",
+    "ja": "一致する項目がありません："
   },
   "Try searching towels, laundry, coffee, RIDE, pharmacy, or checkout — or contact Front Desk.": {
     "am": "ፎጣ፣ ልብስ ማጠብ፣ ቡና፣ መጓጓዣ፣ መድሃኒት ቤት ወይም መውጫ ይፈልጉ፤ ወይም ሪሴፕሽንን ያነጋግሩ።",
     "ar": "جرّب البحث عن المناشف أو الغسيل أو القهوة أو النقل أو الصيدلية أو المغادرة، أو اتصل بالاستقبال.",
-    "fr": "Essayez serviettes, blanchisserie, café, transport, pharmacie ou départ, ou contactez la réception."
+    "fr": "Essayez serviettes, blanchisserie, café, transport, pharmacie ou départ, ou contactez la réception.",
+    "zh-CN": "试试搜索毛巾、洗衣、咖啡、RIDE、药店或退房，或联系前台。",
+    "es": "Prueba buscar toallas, lavandería, café, RIDE, farmacia o salida, o contacta con recepción.",
+    "de": "Suchen Sie nach Handtüchern, Wäsche, Kaffee, RIDE, Apotheke oder Check-out – oder kontaktieren Sie die Rezeption.",
+    "ru": "Попробуйте поискать полотенца, прачечную, кофе, RIDE, аптеку или выезд либо свяжитесь со стойкой регистрации.",
+    "pt": "Pesquise toalhas, lavandaria, café, RIDE, farmácia ou saída, ou contacte a receção.",
+    "tr": "Havlu, çamaşır, kahve, RIDE, eczane veya çıkış arayın ya da resepsiyona ulaşın.",
+    "hi": "तौलिये, कपड़े धुलवाना, कॉफी, RIDE, दवा की दुकान या चेक-आउट खोजें, या रिसेप्शन से संपर्क करें।",
+    "ja": "タオル、ランドリー、コーヒー、RIDE、薬局、チェックアウトなどを検索するか、フロントへ連絡してください。"
   },
   "Stay information and help": {
     "am": "የቆይታ መረጃና እርዳታ",
     "ar": "معلومات الإقامة والمساعدة",
-    "fr": "Informations et aide"
+    "fr": "Informations et aide",
+    "zh-CN": "住宿信息与帮助",
+    "es": "Información y ayuda del alojamiento",
+    "de": "Aufenthaltsinformationen und Hilfe",
+    "ru": "Информация и помощь",
+    "pt": "Informação e ajuda da estadia",
+    "tr": "Konaklama bilgileri ve yardım",
+    "hi": "प्रवास जानकारी और सहायता",
+    "ja": "滞在情報とサポート"
   },
   "Your stay": {
     "am": "ቆይታዎ",
     "ar": "إقامتك",
-    "fr": "Votre séjour"
+    "fr": "Votre séjour",
+    "zh-CN": "您的住宿",
+    "es": "Tu estancia",
+    "de": "Ihr Aufenthalt",
+    "ru": "Ваше проживание",
+    "pt": "A sua estadia",
+    "tr": "Konaklamanız",
+    "hi": "आपका प्रवास",
+    "ja": "ご滞在"
   },
   "Active requests": {
     "am": "በሂደት ላይ ያሉ ጥያቄዎች",
     "ar": "الطلبات النشطة",
-    "fr": "Demandes actives"
+    "fr": "Demandes actives",
+    "zh-CN": "进行中的请求",
+    "es": "Solicitudes activas",
+    "de": "Aktive Anfragen",
+    "ru": "Активные заявки",
+    "pt": "Pedidos ativos",
+    "tr": "Aktif talepler",
+    "hi": "सक्रिय अनुरोध",
+    "ja": "進行中のリクエスト"
   },
   "Total requests": {
     "am": "ጠቅላላ ጥያቄዎች",
     "ar": "إجمالي الطلبات",
-    "fr": "Total des demandes"
+    "fr": "Total des demandes",
+    "zh-CN": "请求总数",
+    "es": "Solicitudes totales",
+    "de": "Anfragen insgesamt",
+    "ru": "Всего заявок",
+    "pt": "Pedidos totais",
+    "tr": "Toplam talep",
+    "hi": "कुल अनुरोध",
+    "ja": "リクエスト合計"
   },
   "Open latest staff reply": {
     "am": "የሰራተኛ ምላሽን ይክፈቱ",
     "ar": "افتح آخر رد من الفريق",
-    "fr": "Ouvrir la dernière réponse"
+    "fr": "Ouvrir la dernière réponse",
+    "zh-CN": "打开工作人员最新回复",
+    "es": "Abrir última respuesta del personal",
+    "de": "Neueste Antwort öffnen",
+    "ru": "Открыть последний ответ",
+    "pt": "Abrir última resposta da equipa",
+    "tr": "Son personel yanıtını aç",
+    "hi": "स्टाफ का नवीनतम उत्तर खोलें",
+    "ja": "スタッフの最新返信を開く"
   },
   "Open conversation": {
     "am": "ውይይት ይክፈቱ",
     "ar": "افتح المحادثة",
-    "fr": "Ouvrir la conversation"
+    "fr": "Ouvrir la conversation",
+    "zh-CN": "打开对话",
+    "es": "Abrir conversación",
+    "de": "Unterhaltung öffnen",
+    "ru": "Открыть переписку",
+    "pt": "Abrir conversa",
+    "tr": "Sohbeti aç",
+    "hi": "बातचीत खोलें",
+    "ja": "会話を開く"
   },
   "View my requests": {
     "am": "ጥያቄዎቼን ይመልከቱ",
     "ar": "عرض طلباتي",
-    "fr": "Voir mes demandes"
+    "fr": "Voir mes demandes",
+    "zh-CN": "查看我的请求",
+    "es": "Ver mis solicitudes",
+    "de": "Meine Anfragen ansehen",
+    "ru": "Посмотреть мои заявки",
+    "pt": "Ver os meus pedidos",
+    "tr": "Taleplerimi görüntüle",
+    "hi": "मेरे अनुरोध देखें",
+    "ja": "マイリクエストを見る"
   },
   "Direct to Management": {
     "am": "በቀጥታ ለማኔጅመንት",
     "ar": "مباشرة إلى الإدارة",
-    "fr": "Directement à la direction"
+    "fr": "Directement à la direction",
+    "zh-CN": "直接发送给管理层",
+    "es": "Directamente a dirección",
+    "de": "Direkt an die Leitung",
+    "ru": "Напрямую руководству",
+    "pt": "Diretamente à direção",
+    "tr": "Doğrudan yönetime",
+    "hi": "सीधे प्रबंधन को",
+    "ja": "管理者へ直接"
   },
   "Private Feedback": {
     "am": "የግል አስተያየት",
     "ar": "ملاحظات خاصة",
-    "fr": "Avis privé"
+    "fr": "Avis privé",
+    "zh-CN": "私人反馈",
+    "es": "Comentarios privados",
+    "de": "Privates Feedback",
+    "ru": "Личный отзыв",
+    "pt": "Feedback privado",
+    "tr": "Özel geri bildirim",
+    "hi": "निजी प्रतिक्रिया",
+    "ja": "非公開のご意見"
   },
   "Share thoughts anytime during your stay": {
     "am": "በቆይታዎ ወቅት አስተያየት ይስጡ",
     "ar": "شارك رأيك في أي وقت خلال إقامتك",
-    "fr": "Partagez votre avis à tout moment"
+    "fr": "Partagez votre avis à tout moment",
+    "zh-CN": "住宿期间随时分享想法",
+    "es": "Comparte tus opiniones durante la estancia",
+    "de": "Teilen Sie jederzeit Ihre Meinung während des Aufenthalts",
+    "ru": "Делитесь мнением в любое время во время проживания",
+    "pt": "Partilhe a sua opinião durante a estadia",
+    "tr": "Konaklamanız sırasında düşüncelerinizi paylaşın",
+    "hi": "प्रवास के दौरान कभी भी राय साझा करें",
+    "ja": "滞在中いつでもご意見をお聞かせください"
   },
   "Rate Stay": {
     "am": "ቆይታዎን ይገምግሙ",
     "ar": "قيّم إقامتك",
-    "fr": "Évaluer le séjour"
+    "fr": "Évaluer le séjour",
+    "zh-CN": "评价住宿",
+    "es": "Valorar estancia",
+    "de": "Aufenthalt bewerten",
+    "ru": "Оценить проживание",
+    "pt": "Avaliar estadia",
+    "tr": "Konaklamayı değerlendir",
+    "hi": "प्रवास का मूल्यांकन",
+    "ja": "滞在を評価"
   },
   "Need Immediate Help?": {
     "am": "አስቸኳይ እርዳታ ይፈልጋሉ?",
     "ar": "هل تحتاج مساعدة فورية؟",
-    "fr": "Besoin d’aide immédiate ?"
+    "fr": "Besoin d’aide immédiate ?",
+    "zh-CN": "需要紧急帮助？",
+    "es": "¿Necesitas ayuda urgente?",
+    "de": "Benötigen Sie sofort Hilfe?",
+    "ru": "Нужна срочная помощь?",
+    "pt": "Precisa de ajuda imediata?",
+    "tr": "Acil yardıma mı ihtiyacınız var?",
+    "hi": "तुरंत सहायता चाहिए?",
+    "ja": "すぐにサポートが必要ですか？"
   },
   "Contact the team through your requests.": {
     "am": "በጥያቄዎችዎ በኩል ቡድኑን ያነጋግሩ።",
     "ar": "تواصل مع الفريق عبر طلباتك.",
-    "fr": "Contactez l’équipe via vos demandes."
+    "fr": "Contactez l’équipe via vos demandes.",
+    "zh-CN": "通过您的请求联系工作人员。",
+    "es": "Contacta con el equipo a través de tus solicitudes.",
+    "de": "Kontaktieren Sie das Team über Ihre Anfragen.",
+    "ru": "Свяжитесь с командой через свои заявки.",
+    "pt": "Contacte a equipa através dos seus pedidos.",
+    "tr": "Talepleriniz üzerinden ekiple iletişime geçin.",
+    "hi": "अपने अनुरोधों के माध्यम से टीम से संपर्क करें।",
+    "ja": "リクエストからスタッフへ連絡してください。"
   },
   "Call": {
     "am": "ይደውሉ",
     "ar": "اتصال",
-    "fr": "Appeler"
+    "fr": "Appeler",
+    "zh-CN": "拨打",
+    "es": "Llamar",
+    "de": "Anrufen",
+    "ru": "Позвонить",
+    "pt": "Ligar",
+    "tr": "Ara",
+    "hi": "कॉल करें",
+    "ja": "電話"
   },
   "View": {
     "am": "ይመልከቱ",
     "ar": "عرض",
-    "fr": "Voir"
+    "fr": "Voir",
+    "zh-CN": "查看",
+    "es": "Ver",
+    "de": "Ansehen",
+    "ru": "Просмотр",
+    "pt": "Ver",
+    "tr": "Görüntüle",
+    "hi": "देखें",
+    "ja": "表示"
   },
   "Sign out on this device": {
     "am": "ከዚህ መሣሪያ ይውጡ",
     "ar": "تسجيل الخروج من هذا الجهاز",
-    "fr": "Se déconnecter sur cet appareil"
+    "fr": "Se déconnecter sur cet appareil",
+    "zh-CN": "在此设备上退出登录",
+    "es": "Cerrar sesión en este dispositivo",
+    "de": "Auf diesem Gerät abmelden",
+    "ru": "Выйти на этом устройстве",
+    "pt": "Terminar sessão neste dispositivo",
+    "tr": "Bu cihazda çıkış yap",
+    "hi": "इस डिवाइस से साइन आउट करें",
+    "ja": "この端末でログアウト"
   },
   "Connect to Apartment Wi-Fi": {
     "am": "ከአፓርታማ Wi-Fi ጋር ይገናኙ",
     "ar": "اتصل بواي فاي الشقة",
-    "fr": "Se connecter au Wi-Fi"
+    "fr": "Se connecter au Wi-Fi",
+    "zh-CN": "连接公寓 Wi-Fi",
+    "es": "Conectar al Wi-Fi del apartamento",
+    "de": "Mit dem Wohnungs-WLAN verbinden",
+    "ru": "Подключиться к Wi-Fi апартаментов",
+    "pt": "Ligar ao Wi-Fi do apartamento",
+    "tr": "Daire Wi-Fi ağına bağlan",
+    "hi": "अपार्टमेंट Wi-Fi से जुड़ें",
+    "ja": "アパートのWi-Fiに接続"
   },
   "Point another phone or tablet camera at this code to join automatically": {
     "am": "ለመገናኘት የሌላ ስልክ ካሜራ በኮዱ ላይ ያነጣጥሩ",
     "ar": "وجّه كاميرا هاتف آخر نحو الرمز للاتصال تلقائيًا",
-    "fr": "Pointez la caméra d’un autre appareil vers ce code"
+    "fr": "Pointez la caméra d’un autre appareil vers ce code",
+    "zh-CN": "用另一部手机或平板电脑的摄像头扫描此码即可自动连接",
+    "es": "Apunta la cámara de otro móvil o tableta al código para conectarte automáticamente",
+    "de": "Richten Sie die Kamera eines anderen Geräts auf den Code, um sich automatisch zu verbinden",
+    "ru": "Наведите камеру другого телефона или планшета на код для автоматического подключения",
+    "pt": "Aponte a câmara de outro dispositivo para o código para ligar automaticamente",
+    "tr": "Başka bir telefon veya tabletin kamerasını koda yöneltin",
+    "hi": "स्वचालित कनेक्शन के लिए दूसरे फ़ोन या टैबलेट का कैमरा इस कोड पर रखें",
+    "ja": "別のスマートフォンやタブレットのカメラでコードを読み取ると自動接続できます"
   },
   "Generating Wi-Fi QR...": {
     "am": "የWi-Fi QR በመፍጠር ላይ…",
     "ar": "جارٍ إنشاء رمز Wi-Fi…",
-    "fr": "Génération du QR Wi-Fi…"
+    "fr": "Génération du QR Wi-Fi…",
+    "zh-CN": "正在生成 Wi-Fi 二维码…",
+    "es": "Generando QR de Wi-Fi…",
+    "de": "WLAN-QR-Code wird erstellt…",
+    "ru": "Создаём QR-код Wi-Fi…",
+    "pt": "A gerar QR de Wi-Fi…",
+    "tr": "Wi-Fi QR kodu oluşturuluyor…",
+    "hi": "Wi-Fi QR बन रहा है…",
+    "ja": "Wi-Fi QRコードを生成中…"
   },
   "Password Copied": {
     "am": "የይለፍ ቃል ተቀድቷል",
     "ar": "تم نسخ كلمة المرور",
-    "fr": "Mot de passe copié"
+    "fr": "Mot de passe copié",
+    "zh-CN": "密码已复制",
+    "es": "Contraseña copiada",
+    "de": "Passwort kopiert",
+    "ru": "Пароль скопирован",
+    "pt": "Palavra-passe copiada",
+    "tr": "Şifre kopyalandı",
+    "hi": "पासवर्ड कॉपी हो गया",
+    "ja": "パスワードをコピーしました"
   },
   "Copy Wi-Fi Password": {
     "am": "የWi-Fi ይለፍ ቃል ይቅዱ",
     "ar": "نسخ كلمة مرور Wi-Fi",
-    "fr": "Copier le mot de passe Wi-Fi"
+    "fr": "Copier le mot de passe Wi-Fi",
+    "zh-CN": "复制 Wi-Fi 密码",
+    "es": "Copiar contraseña de Wi-Fi",
+    "de": "WLAN-Passwort kopieren",
+    "ru": "Копировать пароль Wi-Fi",
+    "pt": "Copiar palavra-passe do Wi-Fi",
+    "tr": "Wi-Fi şifresini kopyala",
+    "hi": "Wi-Fi पासवर्ड कॉपी करें",
+    "ja": "Wi-Fiパスワードをコピー"
   },
   "Back to Portal": {
     "am": "ወደ ፖርታል ይመለሱ",
     "ar": "العودة إلى البوابة",
-    "fr": "Retour à l’espace invité"
+    "fr": "Retour à l’espace invité",
+    "zh-CN": "返回门户",
+    "es": "Volver al portal",
+    "de": "Zurück zum Portal",
+    "ru": "Вернуться в портал",
+    "pt": "Voltar ao portal",
+    "tr": "Portala dön",
+    "hi": "पोर्टल पर लौटें",
+    "ja": "ポータルへ戻る"
   },
   "My Requests & History": {
     "am": "ጥያቄዎቼና ታሪክ",
     "ar": "طلباتي وسجلها",
-    "fr": "Mes demandes et historique"
+    "fr": "Mes demandes et historique",
+    "zh-CN": "我的请求与历史",
+    "es": "Mis solicitudes e historial",
+    "de": "Meine Anfragen & Verlauf",
+    "ru": "Мои заявки и история",
+    "pt": "Os meus pedidos e histórico",
+    "tr": "Taleplerim ve geçmiş",
+    "hi": "मेरे अनुरोध और इतिहास",
+    "ja": "リクエストと履歴"
   },
   "Track service requests and message the team": {
     "am": "ጥያቄዎችዎን ይከታተሉ እና ለቡድኑ መልዕክት ይላኩ",
     "ar": "تابع طلباتك وراسل الفريق",
-    "fr": "Suivez vos demandes et écrivez à l’équipe"
+    "fr": "Suivez vos demandes et écrivez à l’équipe",
+    "zh-CN": "跟踪服务请求并联系工作人员",
+    "es": "Sigue tus solicitudes y escribe al equipo",
+    "de": "Serviceanfragen verfolgen und dem Team schreiben",
+    "ru": "Отслеживайте заявки и пишите команде",
+    "pt": "Acompanhe os pedidos e escreva à equipa",
+    "tr": "Talepleri takip edin ve ekibe yazın",
+    "hi": "सेवा अनुरोध ट्रैक करें और टीम को संदेश भेजें",
+    "ja": "サービス依頼を追跡し、スタッフへ連絡"
   },
   "Refresh": {
     "am": "ያድሱ",
     "ar": "تحديث",
-    "fr": "Actualiser"
+    "fr": "Actualiser",
+    "zh-CN": "刷新",
+    "es": "Actualizar",
+    "de": "Aktualisieren",
+    "ru": "Обновить",
+    "pt": "Atualizar",
+    "tr": "Yenile",
+    "hi": "रीफ़्रेश करें",
+    "ja": "更新"
   },
   "Refresh messages": {
     "am": "መልዕክቶችን ያድሱ",
     "ar": "تحديث الرسائل",
-    "fr": "Actualiser les messages"
+    "fr": "Actualiser les messages",
+    "zh-CN": "刷新消息",
+    "es": "Actualizar mensajes",
+    "de": "Nachrichten aktualisieren",
+    "ru": "Обновить сообщения",
+    "pt": "Atualizar mensagens",
+    "tr": "Mesajları yenile",
+    "hi": "संदेश रीफ़्रेश करें",
+    "ja": "メッセージを更新"
   },
   "New Request": {
     "am": "አዲስ ጥያቄ",
     "ar": "طلب جديد",
-    "fr": "Nouvelle demande"
+    "fr": "Nouvelle demande",
+    "zh-CN": "新请求",
+    "es": "Nueva solicitud",
+    "de": "Neue Anfrage",
+    "ru": "Новая заявка",
+    "pt": "Novo pedido",
+    "tr": "Yeni talep",
+    "hi": "नया अनुरोध",
+    "ja": "新規リクエスト"
   },
   "No requests submitted yet": {
     "am": "ገና ጥያቄ አልቀረበም",
     "ar": "لم تُرسل أي طلبات بعد",
-    "fr": "Aucune demande envoyée"
+    "fr": "Aucune demande envoyée",
+    "zh-CN": "尚未提交请求",
+    "es": "Aún no has enviado solicitudes",
+    "de": "Noch keine Anfragen gesendet",
+    "ru": "Заявок пока нет",
+    "pt": "Ainda não há pedidos enviados",
+    "tr": "Henüz talep gönderilmedi",
+    "hi": "अभी कोई अनुरोध नहीं भेजा गया",
+    "ja": "まだリクエストがありません"
   },
   "No requests in this view": {
     "am": "በዚህ ክፍል ጥያቄ የለም",
     "ar": "لا توجد طلبات في هذا العرض",
-    "fr": "Aucune demande dans cette vue"
+    "fr": "Aucune demande dans cette vue",
+    "zh-CN": "此视图中没有请求",
+    "es": "No hay solicitudes en esta vista",
+    "de": "Keine Anfragen in dieser Ansicht",
+    "ru": "В этом разделе нет заявок",
+    "pt": "Não há pedidos nesta vista",
+    "tr": "Bu görünümde talep yok",
+    "hi": "इस दृश्य में कोई अनुरोध नहीं",
+    "ja": "この表示にリクエストはありません"
   },
   "Whenever you need housekeeping, extra towels, laundry, maintenance, or local delivery, tap below to send a request.": {
     "am": "ጽዳት፣ ፎጣ፣ ልብስ ማጠብ፣ ጥገና ወይም ማድረስ ሲፈልጉ ከታች ጥያቄ ያቅርቡ።",
     "ar": "عند الحاجة إلى التنظيف أو المناشف أو الغسيل أو الصيانة أو التوصيل، اضغط أدناه لإرسال طلب.",
-    "fr": "Pour le ménage, des serviettes, la blanchisserie, la maintenance ou la livraison, envoyez une demande ci-dessous."
+    "fr": "Pour le ménage, des serviettes, la blanchisserie, la maintenance ou la livraison, envoyez une demande ci-dessous.",
+    "zh-CN": "需要清洁、额外毛巾、洗衣、维修或本地配送时，点击下方发送请求。",
+    "es": "Si necesitas limpieza, toallas, lavandería, mantenimiento o reparto, pulsa abajo para enviar una solicitud.",
+    "de": "Benötigen Sie Reinigung, Handtücher, Wäsche, Reparatur oder Lieferung? Senden Sie unten eine Anfrage.",
+    "ru": "Если нужны уборка, полотенца, стирка, ремонт или доставка, отправьте заявку ниже.",
+    "pt": "Para limpeza, toalhas, lavandaria, manutenção ou entrega, toque abaixo para enviar um pedido.",
+    "tr": "Temizlik, havlu, çamaşır, bakım veya teslimat için aşağıdan talep gönderin.",
+    "hi": "सफाई, अतिरिक्त तौलिये, लॉन्ड्री, मरम्मत या डिलीवरी के लिए नीचे टैप करके अनुरोध भेजें।",
+    "ja": "清掃、タオル、ランドリー、修理、配達などが必要なときは、下から依頼してください。"
   },
   "Browse Services": {
     "am": "አገልግሎቶችን ይመልከቱ",
     "ar": "تصفح الخدمات",
-    "fr": "Parcourir les services"
+    "fr": "Parcourir les services",
+    "zh-CN": "浏览服务",
+    "es": "Ver servicios",
+    "de": "Services ansehen",
+    "ru": "Просмотреть услуги",
+    "pt": "Ver serviços",
+    "tr": "Hizmetlere göz at",
+    "hi": "सेवाएँ देखें",
+    "ja": "サービスを閲覧"
   },
   "Hide details": {
     "am": "ዝርዝር ይደብቁ",
     "ar": "إخفاء التفاصيل",
-    "fr": "Masquer les détails"
+    "fr": "Masquer les détails",
+    "zh-CN": "隐藏详情",
+    "es": "Ocultar detalles",
+    "de": "Details ausblenden",
+    "ru": "Скрыть подробности",
+    "pt": "Ocultar detalhes",
+    "tr": "Ayrıntıları gizle",
+    "hi": "विवरण छिपाएँ",
+    "ja": "詳細を非表示"
   },
   "Staff marked this request as resolved.": {
     "am": "ሰራተኞች ጥያቄውን እንደተፈታ አመልክተዋል።",
     "ar": "حدد الفريق هذا الطلب كمحلول.",
-    "fr": "L’équipe a indiqué que cette demande est résolue."
+    "fr": "L’équipe a indiqué que cette demande est résolue.",
+    "zh-CN": "工作人员已将此请求标记为已解决。",
+    "es": "El personal marcó esta solicitud como resuelta.",
+    "de": "Das Personal hat diese Anfrage als erledigt markiert.",
+    "ru": "Сотрудники отметили заявку как выполненную.",
+    "pt": "A equipa marcou este pedido como resolvido.",
+    "tr": "Personel bu talebi çözüldü olarak işaretledi.",
+    "hi": "स्टाफ ने इस अनुरोध को हल हुआ चिह्नित किया।",
+    "ja": "スタッフがこの依頼を解決済みにしました。"
   },
   "Please confirm if everything is completed to your satisfaction.": {
     "am": "ሁሉም ነገር በአግባቡ መጠናቀቁን ያረጋግጡ።",
     "ar": "يرجى تأكيد أن كل شيء تم بما يرضيك.",
-    "fr": "Veuillez confirmer que tout est satisfaisant."
+    "fr": "Veuillez confirmer que tout est satisfaisant.",
+    "zh-CN": "请确认服务是否令您满意。",
+    "es": "Confirma si todo se ha completado a tu satisfacción.",
+    "de": "Bitte bestätigen Sie, ob alles zu Ihrer Zufriedenheit erledigt wurde.",
+    "ru": "Подтвердите, всё ли выполнено к вашему удовлетворению.",
+    "pt": "Confirme se ficou satisfeito com o serviço.",
+    "tr": "Her şeyin memnuniyetinize uygun tamamlandığını onaylayın.",
+    "hi": "कृपया पुष्टि करें कि सब कुछ आपकी संतुष्टि के अनुसार पूरा हुआ।",
+    "ja": "ご満足いただける対応だったかご確認ください。"
   },
   "Confirm or Reopen": {
     "am": "ያረጋግጡ ወይም ይክፈቱ",
     "ar": "تأكيد أو إعادة فتح",
-    "fr": "Confirmer ou rouvrir"
+    "fr": "Confirmer ou rouvrir",
+    "zh-CN": "确认或重新打开",
+    "es": "Confirmar o reabrir",
+    "de": "Bestätigen oder erneut öffnen",
+    "ru": "Подтвердить или открыть снова",
+    "pt": "Confirmar ou reabrir",
+    "tr": "Onayla veya yeniden aç",
+    "hi": "पुष्टि करें या फिर खोलें",
+    "ja": "確認または再開"
   },
   "Reopened by you.": {
     "am": "በእርስዎ እንደገና ተከፍቷል።",
     "ar": "أعدت فتح الطلب.",
-    "fr": "Vous avez rouvert cette demande."
+    "fr": "Vous avez rouvert cette demande.",
+    "zh-CN": "您已重新打开请求。",
+    "es": "Has reabierto la solicitud.",
+    "de": "Von Ihnen erneut geöffnet.",
+    "ru": "Вы открыли заявку снова.",
+    "pt": "Reaberto por si.",
+    "tr": "Sizin tarafınızdan yeniden açıldı.",
+    "hi": "आपने अनुरोध फिर खोला।",
+    "ja": "お客様が再開しました。"
   },
   "Priority escalation sent to duty manager.": {
     "am": "ጥያቄው ለኃላፊው ተላልፏል።",
     "ar": "تم تصعيد الطلب إلى المدير المناوب.",
-    "fr": "Demande transmise au responsable de permanence."
+    "fr": "Demande transmise au responsable de permanence.",
+    "zh-CN": "已优先上报值班经理。",
+    "es": "Escalado con prioridad al responsable de turno.",
+    "de": "Vorrangig an die diensthabende Leitung weitergeleitet.",
+    "ru": "Приоритетная эскалация направлена дежурному менеджеру.",
+    "pt": "Encaminhado com prioridade ao responsável de turno.",
+    "tr": "Nöbetçi yöneticiye öncelikli olarak iletildi.",
+    "hi": "प्राथमिकता से ड्यूटी मैनेजर को भेजा गया।",
+    "ja": "当直マネージャーに優先対応を依頼しました。"
   },
   "Attached Photos": {
     "am": "የተያያዙ ፎቶዎች",
     "ar": "الصور المرفقة",
-    "fr": "Photos jointes"
+    "fr": "Photos jointes",
+    "zh-CN": "附件照片",
+    "es": "Fotos adjuntas",
+    "de": "Angehängte Fotos",
+    "ru": "Прикреплённые фото",
+    "pt": "Fotos anexadas",
+    "tr": "Ekli fotoğraflar",
+    "hi": "संलग्न तस्वीरें",
+    "ja": "添付写真"
   },
   "Messages with staff": {
     "am": "ከሰራተኞች ጋር መልዕክቶች",
     "ar": "الرسائل مع الفريق",
-    "fr": "Messages avec l’équipe"
+    "fr": "Messages avec l’équipe",
+    "zh-CN": "与工作人员的消息",
+    "es": "Mensajes con el personal",
+    "de": "Nachrichten mit dem Personal",
+    "ru": "Переписка с сотрудниками",
+    "pt": "Mensagens com a equipa",
+    "tr": "Personelle mesajlar",
+    "hi": "स्टाफ के साथ संदेश",
+    "ja": "スタッフとのメッセージ"
   },
   "No messages yet. Send a quick note to the team below if needed.": {
     "am": "ገና መልዕክት የለም። ከታች መልዕክት ይላኩ።",
     "ar": "لا توجد رسائل بعد. أرسل ملاحظة للفريق أدناه عند الحاجة.",
-    "fr": "Aucun message. Écrivez à l’équipe ci-dessous si nécessaire."
+    "fr": "Aucun message. Écrivez à l’équipe ci-dessous si nécessaire.",
+    "zh-CN": "暂无消息。如有需要，请在下方留言。",
+    "es": "Aún no hay mensajes. Escribe al equipo abajo si lo necesitas.",
+    "de": "Noch keine Nachrichten. Schreiben Sie bei Bedarf dem Team.",
+    "ru": "Сообщений пока нет. При необходимости напишите команде ниже.",
+    "pt": "Ainda sem mensagens. Escreva à equipa abaixo, se necessário.",
+    "tr": "Henüz mesaj yok. Gerekirse aşağıdan ekibe yazın.",
+    "hi": "अभी कोई संदेश नहीं। ज़रूरत हो तो नीचे टीम को लिखें।",
+    "ja": "メッセージはまだありません。必要に応じて下から連絡してください。"
   },
   "Conversation": {
     "am": "ውይይት",
     "ar": "المحادثة",
-    "fr": "Conversation"
+    "fr": "Conversation",
+    "zh-CN": "对话",
+    "es": "Conversación",
+    "de": "Unterhaltung",
+    "ru": "Переписка",
+    "pt": "Conversa",
+    "tr": "Sohbet",
+    "hi": "बातचीत",
+    "ja": "会話"
   },
   "Write a message to staff": {
     "am": "ለሰራተኞች መልዕክት ይጻፉ",
     "ar": "اكتب رسالة للفريق",
-    "fr": "Écrire à l’équipe"
+    "fr": "Écrire à l’équipe",
+    "zh-CN": "给工作人员留言",
+    "es": "Escribir al personal",
+    "de": "Dem Personal schreiben",
+    "ru": "Написать сотрудникам",
+    "pt": "Escrever à equipa",
+    "tr": "Personele mesaj yaz",
+    "hi": "स्टाफ को संदेश लिखें",
+    "ja": "スタッフにメッセージ"
   },
   "Write a message to staff...": {
     "am": "ለሰራተኞች መልዕክት ይጻፉ…",
     "ar": "اكتب رسالة للفريق…",
-    "fr": "Écrire à l’équipe…"
+    "fr": "Écrire à l’équipe…",
+    "zh-CN": "给工作人员留言…",
+    "es": "Escribe al personal…",
+    "de": "Dem Personal schreiben…",
+    "ru": "Напишите сотрудникам…",
+    "pt": "Escreva à equipa…",
+    "tr": "Personele mesaj yaz…",
+    "hi": "स्टाफ को संदेश लिखें…",
+    "ja": "スタッフにメッセージ…"
   },
   "Send message": {
     "am": "መልዕክት ይላኩ",
     "ar": "إرسال رسالة",
-    "fr": "Envoyer le message"
+    "fr": "Envoyer le message",
+    "zh-CN": "发送消息",
+    "es": "Enviar mensaje",
+    "de": "Nachricht senden",
+    "ru": "Отправить сообщение",
+    "pt": "Enviar mensagem",
+    "tr": "Mesaj gönder",
+    "hi": "संदेश भेजें",
+    "ja": "メッセージを送信"
   },
   "Sending…": {
     "am": "በመላክ ላይ…",
     "ar": "جارٍ الإرسال…",
-    "fr": "Envoi…"
+    "fr": "Envoi…",
+    "zh-CN": "正在发送…",
+    "es": "Enviando…",
+    "de": "Wird gesendet…",
+    "ru": "Отправка…",
+    "pt": "A enviar…",
+    "tr": "Gönderiliyor…",
+    "hi": "भेजा जा रहा है…",
+    "ja": "送信中…"
   },
   "Send": {
     "am": "ይላኩ",
     "ar": "إرسال",
-    "fr": "Envoyer"
+    "fr": "Envoyer",
+    "zh-CN": "发送",
+    "es": "Enviar",
+    "de": "Senden",
+    "ru": "Отправить",
+    "pt": "Enviar",
+    "tr": "Gönder",
+    "hi": "भेजें",
+    "ja": "送信"
   },
   "Confirm Service Resolution": {
     "am": "አገልግሎቱን ያረጋግጡ",
     "ar": "تأكيد حل الطلب",
-    "fr": "Confirmer la résolution"
+    "fr": "Confirmer la résolution",
+    "zh-CN": "确认服务解决情况",
+    "es": "Confirmar resolución del servicio",
+    "de": "Erledigung bestätigen",
+    "ru": "Подтвердить выполнение услуги",
+    "pt": "Confirmar resolução do serviço",
+    "tr": "Hizmet çözümünü onayla",
+    "hi": "सेवा समाधान की पुष्टि",
+    "ja": "サービス解決を確認"
   },
   "Team notes:": {
     "am": "የቡድኑ ማስታወሻ፦",
     "ar": "ملاحظات الفريق:",
-    "fr": "Notes de l’équipe :"
+    "fr": "Notes de l’équipe :",
+    "zh-CN": "工作人员备注：",
+    "es": "Notas del equipo:",
+    "de": "Anmerkungen des Teams:",
+    "ru": "Примечания команды:",
+    "pt": "Notas da equipa:",
+    "tr": "Ekip notları:",
+    "hi": "टीम के नोट:",
+    "ja": "スタッフからのメモ："
   },
   "Has this issue been resolved to your full satisfaction?": {
     "am": "ችግሩ በሚያረካዎት መልኩ ተፈቷል?",
     "ar": "هل حُلّت المشكلة بما يرضيك تمامًا؟",
-    "fr": "Ce problème a-t-il été résolu à votre entière satisfaction ?"
+    "fr": "Ce problème a-t-il été résolu à votre entière satisfaction ?",
+    "zh-CN": "此问题是否已完全解决并令您满意？",
+    "es": "¿Se ha resuelto el problema completamente a tu satisfacción?",
+    "de": "Wurde dieses Problem vollständig zu Ihrer Zufriedenheit gelöst?",
+    "ru": "Решена ли проблема полностью к вашему удовлетворению?",
+    "pt": "O problema foi resolvido totalmente a seu contento?",
+    "tr": "Sorun tamamen memnuniyetinize uygun şekilde çözüldü mü?",
+    "hi": "क्या समस्या आपकी पूरी संतुष्टि के अनुसार हल हुई?",
+    "ja": "問題はご満足いただける形で解決しましたか？"
   },
   "Yes, fully resolved": {
     "am": "አዎ፣ ሙሉ በሙሉ ተፈቷል",
     "ar": "نعم، تم الحل تمامًا",
-    "fr": "Oui, entièrement résolu"
+    "fr": "Oui, entièrement résolu",
+    "zh-CN": "是的，已完全解决",
+    "es": "Sí, totalmente resuelto",
+    "de": "Ja, vollständig gelöst",
+    "ru": "Да, полностью решена",
+    "pt": "Sim, totalmente resolvido",
+    "tr": "Evet, tamamen çözüldü",
+    "hi": "हाँ, पूरी तरह हल हुआ",
+    "ja": "はい、完全に解決しました"
   },
   "Close this ticket": {
     "am": "ይህን ጥያቄ ይዝጉ",
     "ar": "إغلاق هذا الطلب",
-    "fr": "Clore cette demande"
+    "fr": "Clore cette demande",
+    "zh-CN": "关闭此请求",
+    "es": "Cerrar esta solicitud",
+    "de": "Diese Anfrage schließen",
+    "ru": "Закрыть заявку",
+    "pt": "Fechar este pedido",
+    "tr": "Bu talebi kapat",
+    "hi": "यह अनुरोध बंद करें",
+    "ja": "この依頼を終了"
   },
   "No, problem persists": {
     "am": "አይ፣ ችግሩ ቀጥሏል",
     "ar": "لا، المشكلة مستمرة",
-    "fr": "Non, le problème persiste"
+    "fr": "Non, le problème persiste",
+    "zh-CN": "否，问题仍存在",
+    "es": "No, el problema persiste",
+    "de": "Nein, Problem besteht weiter",
+    "ru": "Нет, проблема осталась",
+    "pt": "Não, o problema persiste",
+    "tr": "Hayır, sorun devam ediyor",
+    "hi": "नहीं, समस्या बनी हुई है",
+    "ja": "いいえ、まだ問題があります"
   },
   "Reopen immediately": {
     "am": "አሁኑኑ ይክፈቱ",
     "ar": "إعادة الفتح فورًا",
-    "fr": "Rouvrir immédiatement"
+    "fr": "Rouvrir immédiatement",
+    "zh-CN": "立即重新打开",
+    "es": "Reabrir ahora",
+    "de": "Sofort erneut öffnen",
+    "ru": "Открыть снова немедленно",
+    "pt": "Reabrir agora",
+    "tr": "Hemen yeniden aç",
+    "hi": "तुरंत फिर खोलें",
+    "ja": "すぐに再開"
   },
   "Any kind words for the attending team member...": {
     "am": "ለረዳዎት ሰራተኛ አስተያየት…",
     "ar": "كلمات تقدير لعضو الفريق…",
-    "fr": "Un mot pour la personne qui vous a aidé…"
+    "fr": "Un mot pour la personne qui vous a aidé…",
+    "zh-CN": "想对服务人员说些什么…",
+    "es": "Unas palabras para el personal que te atendió…",
+    "de": "Ein paar freundliche Worte für das zuständige Teammitglied…",
+    "ru": "Несколько добрых слов сотруднику…",
+    "pt": "Algumas palavras para quem o atendeu…",
+    "tr": "İlgilenen personel için bir mesaj…",
+    "hi": "सेवा देने वाले स्टाफ के लिए कुछ शब्द…",
+    "ja": "担当スタッフへのメッセージ…"
   },
   "This ticket will reopen as high priority for immediate escalation.": {
     "am": "ጥያቄው በከፍተኛ ቅድሚያ እንደገና ይከፈታል።",
     "ar": "سيُعاد فتح الطلب بأولوية عالية للتصعيد الفوري.",
-    "fr": "La demande sera rouverte avec une priorité élevée."
+    "fr": "La demande sera rouverte avec une priorité élevée.",
+    "zh-CN": "此请求将以高优先级重新打开并立即上报。",
+    "es": "La solicitud se reabrirá con prioridad alta y escalado inmediato.",
+    "de": "Die Anfrage wird mit hoher Priorität erneut geöffnet und sofort eskaliert.",
+    "ru": "Заявка будет открыта снова с высоким приоритетом и немедленной эскалацией.",
+    "pt": "O pedido será reaberto com prioridade alta e encaminhamento imediato.",
+    "tr": "Talep yüksek öncelikle yeniden açılıp hemen üst seviyeye iletilecek.",
+    "hi": "यह अनुरोध उच्च प्राथमिकता से फिर खोलकर तुरंत आगे भेजा जाएगा।",
+    "ja": "高優先度で再開し、直ちに上位担当者に引き継ぎます。"
   },
   "e.g., The shower valve was checked, but hot water pressure is still low...": {
     "am": "ለምሳሌ፣ የሻወር ቫልቭ ታይቷል፣ ግን የሙቅ ውሃ ግፊት ዝቅተኛ ነው…",
     "ar": "مثلاً، تم فحص صمام الدش لكن ضغط الماء الساخن ما زال منخفضًا…",
-    "fr": "Ex. : la douche a été vérifiée, mais la pression d’eau chaude reste faible…"
+    "fr": "Ex. : la douche a été vérifiée, mais la pression d’eau chaude reste faible…",
+    "zh-CN": "例如：已检查淋浴阀，但热水水压仍然很低…",
+    "es": "P. ej., revisaron la ducha, pero la presión de agua caliente sigue baja…",
+    "de": "Z. B. Das Duschventil wurde geprüft, aber der Warmwasserdruck ist noch niedrig…",
+    "ru": "Например, клапан душа проверен, но напор горячей воды всё ещё низкий…",
+    "pt": "Ex.: a válvula do duche foi verificada, mas a pressão da água quente continua baixa…",
+    "tr": "Örn. Duş vanası kontrol edildi ama sıcak su basıncı hâlâ düşük…",
+    "hi": "जैसे, शॉवर वाल्व की जाँच हुई पर गर्म पानी का दबाव अभी भी कम है…",
+    "ja": "例：シャワーのバルブは確認済みですが、お湯の水圧がまだ低いです…"
   },
   "Cancel": {
     "am": "ይሰርዙ",
     "ar": "إلغاء",
-    "fr": "Annuler"
+    "fr": "Annuler",
+    "zh-CN": "取消",
+    "es": "Cancelar",
+    "de": "Abbrechen",
+    "ru": "Отмена",
+    "pt": "Cancelar",
+    "tr": "İptal",
+    "hi": "रद्द करें",
+    "ja": "キャンセル"
   },
   "Reopen Ticket": {
     "am": "ጥያቄውን ይክፈቱ",
     "ar": "إعادة فتح الطلب",
-    "fr": "Rouvrir la demande"
+    "fr": "Rouvrir la demande",
+    "zh-CN": "重新打开请求",
+    "es": "Reabrir solicitud",
+    "de": "Anfrage erneut öffnen",
+    "ru": "Открыть заявку снова",
+    "pt": "Reabrir pedido",
+    "tr": "Talebi yeniden aç",
+    "hi": "अनुरोध फिर खोलें",
+    "ja": "依頼を再開"
   },
   "Confirm & Close": {
     "am": "ያረጋግጡ እና ይዝጉ",
     "ar": "تأكيد وإغلاق",
-    "fr": "Confirmer et clôturer"
+    "fr": "Confirmer et clôturer",
+    "zh-CN": "确认并关闭",
+    "es": "Confirmar y cerrar",
+    "de": "Bestätigen & schließen",
+    "ru": "Подтвердить и закрыть",
+    "pt": "Confirmar e fechar",
+    "tr": "Onayla ve kapat",
+    "hi": "पुष्टि करके बंद करें",
+    "ja": "確認して終了"
   },
   "Contact Front Desk": {
     "am": "ሪሴፕሽንን ያነጋግሩ",
     "ar": "اتصل بالاستقبال",
-    "fr": "Contacter la réception"
+    "fr": "Contacter la réception",
+    "zh-CN": "联系前台",
+    "es": "Contactar con recepción",
+    "de": "Rezeption kontaktieren",
+    "ru": "Связаться со стойкой регистрации",
+    "pt": "Contactar a receção",
+    "tr": "Resepsiyonla iletişime geç",
+    "hi": "रिसेप्शन से संपर्क करें",
+    "ja": "フロントに連絡"
   },
   "Choose how you would like to get in touch.": {
     "am": "የመገናኛ መንገድ ይምረጡ።",
     "ar": "اختر طريقة التواصل التي تفضلها.",
-    "fr": "Choisissez votre moyen de contact."
+    "fr": "Choisissez votre moyen de contact.",
+    "zh-CN": "选择您希望的联系方式。",
+    "es": "Elige cómo quieres contactar.",
+    "de": "Wählen Sie Ihre bevorzugte Kontaktart.",
+    "ru": "Выберите способ связи.",
+    "pt": "Escolha como prefere contactar.",
+    "tr": "İletişim yönteminizi seçin.",
+    "hi": "संपर्क का तरीका चुनें।",
+    "ja": "ご希望の連絡方法を選択してください。"
   },
   "Close contact options": {
     "am": "የመገናኛ አማራጮችን ይዝጉ",
     "ar": "إغلاق خيارات التواصل",
-    "fr": "Fermer les options de contact"
+    "fr": "Fermer les options de contact",
+    "zh-CN": "关闭联系选项",
+    "es": "Cerrar opciones de contacto",
+    "de": "Kontaktoptionen schließen",
+    "ru": "Закрыть варианты связи",
+    "pt": "Fechar opções de contacto",
+    "tr": "İletişim seçeneklerini kapat",
+    "hi": "संपर्क विकल्प बंद करें",
+    "ja": "連絡オプションを閉じる"
   },
   "Not configured": {
     "am": "አልተዘጋጀም",
     "ar": "غير مهيأ",
-    "fr": "Non configuré"
+    "fr": "Non configuré",
+    "zh-CN": "尚未配置",
+    "es": "No configurado",
+    "de": "Nicht eingerichtet",
+    "ru": "Не настроено",
+    "pt": "Não configurado",
+    "tr": "Ayarlanmadı",
+    "hi": "कॉन्फ़िगर नहीं किया गया",
+    "ja": "未設定"
   },
   "Phone call": {
     "am": "የስልክ ጥሪ",
     "ar": "مكالمة هاتفية",
-    "fr": "Appel téléphonique"
+    "fr": "Appel téléphonique",
+    "zh-CN": "电话通话",
+    "es": "Llamada telefónica",
+    "de": "Telefonanruf",
+    "ru": "Телефонный звонок",
+    "pt": "Chamada telefónica",
+    "tr": "Telefon araması",
+    "hi": "फ़ोन कॉल",
+    "ja": "電話"
   },
   "Contact details are not available. You can still use Messages to reach the front desk.": {
     "am": "የመገናኛ መረጃ የለም። በመልዕክት ሪሴፕሽንን ማነጋገር ይችላሉ።",
     "ar": "بيانات الاتصال غير متوفرة. يمكنك مراسلة الاستقبال عبر الرسائل.",
-    "fr": "Les coordonnées ne sont pas disponibles. Utilisez la messagerie pour joindre la réception."
+    "fr": "Les coordonnées ne sont pas disponibles. Utilisez la messagerie pour joindre la réception.",
+    "zh-CN": "暂无联系方式。您仍可通过消息联系前台。",
+    "es": "No hay datos de contacto. Puedes usar Mensajes para llegar a recepción.",
+    "de": "Kontaktdaten sind nicht verfügbar. Sie können der Rezeption über Nachrichten schreiben.",
+    "ru": "Контакты недоступны. Вы можете написать на стойку регистрации через сообщения.",
+    "pt": "Não há contactos disponíveis. Pode usar Mensagens para falar com a receção.",
+    "tr": "İletişim bilgileri yok. Resepsiyona Mesajlar üzerinden ulaşabilirsiniz.",
+    "hi": "संपर्क विवरण उपलब्ध नहीं हैं। संदेशों से रिसेप्शन तक पहुँच सकते हैं।",
+    "ja": "連絡先は未登録です。メッセージでフロントに連絡できます。"
   },
   "Guest Navigation": {
     "am": "የእንግዳ ማውጫ",
     "ar": "تنقل الضيوف",
-    "fr": "Navigation invité"
+    "fr": "Navigation invité",
+    "zh-CN": "住客导航",
+    "es": "Navegación de huéspedes",
+    "de": "Gästenavigation",
+    "ru": "Навигация гостя",
+    "pt": "Navegação do hóspede",
+    "tr": "Misafir gezinme menüsü",
+    "hi": "अतिथि नेविगेशन",
+    "ja": "ゲストナビゲーション"
   },
   "Frequently Asked Questions": {
     "am": "ተደጋጋሚ ጥያቄዎች",
     "ar": "الأسئلة الشائعة",
-    "fr": "Questions fréquentes"
+    "fr": "Questions fréquentes",
+    "zh-CN": "常见问题",
+    "es": "Preguntas frecuentes",
+    "de": "Häufige Fragen",
+    "ru": "Частые вопросы",
+    "pt": "Perguntas frequentes",
+    "tr": "Sık sorulan sorular",
+    "hi": "अक्सर पूछे जाने वाले सवाल",
+    "ja": "よくある質問"
   },
   "Quick answers about your apartment and stay": {
     "am": "ስለ አፓርታማና ቆይታዎ ፈጣን መልሶች",
     "ar": "إجابات سريعة عن شقتك وإقامتك",
-    "fr": "Réponses sur votre logement et votre séjour"
+    "fr": "Réponses sur votre logement et votre séjour",
+    "zh-CN": "快速了解公寓及住宿信息",
+    "es": "Respuestas rápidas sobre tu apartamento y estancia",
+    "de": "Schnelle Antworten rund um Ihre Wohnung und Ihren Aufenthalt",
+    "ru": "Быстрые ответы об апартаментах и проживании",
+    "pt": "Respostas rápidas sobre o apartamento e a estadia",
+    "tr": "Daireniz ve konaklamanız hakkında hızlı yanıtlar",
+    "hi": "अपार्टमेंट और प्रवास के बारे में त्वरित उत्तर",
+    "ja": "アパートと滞在についての回答"
   },
   "topics": {
     "am": "ርዕሶች",
     "ar": "مواضيع",
-    "fr": "sujets"
+    "fr": "sujets",
+    "zh-CN": "主题",
+    "es": "temas",
+    "de": "Themen",
+    "ru": "темы",
+    "pt": "tópicos",
+    "tr": "konular",
+    "hi": "विषय",
+    "ja": "件"
   },
   "Direct call, WhatsApp, or front desk delivery": {
     "am": "በስልክ፣ WhatsApp ወይም ሪሴፕሽን በኩል",
     "ar": "اتصال أو واتساب أو توصيل عبر الاستقبال",
-    "fr": "Appel, WhatsApp ou livraison via la réception"
+    "fr": "Appel, WhatsApp ou livraison via la réception",
+    "zh-CN": "直接拨打、WhatsApp 或前台配送",
+    "es": "Llamada directa, WhatsApp o entrega por recepción",
+    "de": "Direktanruf, WhatsApp oder Lieferung über die Rezeption",
+    "ru": "Прямой звонок, WhatsApp или доставка через стойку регистрации",
+    "pt": "Chamada direta, WhatsApp ou entrega pela receção",
+    "tr": "Doğrudan arama, WhatsApp veya resepsiyon teslimatı",
+    "hi": "सीधा कॉल, WhatsApp या रिसेप्शन डिलीवरी",
+    "ja": "直接電話、WhatsApp、またはフロント配送"
   },
   "contacts": {
     "am": "አድራሻዎች",
     "ar": "جهات اتصال",
-    "fr": "contacts"
+    "fr": "contacts",
+    "zh-CN": "联系人",
+    "es": "contactos",
+    "de": "Kontakte",
+    "ru": "контакты",
+    "pt": "contactos",
+    "tr": "kişiler",
+    "hi": "संपर्क",
+    "ja": "連絡先"
   },
   "Details": {
     "am": "ዝርዝር",
     "ar": "التفاصيل",
-    "fr": "Détails"
+    "fr": "Détails",
+    "zh-CN": "详情",
+    "es": "Detalles",
+    "de": "Details",
+    "ru": "Подробнее",
+    "pt": "Detalhes",
+    "tr": "Ayrıntılar",
+    "hi": "विवरण",
+    "ja": "詳細"
   },
   "more": {
     "am": "ተጨማሪ",
     "ar": "المزيد",
-    "fr": "plus"
+    "fr": "plus",
+    "zh-CN": "更多",
+    "es": "más",
+    "de": "weitere",
+    "ru": "ещё",
+    "pt": "mais",
+    "tr": "daha fazla",
+    "hi": "अधिक",
+    "ja": "もっと見る"
   },
   "Local Directory & Quick Dial": {
     "am": "የአካባቢ አድራሻዎች",
     "ar": "دليل الخدمات والاتصال السريع",
-    "fr": "Annuaire local"
+    "fr": "Annuaire local",
+    "zh-CN": "本地指南与快速拨号",
+    "es": "Directorio local y llamadas rápidas",
+    "de": "Lokales Verzeichnis & Kurzwahl",
+    "ru": "Местный справочник и быстрый набор",
+    "pt": "Diretório local e chamadas rápidas",
+    "tr": "Yerel rehber ve hızlı arama",
+    "hi": "स्थानीय निर्देशिका और त्वरित कॉल",
+    "ja": "地域案内・クイック通話"
   },
   "Tap any number to dial directly, message on WhatsApp, or order via Front Desk": {
     "am": "ለመደወል፣ WhatsApp ለመላክ ወይም በሪሴፕሽን ለማዘዝ ቁጥሩን ይንኩ",
     "ar": "اضغط على أي رقم للاتصال أو المراسلة عبر واتساب أو الطلب من الاستقبال",
-    "fr": "Touchez un numéro pour appeler, écrire sur WhatsApp ou commander via la réception"
+    "fr": "Touchez un numéro pour appeler, écrire sur WhatsApp ou commander via la réception",
+    "zh-CN": "点击号码直接拨打、通过 WhatsApp 联系或由前台代为下单",
+    "es": "Pulsa un número para llamar, escribir por WhatsApp o pedir por recepción",
+    "de": "Tippen Sie auf eine Nummer zum Anrufen, für WhatsApp oder eine Bestellung über die Rezeption",
+    "ru": "Нажмите номер для звонка, WhatsApp или заказа через стойку регистрации",
+    "pt": "Toque num número para ligar, usar WhatsApp ou pedir pela receção",
+    "tr": "Aramak, WhatsApp'tan yazmak veya resepsiyondan sipariş vermek için numaraya dokunun",
+    "hi": "सीधे कॉल, WhatsApp संदेश या रिसेप्शन से ऑर्डर करने के लिए नंबर टैप करें",
+    "ja": "番号をタップして電話、WhatsApp、またはフロント経由で注文できます"
   },
   "Search rides, pharmacy, coffee, food...": {
     "am": "መጓጓዣ፣ መድሃኒት፣ ቡና፣ ምግብ ይፈልጉ…",
     "ar": "ابحث عن النقل أو الصيدلية أو القهوة أو الطعام…",
-    "fr": "Rechercher transport, pharmacie, café, repas…"
+    "fr": "Rechercher transport, pharmacie, café, repas…",
+    "zh-CN": "搜索出行、药店、咖啡、餐饮…",
+    "es": "Buscar transporte, farmacia, café, comida…",
+    "de": "Fahrten, Apotheke, Kaffee, Essen suchen…",
+    "ru": "Поиск поездок, аптек, кофе, еды…",
+    "pt": "Pesquisar transporte, farmácia, café, comida…",
+    "tr": "Ulaşım, eczane, kahve, yemek ara…",
+    "hi": "यात्रा, दवा की दुकान, कॉफी, भोजन खोजें…",
+    "ja": "移動、薬局、コーヒー、食事を検索…"
   },
   "No matching contacts found.": {
     "am": "ተመሳሳይ አድራሻ አልተገኘም።",
     "ar": "لم يتم العثور على جهات اتصال مطابقة.",
-    "fr": "Aucun contact correspondant."
+    "fr": "Aucun contact correspondant.",
+    "zh-CN": "未找到匹配的联系人。",
+    "es": "No se encontraron contactos.",
+    "de": "Keine passenden Kontakte gefunden.",
+    "ru": "Подходящих контактов нет.",
+    "pt": "Nenhum contacto encontrado.",
+    "tr": "Eşleşen kişi bulunamadı.",
+    "hi": "कोई मेल खाता संपर्क नहीं मिला।",
+    "ja": "一致する連絡先がありません。"
   },
   "Order": {
     "am": "ያዙ",
     "ar": "اطلب",
-    "fr": "Commander"
+    "fr": "Commander",
+    "zh-CN": "下单",
+    "es": "Pedir",
+    "de": "Bestellen",
+    "ru": "Заказать",
+    "pt": "Pedir",
+    "tr": "Sipariş ver",
+    "hi": "ऑर्डर करें",
+    "ja": "注文"
   },
   "Attach photos (optional)": {
     "am": "ፎቶ ያያይዙ (አማራጭ)",
     "ar": "إرفاق صور (اختياري)",
-    "fr": "Joindre des photos (facultatif)"
+    "fr": "Joindre des photos (facultatif)",
+    "zh-CN": "附加照片（可选）",
+    "es": "Adjuntar fotos (opcional)",
+    "de": "Fotos anhängen (optional)",
+    "ru": "Прикрепить фото (необязательно)",
+    "pt": "Anexar fotos (opcional)",
+    "tr": "Fotoğraf ekle (isteğe bağlı)",
+    "hi": "तस्वीरें जोड़ें (वैकल्पिक)",
+    "ja": "写真を添付（任意）"
   },
   "Add up to {count} photos of the issue. Photos are compressed and visible only to your stay and authorized staff.": {
     "am": "እስከ {count} የችግሩ ፎቶዎች ያክሉ። ፎቶዎች የሚታዩት ለእርስዎና ለተፈቀዱ ሰራተኞች ብቻ ነው።",
     "ar": "أضف حتى {count} صور للمشكلة. تُضغط الصور ولا يراها إلا أطراف إقامتك والفريق المخوّل.",
-    "fr": "Ajoutez jusqu’à {count} photos. Elles sont compressées et accessibles uniquement aux occupants de votre séjour et au personnel autorisé."
+    "fr": "Ajoutez jusqu’à {count} photos. Elles sont compressées et accessibles uniquement aux occupants de votre séjour et au personnel autorisé.",
+    "zh-CN": "最多添加 {count} 张问题照片。照片会被压缩，仅本次住宿的住客和授权工作人员可见。",
+    "es": "Añade hasta {count} fotos del problema. Se comprimen y solo son visibles para tu estancia y personal autorizado.",
+    "de": "Fügen Sie bis zu {count} Fotos hinzu. Sie werden komprimiert und sind nur für Ihren Aufenthalt und befugtes Personal sichtbar.",
+    "ru": "Добавьте до {count} фото проблемы. Фото сжимаются и доступны только гостям этого проживания и уполномоченным сотрудникам.",
+    "pt": "Adicione até {count} fotos. São comprimidas e visíveis só para a sua estadia e pessoal autorizado.",
+    "tr": "Sorunun en fazla {count} fotoğrafını ekleyin. Fotoğraflar sıkıştırılır ve yalnızca bu konaklama ile yetkili personel tarafından görülür.",
+    "hi": "समस्या की अधिकतम {count} तस्वीरें जोड़ें। तस्वीरें संपीड़ित होंगी और केवल इस प्रवास और अधिकृत स्टाफ को दिखेंगी।",
+    "ja": "問題の写真を最大{count}枚添付できます。圧縮され、この滞在のゲストと許可されたスタッフのみ閲覧できます。"
   },
   "Attach request photos": {
     "am": "የጥያቄ ፎቶዎችን ያያይዙ",
     "ar": "إرفاق صور الطلب",
-    "fr": "Joindre des photos à la demande"
+    "fr": "Joindre des photos à la demande",
+    "zh-CN": "附加请求照片",
+    "es": "Adjuntar fotos de la solicitud",
+    "de": "Anfragefotos anhängen",
+    "ru": "Прикрепить фото заявки",
+    "pt": "Anexar fotos do pedido",
+    "tr": "Talep fotoğraflarını ekle",
+    "hi": "अनुरोध की तस्वीरें जोड़ें",
+    "ja": "依頼の写真を添付"
   },
   "Take request photo": {
     "am": "የጥያቄ ፎቶ ያንሱ",
     "ar": "التقاط صورة للطلب",
-    "fr": "Photographier le problème"
+    "fr": "Photographier le problème",
+    "zh-CN": "拍摄请求照片",
+    "es": "Tomar foto de la solicitud",
+    "de": "Foto der Anfrage aufnehmen",
+    "ru": "Сделать фото заявки",
+    "pt": "Tirar foto do pedido",
+    "tr": "Talep fotoğrafı çek",
+    "hi": "अनुरोध की तस्वीर लें",
+    "ja": "依頼の写真を撮影"
   },
   "Choose photos": {
     "am": "ፎቶዎችን ይምረጡ",
     "ar": "اختر الصور",
-    "fr": "Choisir des photos"
+    "fr": "Choisir des photos",
+    "zh-CN": "选择照片",
+    "es": "Elegir fotos",
+    "de": "Fotos auswählen",
+    "ru": "Выбрать фото",
+    "pt": "Escolher fotos",
+    "tr": "Fotoğraf seç",
+    "hi": "तस्वीरें चुनें",
+    "ja": "写真を選択"
   },
   "Take photo": {
     "am": "ፎቶ ያንሱ",
     "ar": "التقاط صورة",
-    "fr": "Prendre une photo"
+    "fr": "Prendre une photo",
+    "zh-CN": "拍照",
+    "es": "Tomar foto",
+    "de": "Foto aufnehmen",
+    "ru": "Сделать фото",
+    "pt": "Tirar foto",
+    "tr": "Fotoğraf çek",
+    "hi": "तस्वीर लें",
+    "ja": "写真を撮影"
   },
   "Preparing photos…": {
     "am": "ፎቶዎች በዝግጅት ላይ…",
     "ar": "جارٍ تجهيز الصور…",
-    "fr": "Préparation des photos…"
+    "fr": "Préparation des photos…",
+    "zh-CN": "正在准备照片…",
+    "es": "Preparando fotos…",
+    "de": "Fotos werden vorbereitet…",
+    "ru": "Подготовка фото…",
+    "pt": "A preparar fotos…",
+    "tr": "Fotoğraflar hazırlanıyor…",
+    "hi": "तस्वीरें तैयार हो रही हैं…",
+    "ja": "写真の準備中…"
   },
   "Popular Requests": {
     "am": "ተወዳጅ ጥያቄዎች",
     "ar": "الطلبات الشائعة",
-    "fr": "Demandes courantes"
+    "fr": "Demandes courantes",
+    "zh-CN": "热门请求",
+    "es": "Solicitudes populares",
+    "de": "Beliebte Anfragen",
+    "ru": "Популярные заявки",
+    "pt": "Pedidos populares",
+    "tr": "Popüler talepler",
+    "hi": "लोकप्रिय अनुरोध",
+    "ja": "人気のリクエスト"
   },
   "Quickly request frequently needed services": {
     "am": "ብዙ ጊዜ የሚፈለጉ አገልግሎቶችን በፍጥነት ይጠይቁ",
     "ar": "اطلب الخدمات الأكثر استخدامًا بسرعة",
-    "fr": "Demandez rapidement les services les plus utiles"
+    "fr": "Demandez rapidement les services les plus utiles",
+    "zh-CN": "快速请求常用服务",
+    "es": "Solicita rápidamente servicios habituales",
+    "de": "Häufig benötigte Services schnell anfragen",
+    "ru": "Быстрый заказ популярных услуг",
+    "pt": "Peça rapidamente serviços habituais",
+    "tr": "Sık kullanılan hizmetleri hızlıca isteyin",
+    "hi": "अक्सर ज़रूरी सेवाओं के लिए तुरंत अनुरोध करें",
+    "ja": "よく使うサービスをすぐに依頼"
   },
   "Swipe": {
     "am": "ያንሸራትቱ",
     "ar": "اسحب",
-    "fr": "Balayez"
+    "fr": "Balayez",
+    "zh-CN": "滑动",
+    "es": "Deslizar",
+    "de": "Wischen",
+    "ru": "Листайте",
+    "pt": "Deslizar",
+    "tr": "Kaydırın",
+    "hi": "स्वाइप करें",
+    "ja": "スワイプ"
   },
   "Private In-Stay Feedback": {
     "am": "የግል የቆይታ አስተያየት",
     "ar": "ملاحظات خاصة خلال الإقامة",
-    "fr": "Avis privé pendant le séjour"
+    "fr": "Avis privé pendant le séjour",
+    "zh-CN": "住宿期间的私人反馈",
+    "es": "Comentarios privados durante la estancia",
+    "de": "Privates Feedback während des Aufenthalts",
+    "ru": "Личный отзыв во время проживания",
+    "pt": "Feedback privado durante a estadia",
+    "tr": "Konaklama sırasında özel geri bildirim",
+    "hi": "प्रवास के दौरान निजी प्रतिक्रिया",
+    "ja": "滞在中の非公開のご意見"
   },
   "Shared directly with general management to ensure your stay exceeds expectations": {
     "am": "በቀጥታ ለማኔጅመንት ይደርሳል",
     "ar": "تُشارك مباشرة مع الإدارة العامة لتحسين إقامتك",
-    "fr": "Transmis directement à la direction pour améliorer votre séjour"
+    "fr": "Transmis directement à la direction pour améliorer votre séjour",
+    "zh-CN": "直接发送给总经理，以改善您的住宿体验",
+    "es": "Se comparte directamente con dirección para mejorar tu estancia",
+    "de": "Direkt an die Geschäftsleitung, um Ihren Aufenthalt zu verbessern",
+    "ru": "Напрямую руководству для улучшения проживания",
+    "pt": "Enviado diretamente à direção para melhorar a sua estadia",
+    "tr": "Konaklamanızı iyileştirmek için doğrudan genel yönetime iletilir",
+    "hi": "प्रवास बेहतर करने के लिए सीधे प्रबंधन को भेजा जाता है",
+    "ja": "ご滞在の向上のため総支配人に直接共有します"
   },
   "Your feedback is reviewed in real-time by leadership so we can immediately address anything during your stay.": {
     "am": "በቆይታዎ ወቅት ጉዳዮችን ለመፍታት አመራሩ አስተያየትዎን ይመለከታል።",
     "ar": "تراجع الإدارة ملاحظاتك لمعالجة أي مشكلة خلال إقامتك.",
-    "fr": "La direction examine vos commentaires pour résoudre les problèmes pendant votre séjour."
+    "fr": "La direction examine vos commentaires pour résoudre les problèmes pendant votre séjour.",
+    "zh-CN": "管理层会及时查看您的反馈，以便在住宿期间立即处理问题。",
+    "es": "La dirección revisa tus comentarios en tiempo real para resolver problemas durante tu estancia.",
+    "de": "Die Leitung prüft Ihr Feedback zeitnah, um Probleme während Ihres Aufenthalts sofort anzugehen.",
+    "ru": "Руководство оперативно рассматривает отзывы, чтобы решать проблемы во время проживания.",
+    "pt": "A direção revê o feedback em tempo real para resolver questões durante a estadia.",
+    "tr": "Yönetim geri bildiriminizi anında inceleyerek konaklamanız sırasında sorunları çözebilir.",
+    "hi": "प्रबंधन आपकी प्रतिक्रिया रियल-टाइम में देखता है ताकि प्रवास के दौरान तुरंत सुधार हो सके।",
+    "ja": "管理者がご意見を速やかに確認し、滞在中に対応します。"
   },
   "Is there anything we could do to make your stay more comfortable today?": {
     "am": "ቆይታዎን የበለጠ ምቹ ለማድረግ ምን እናድርግ?",
     "ar": "هل يمكننا فعل شيء لجعل إقامتك أكثر راحة اليوم؟",
-    "fr": "Que pouvons-nous faire pour rendre votre séjour plus agréable aujourd’hui ?"
+    "fr": "Que pouvons-nous faire pour rendre votre séjour plus agréable aujourd’hui ?",
+    "zh-CN": "今天我们可以做些什么，让您的住宿更舒适？",
+    "es": "¿Podemos hacer algo para que tu estancia sea más cómoda hoy?",
+    "de": "Können wir heute etwas tun, um Ihren Aufenthalt angenehmer zu machen?",
+    "ru": "Что мы можем сделать сегодня, чтобы ваше проживание было комфортнее?",
+    "pt": "Podemos fazer algo para tornar a sua estadia mais confortável hoje?",
+    "tr": "Bugün konaklamanızı daha rahat kılmak için ne yapabiliriz?",
+    "hi": "आज आपका प्रवास अधिक आरामदायक बनाने के लिए हम क्या कर सकते हैं?",
+    "ja": "本日、より快適にお過ごしいただくためにできることはありますか？"
   },
   "Submit anonymously (keep my name private from staff)": {
     "am": "ስምዎን ሳይገልጹ ይላኩ",
     "ar": "إرسال دون الكشف عن اسمي للفريق",
-    "fr": "Envoyer anonymement (masquer mon nom au personnel)"
+    "fr": "Envoyer anonymement (masquer mon nom au personnel)",
+    "zh-CN": "匿名提交（不向工作人员显示我的姓名）",
+    "es": "Enviar de forma anónima (ocultar mi nombre al personal)",
+    "de": "Anonym senden (meinen Namen vor dem Personal verbergen)",
+    "ru": "Отправить анонимно (скрыть имя от сотрудников)",
+    "pt": "Enviar anonimamente (ocultar o meu nome à equipa)",
+    "tr": "Anonim gönder (adımı personelden gizle)",
+    "hi": "गुमनाम भेजें (स्टाफ से मेरा नाम छिपाएँ)",
+    "ja": "匿名で送信（スタッフに名前を表示しない）"
   },
   "Send Private Feedback": {
     "am": "የግል አስተያየት ይላኩ",
     "ar": "إرسال ملاحظات خاصة",
-    "fr": "Envoyer un avis privé"
+    "fr": "Envoyer un avis privé",
+    "zh-CN": "发送私人反馈",
+    "es": "Enviar comentarios privados",
+    "de": "Privates Feedback senden",
+    "ru": "Отправить личный отзыв",
+    "pt": "Enviar feedback privado",
+    "tr": "Özel geri bildirim gönder",
+    "hi": "निजी प्रतिक्रिया भेजें",
+    "ja": "非公開のご意見を送信"
   },
   "Photo unavailable": {
     "am": "ፎቶ አይገኝም",
     "ar": "الصورة غير متاحة",
-    "fr": "Photo indisponible"
+    "fr": "Photo indisponible",
+    "zh-CN": "照片不可用",
+    "es": "Foto no disponible",
+    "de": "Foto nicht verfügbar",
+    "ru": "Фото недоступно",
+    "pt": "Foto indisponível",
+    "tr": "Fotoğraf kullanılamıyor",
+    "hi": "तस्वीर उपलब्ध नहीं",
+    "ja": "写真は利用できません"
   },
   "Loading photo…": {
     "am": "ፎቶ በመጫን ላይ…",
     "ar": "جارٍ تحميل الصورة…",
-    "fr": "Chargement de la photo…"
+    "fr": "Chargement de la photo…",
+    "zh-CN": "正在加载照片…",
+    "es": "Cargando foto…",
+    "de": "Foto wird geladen…",
+    "ru": "Загрузка фото…",
+    "pt": "A carregar foto…",
+    "tr": "Fotoğraf yükleniyor…",
+    "hi": "तस्वीर लोड हो रही है…",
+    "ja": "写真を読み込み中…"
   },
   "Close photo": {
     "am": "ፎቶ ይዝጉ",
     "ar": "إغلاق الصورة",
-    "fr": "Fermer la photo"
+    "fr": "Fermer la photo",
+    "zh-CN": "关闭照片",
+    "es": "Cerrar foto",
+    "de": "Foto schließen",
+    "ru": "Закрыть фото",
+    "pt": "Fechar foto",
+    "tr": "Fotoğrafı kapat",
+    "hi": "तस्वीर बंद करें",
+    "ja": "写真を閉じる"
   },
   "Progress Timeline": {
     "am": "የሂደት ታሪክ",
     "ar": "مراحل التقدم",
-    "fr": "Chronologie"
+    "fr": "Chronologie",
+    "zh-CN": "进度时间线",
+    "es": "Cronología de progreso",
+    "de": "Fortschrittsverlauf",
+    "ru": "Хронология выполнения",
+    "pt": "Cronologia de progresso",
+    "tr": "İlerleme zaman çizelgesi",
+    "hi": "प्रगति समयरेखा",
+    "ja": "進捗タイムライン"
   },
   "Reopened by you": {
     "am": "እንደገና በእርስዎ ተከፍቷል",
     "ar": "أعدت فتح الطلب",
-    "fr": "Rouvert par vous"
+    "fr": "Rouvert par vous",
+    "zh-CN": "您已重新打开",
+    "es": "Has reabierto la solicitud",
+    "de": "Von Ihnen erneut geöffnet",
+    "ru": "Вы открыли снова",
+    "pt": "Reaberto por si",
+    "tr": "Sizin tarafınızdan yeniden açıldı",
+    "hi": "आपने फिर खोला",
+    "ja": "お客様が再開"
   },
   "Marked unresolved. Our team has been alerted for priority follow-up.": {
     "am": "ችግሩ አልተፈታም። ለቡድኑ ተላልፏል።",
     "ar": "تم وضع علامة غير محلول وإبلاغ الفريق للمتابعة ذات الأولوية.",
-    "fr": "Non résolu. Notre équipe a été alertée pour un suivi prioritaire."
+    "fr": "Non résolu. Notre équipe a été alertée pour un suivi prioritaire.",
+    "zh-CN": "已标记为未解决。工作人员已收到优先跟进通知。",
+    "es": "Marcada como no resuelta. El equipo recibió un aviso de seguimiento prioritario.",
+    "de": "Als ungelöst markiert. Das Team wurde für priorisierte Nachverfolgung benachrichtigt.",
+    "ru": "Отмечено как нерешённое. Команда уведомлена для приоритетного решения.",
+    "pt": "Marcado como não resolvido. A equipa foi alertada para acompanhamento prioritário.",
+    "tr": "Çözülmedi olarak işaretlendi. Ekibe öncelikli takip bildirildi.",
+    "hi": "अनसुलझा चिह्नित। प्राथमिकता से फ़ॉलो-अप के लिए टीम को सूचित किया गया।",
+    "ja": "未解決として記録し、優先対応をスタッフに通知しました。"
   },
   "Attending:": {
     "am": "ተከታታይ፦",
     "ar": "المسؤول:",
-    "fr": "Intervenant :"
+    "fr": "Intervenant :",
+    "zh-CN": "正在处理：",
+    "es": "Atendiendo:",
+    "de": "In Bearbeitung durch:",
+    "ru": "Ответственный:",
+    "pt": "A atender:",
+    "tr": "İlgilenen:",
+    "hi": "देख रहे हैं:",
+    "ja": "担当："
   },
   "Resolution Note": {
     "am": "የመፍትሔ ማስታወሻ",
     "ar": "ملاحظة الحل",
-    "fr": "Note de résolution"
+    "fr": "Note de résolution",
+    "zh-CN": "解决备注",
+    "es": "Nota de resolución",
+    "de": "Erledigungsnotiz",
+    "ru": "Примечание о решении",
+    "pt": "Nota de resolução",
+    "tr": "Çözüm notu",
+    "hi": "समाधान नोट",
+    "ja": "解決メモ"
   },
   "How can we help?": {
     "am": "እንዴት እንርዳዎት?",
     "ar": "كيف يمكننا مساعدتك؟",
-    "fr": "Comment pouvons-nous vous aider ?"
+    "fr": "Comment pouvons-nous vous aider ?",
+    "zh-CN": "我们能为您做什么？",
+    "es": "¿Cómo podemos ayudarte?",
+    "de": "Wie können wir Ihnen helfen?",
+    "ru": "Чем можем помочь?",
+    "pt": "Como podemos ajudar?",
+    "tr": "Size nasıl yardımcı olabiliriz?",
+    "hi": "हम आपकी कैसे मदद कर सकते हैं?",
+    "ja": "どのようなご用件でしょうか？"
   },
   "Select a category for direct dispatch to your apartment": {
     "am": "ወደ አፓርታማዎ አገልግሎት ለመጠየቅ ምድብ ይምረጡ",
     "ar": "اختر فئة لإرسال الخدمة إلى شقتك مباشرة",
-    "fr": "Choisissez une catégorie pour une intervention dans votre logement"
+    "fr": "Choisissez une catégorie pour une intervention dans votre logement",
+    "zh-CN": "选择类别，工作人员将直接前往您的公寓",
+    "es": "Elige una categoría para enviar el servicio a tu apartamento",
+    "de": "Wählen Sie eine Kategorie für den Service in Ihrer Wohnung",
+    "ru": "Выберите категорию для обслуживания в апартаментах",
+    "pt": "Escolha uma categoria para atendimento no apartamento",
+    "tr": "Dairenize doğrudan hizmet için bir kategori seçin",
+    "hi": "अपने अपार्टमेंट में सेवा के लिए श्रेणी चुनें",
+    "ja": "アパートへの対応のためカテゴリを選択"
   },
   "Show less": {
     "am": "ያሳንሱ",
     "ar": "عرض أقل",
-    "fr": "Voir moins"
+    "fr": "Voir moins",
+    "zh-CN": "显示更少",
+    "es": "Ver menos",
+    "de": "Weniger anzeigen",
+    "ru": "Показать меньше",
+    "pt": "Ver menos",
+    "tr": "Daha az göster",
+    "hi": "कम दिखाएँ",
+    "ja": "表示を減らす"
   },
   "All": {
     "am": "ሁሉም",
     "ar": "الكل",
-    "fr": "Toutes"
+    "fr": "Toutes",
+    "zh-CN": "全部",
+    "es": "Todo",
+    "de": "Alle",
+    "ru": "Все",
+    "pt": "Todos",
+    "tr": "Tümü",
+    "hi": "सभी",
+    "ja": "すべて"
   },
   "Active": {
     "am": "በሂደት ላይ",
     "ar": "نشطة",
-    "fr": "Actives"
+    "fr": "Actives",
+    "zh-CN": "进行中",
+    "es": "Activas",
+    "de": "Aktiv",
+    "ru": "Активные",
+    "pt": "Ativos",
+    "tr": "Aktif",
+    "hi": "सक्रिय",
+    "ja": "進行中"
   },
   "Completed": {
     "am": "የተጠናቀቁ",
     "ar": "مكتملة",
-    "fr": "Terminées"
+    "fr": "Terminées",
+    "zh-CN": "已完成",
+    "es": "Completadas",
+    "de": "Abgeschlossen",
+    "ru": "Выполненные",
+    "pt": "Concluídos",
+    "tr": "Tamamlandı",
+    "hi": "पूर्ण",
+    "ja": "完了"
   },
   "Quick select": {
     "am": "ፈጣን ምርጫ",
     "ar": "اختيار سريع",
-    "fr": "Sélection rapide"
+    "fr": "Sélection rapide",
+    "zh-CN": "快速选择",
+    "es": "Selección rápida",
+    "de": "Schnellauswahl",
+    "ru": "Быстрый выбор",
+    "pt": "Seleção rápida",
+    "tr": "Hızlı seçim",
+    "hi": "त्वरित चयन",
+    "ja": "クイック選択"
   },
   "Or add items to deliver": {
     "am": "ወይም የሚደርሱ እቃዎችን ይምረጡ",
     "ar": "أو أضف عناصر للتوصيل",
-    "fr": "Ou ajoutez des articles à livrer"
+    "fr": "Ou ajoutez des articles à livrer",
+    "zh-CN": "或添加配送物品",
+    "es": "O añade artículos para entregar",
+    "de": "Oder Artikel zur Lieferung hinzufügen",
+    "ru": "Или добавьте товары для доставки",
+    "pt": "Ou adicione artigos para entrega",
+    "tr": "Veya teslim edilecek ürün ekleyin",
+    "hi": "या डिलीवरी के लिए सामान जोड़ें",
+    "ja": "または配達品を追加"
   },
   "Selected to Deliver": {
     "am": "ለማድረስ የተመረጡ",
     "ar": "عناصر مختارة للتوصيل",
-    "fr": "Articles sélectionnés"
+    "fr": "Articles sélectionnés",
+    "zh-CN": "已选择配送",
+    "es": "Seleccionado para entrega",
+    "de": "Zur Lieferung ausgewählt",
+    "ru": "Выбрано для доставки",
+    "pt": "Selecionado para entrega",
+    "tr": "Teslimat için seçildi",
+    "hi": "डिलीवरी के लिए चयनित",
+    "ja": "配達品を選択済み"
   },
   "Clear all": {
     "am": "ሁሉን ያጥፉ",
     "ar": "مسح الكل",
-    "fr": "Tout effacer"
+    "fr": "Tout effacer",
+    "zh-CN": "清除全部",
+    "es": "Borrar todo",
+    "de": "Alles löschen",
+    "ru": "Очистить всё",
+    "pt": "Limpar tudo",
+    "tr": "Tümünü temizle",
+    "hi": "सब साफ़ करें",
+    "ja": "すべてクリア"
   },
   "General issue / What do you need?": {
     "am": "ጠቅላላ ችግር / ምን ይፈልጋሉ?",
     "ar": "المشكلة العامة / ماذا تحتاج؟",
-    "fr": "Problème ou besoin"
+    "fr": "Problème ou besoin",
+    "zh-CN": "一般问题 / 您需要什么？",
+    "es": "Problema general / ¿Qué necesitas?",
+    "de": "Allgemeines Anliegen / Was benötigen Sie?",
+    "ru": "Общий вопрос / Что вам нужно?",
+    "pt": "Questão geral / O que precisa?",
+    "tr": "Genel sorun / Neye ihtiyacınız var?",
+    "hi": "सामान्य समस्या / आपको क्या चाहिए?",
+    "ja": "一般的な問題／ご希望は？"
   },
   "Additional note (optional)": {
     "am": "ተጨማሪ ማስታወሻ (አማራጭ)",
     "ar": "ملاحظة إضافية (اختياري)",
-    "fr": "Note supplémentaire (facultatif)"
+    "fr": "Note supplémentaire (facultatif)",
+    "zh-CN": "附加备注（可选）",
+    "es": "Nota adicional (opcional)",
+    "de": "Zusätzliche Notiz (optional)",
+    "ru": "Дополнительная заметка (необязательно)",
+    "pt": "Nota adicional (opcional)",
+    "tr": "Ek not (isteğe bağlı)",
+    "hi": "अतिरिक्त नोट (वैकल्पिक)",
+    "ja": "補足（任意）"
   },
   "Preferred time, brand preference, or extra details...": {
     "am": "የሚመርጡት ጊዜ፣ ብራንድ ወይም ተጨማሪ ዝርዝር…",
     "ar": "الوقت المفضل أو العلامة التجارية أو تفاصيل أخرى…",
-    "fr": "Heure souhaitée, préférence ou détails…"
+    "fr": "Heure souhaitée, préférence ou détails…",
+    "zh-CN": "首选时间、品牌偏好或其他细节…",
+    "es": "Hora preferida, marca u otros detalles…",
+    "de": "Bevorzugte Zeit, Marke oder weitere Details…",
+    "ru": "Удобное время, марка или другие детали…",
+    "pt": "Hora preferida, marca ou outros detalhes…",
+    "tr": "Tercih edilen saat, marka veya ek ayrıntılar…",
+    "hi": "पसंदीदा समय, ब्रांड या अतिरिक्त विवरण…",
+    "ja": "希望時間、銘柄、その他の詳細…"
   },
   "Describe your main issue or request...": {
     "am": "ችግርዎን ወይም ጥያቄዎን ይግለጹ…",
     "ar": "صف مشكلتك أو طلبك…",
-    "fr": "Décrivez votre problème ou demande…"
+    "fr": "Décrivez votre problème ou demande…",
+    "zh-CN": "描述您的主要问题或请求…",
+    "es": "Describe tu problema o solicitud…",
+    "de": "Beschreiben Sie Ihr Anliegen…",
+    "ru": "Опишите основную проблему или просьбу…",
+    "pt": "Descreva o seu problema ou pedido…",
+    "tr": "Ana sorununuzu veya talebinizi anlatın…",
+    "hi": "अपनी मुख्य समस्या या अनुरोध बताएँ…",
+    "ja": "主な問題やご希望を入力…"
   },
   "e.g. 2 hot coffees, mobile recharge card, bottle of water...": {
     "am": "ለምሳሌ 2 ቡና፣ የስልክ ካርድ፣ ውሃ…",
     "ar": "مثلاً قهوتان وبطاقة شحن وزجاجة ماء…",
-    "fr": "Ex. : 2 cafés, recharge mobile, bouteille d’eau…"
+    "fr": "Ex. : 2 cafés, recharge mobile, bouteille d’eau…",
+    "zh-CN": "例如：两杯热咖啡、手机充值卡、一瓶水…",
+    "es": "P. ej., 2 cafés, recarga móvil, botella de agua…",
+    "de": "Z. B. 2 heiße Kaffees, Mobilfunk-Guthaben, Flasche Wasser…",
+    "ru": "Например: 2 горячих кофе, пополнение телефона, бутылка воды…",
+    "pt": "Ex.: 2 cafés, recarga de telemóvel, garrafa de água…",
+    "tr": "Örn. 2 sıcak kahve, telefon kontörü, bir şişe su…",
+    "hi": "जैसे 2 गर्म कॉफी, मोबाइल रिचार्ज कार्ड, पानी की बोतल…",
+    "ja": "例：ホットコーヒー2杯、携帯チャージカード、水1本…"
   },
   "e.g. Wash & fold pickup for 1 laundry bag...": {
     "am": "ለምሳሌ አንድ ከረጢት ልብስ ለማጠብ…",
     "ar": "مثلاً استلام كيس غسيل واحد…",
-    "fr": "Ex. : collecte d’un sac de linge…"
+    "fr": "Ex. : collecte d’un sac de linge…",
+    "zh-CN": "例如：取走一袋衣物清洗折叠…",
+    "es": "P. ej., recoger una bolsa de ropa para lavar y doblar…",
+    "de": "Z. B. 1 Wäschesack zum Waschen und Falten abholen…",
+    "ru": "Например: забрать один мешок белья для стирки и складывания…",
+    "pt": "Ex.: recolher 1 saco de roupa para lavar e dobrar…",
+    "tr": "Örn. 1 çamaşır torbasını yıkayıp katlamak için alın…",
+    "hi": "जैसे एक लॉन्ड्री बैग धुलने और फ़ोल्ड करने के लिए पिकअप…",
+    "ja": "例：ランドリーバッグ1袋の洗濯・たたみ回収…"
   },
   "Or call local service directly": {
     "am": "ወይም በቀጥታ ወደ አካባቢ አገልግሎት ይደውሉ",
     "ar": "أو اتصل بالخدمة المحلية مباشرة",
-    "fr": "Ou appelez directement le service local"
+    "fr": "Ou appelez directement le service local",
+    "zh-CN": "或直接致电本地服务",
+    "es": "O llama directamente al servicio local",
+    "de": "Oder lokalen Service direkt anrufen",
+    "ru": "Или позвоните напрямую местной службе",
+    "pt": "Ou ligue diretamente ao serviço local",
+    "tr": "Veya yerel hizmeti doğrudan arayın",
+    "hi": "या स्थानीय सेवा को सीधे कॉल करें",
+    "ja": "または地域サービスに直接電話"
   },
   "Mark as urgent (active water leak, power outage, lockout)": {
     "am": "አስቸኳይ ብለው ያመልክቱ (የውሃ ፍሳሽ፣ ኃይል መቋረጥ፣ መቆለፍ)",
     "ar": "ضع علامة عاجل (تسرب مياه، انقطاع كهرباء، تعذر الدخول)",
-    "fr": "Marquer comme urgent (fuite, panne électrique, accès bloqué)"
+    "fr": "Marquer comme urgent (fuite, panne électrique, accès bloqué)",
+    "zh-CN": "标记为紧急（正在漏水、停电、无法进入）",
+    "es": "Marcar como urgente (fuga activa, apagón, bloqueo de acceso)",
+    "de": "Als dringend markieren (Wasserleck, Stromausfall, ausgesperrt)",
+    "ru": "Отметить срочным (протечка, отключение света, нет доступа)",
+    "pt": "Marcar como urgente (fuga ativa, falha de energia, bloqueio de acesso)",
+    "tr": "Acil olarak işaretle (su kaçağı, elektrik kesintisi, kapıda kalma)",
+    "hi": "अत्यावश्यक चिह्नित करें (पानी का रिसाव, बिजली बंद, बाहर लॉक होना)",
+    "ja": "緊急としてマーク（水漏れ、停電、締め出し）"
   },
   "Send Request": {
     "am": "ጥያቄ ይላኩ",
     "ar": "إرسال الطلب",
-    "fr": "Envoyer la demande"
+    "fr": "Envoyer la demande",
+    "zh-CN": "发送请求",
+    "es": "Enviar solicitud",
+    "de": "Anfrage senden",
+    "ru": "Отправить заявку",
+    "pt": "Enviar pedido",
+    "tr": "Talep gönder",
+    "hi": "अनुरोध भेजें",
+    "ja": "リクエストを送信"
   },
   "Estimated response: ~{minutes} min": {
     "am": "የተገመተ ምላሽ፦ ~{minutes} ደቂቃ",
     "ar": "الاستجابة المقدّرة: ~{minutes} دقيقة",
-    "fr": "Réponse estimée : ~{minutes} min"
+    "fr": "Réponse estimée : ~{minutes} min",
+    "zh-CN": "预计回复时间：约 {minutes} 分钟",
+    "es": "Respuesta estimada: ~{minutes} min",
+    "de": "Voraussichtliche Antwort: ca. {minutes} Min.",
+    "ru": "Ожидаемый ответ: ~{minutes} мин",
+    "pt": "Resposta estimada: ~{minutes} min",
+    "tr": "Tahmini yanıt: ~{minutes} dk",
+    "hi": "अनुमानित जवाब: ~{minutes} मिनट",
+    "ja": "返信目安：約{minutes}分"
   },
   "On request": {
     "am": "በጥያቄ",
     "ar": "عند الطلب",
-    "fr": "Sur demande"
+    "fr": "Sur demande",
+    "zh-CN": "应要求提供",
+    "es": "Bajo petición",
+    "de": "Auf Anfrage",
+    "ru": "По запросу",
+    "pt": "A pedido",
+    "tr": "Talep üzerine",
+    "hi": "अनुरोध पर",
+    "ja": "リクエスト制"
   },
   "Loading conversation…": {
     "am": "ውይይት በመጫን ላይ…",
     "ar": "جارٍ تحميل المحادثة…",
-    "fr": "Chargement de la conversation…"
+    "fr": "Chargement de la conversation…",
+    "zh-CN": "正在加载对话…",
+    "es": "Cargando conversación…",
+    "de": "Unterhaltung wird geladen…",
+    "ru": "Загрузка переписки…",
+    "pt": "A carregar conversa…",
+    "tr": "Sohbet yükleniyor…",
+    "hi": "बातचीत लोड हो रही है…",
+    "ja": "会話を読み込み中…"
   },
   "Start a conversation": {
     "am": "ውይይት ይጀምሩ",
     "ar": "ابدأ محادثة",
-    "fr": "Démarrer une conversation"
+    "fr": "Démarrer une conversation",
+    "zh-CN": "开始对话",
+    "es": "Iniciar conversación",
+    "de": "Unterhaltung beginnen",
+    "ru": "Начать переписку",
+    "pt": "Iniciar conversa",
+    "tr": "Sohbet başlat",
+    "hi": "बातचीत शुरू करें",
+    "ja": "会話を開始"
   },
   "Ask a question, share an update, or message the front desk. No service request required.": {
     "am": "ጥያቄ ይጠይቁ፣ መረጃ ያጋሩ ወይም ሪሴፕሽንን ያነጋግሩ። የአገልግሎት ጥያቄ አያስፈልግም።",
     "ar": "اطرح سؤالًا أو شارك تحديثًا أو راسل الاستقبال دون الحاجة لطلب خدمة.",
-    "fr": "Posez une question ou contactez la réception sans créer de demande de service."
+    "fr": "Posez une question ou contactez la réception sans créer de demande de service.",
+    "zh-CN": "提问、分享进展或联系前台，无需先创建服务请求。",
+    "es": "Haz una pregunta, comparte novedades o escribe a recepción. No hace falta una solicitud.",
+    "de": "Stellen Sie eine Frage, teilen Sie ein Update oder schreiben Sie der Rezeption. Keine Serviceanfrage nötig.",
+    "ru": "Задайте вопрос, поделитесь новостями или напишите на стойку регистрации. Заявка не нужна.",
+    "pt": "Faça perguntas, partilhe novidades ou escreva à receção. Não é necessário pedido de serviço.",
+    "tr": "Soru sorun, güncelleme paylaşın veya resepsiyona yazın. Hizmet talebi gerekmez.",
+    "hi": "सवाल पूछें, अपडेट साझा करें या रिसेप्शन को संदेश भेजें। सेवा अनुरोध ज़रूरी नहीं।",
+    "ja": "質問や進捗の共有、フロントへの連絡ができます。サービス依頼は不要です。"
   },
   "You": {
     "am": "እርስዎ",
     "ar": "أنت",
-    "fr": "Vous"
+    "fr": "Vous",
+    "zh-CN": "您",
+    "es": "Tú",
+    "de": "Sie",
+    "ru": "Вы",
+    "pt": "Você",
+    "tr": "Siz",
+    "hi": "आप",
+    "ja": "あなた"
   },
   "Write a message": {
     "am": "መልዕክት ይጻፉ",
     "ar": "اكتب رسالة",
-    "fr": "Écrire un message"
+    "fr": "Écrire un message",
+    "zh-CN": "写消息",
+    "es": "Escribir mensaje",
+    "de": "Nachricht schreiben",
+    "ru": "Написать сообщение",
+    "pt": "Escrever mensagem",
+    "tr": "Mesaj yaz",
+    "hi": "संदेश लिखें",
+    "ja": "メッセージを書く"
   },
   "Write a message…": {
     "am": "መልዕክት ይጻፉ…",
     "ar": "اكتب رسالة…",
-    "fr": "Écrire un message…"
+    "fr": "Écrire un message…",
+    "zh-CN": "输入消息…",
+    "es": "Escribe un mensaje…",
+    "de": "Nachricht eingeben…",
+    "ru": "Напишите сообщение…",
+    "pt": "Escreva uma mensagem…",
+    "tr": "Bir mesaj yazın…",
+    "hi": "संदेश लिखें…",
+    "ja": "メッセージを入力…"
   },
   "Direct conversation": {
     "am": "ቀጥተኛ ውይይት",
     "ar": "محادثة مباشرة",
-    "fr": "Conversation directe"
+    "fr": "Conversation directe",
+    "zh-CN": "直接对话",
+    "es": "Conversación directa",
+    "de": "Direktes Gespräch",
+    "ru": "Прямой диалог",
+    "pt": "Conversa direta",
+    "tr": "Doğrudan görüşme",
+    "hi": "सीधी बातचीत",
+    "ja": "直接の会話"
   },
   "Messages are visible only to the guest for this stay and authorized staff.": {
     "am": "መልዕክቶች የሚታዩት ለዚህ ቆይታ እንግዳና ለተፈቀዱ ሰራተኞች ብቻ ነው።",
     "ar": "الرسائل مرئية فقط لضيف هذه الإقامة والموظفين المخوّلين.",
-    "fr": "Les messages sont visibles uniquement par les occupants du séjour et le personnel autorisé."
+    "fr": "Les messages sont visibles uniquement par les occupants du séjour et le personnel autorisé.",
+    "zh-CN": "消息仅对本次入住的住客和授权员工可见。",
+    "es": "Solo el huésped de esta estancia y el personal autorizado pueden ver los mensajes.",
+    "de": "Nachrichten sind nur für den Gast dieses Aufenthalts und autorisierte Mitarbeiter sichtbar.",
+    "ru": "Сообщения видны только гостю этого проживания и уполномоченному персоналу.",
+    "pt": "As mensagens só são visíveis ao hóspede desta estadia e à equipe autorizada.",
+    "tr": "Mesajları yalnızca bu konaklamanın misafiri ve yetkili personel görebilir.",
+    "hi": "संदेश केवल इस ठहराव के अतिथि और अधिकृत कर्मचारियों को दिखते हैं।",
+    "ja": "メッセージは今回の宿泊者と許可されたスタッフだけが閲覧できます。"
   },
   "This stay has ended. The conversation is read-only.": {
     "am": "ቆይታው አብቅቷል። ውይይቱ ለማንበብ ብቻ ነው።",
     "ar": "انتهت هذه الإقامة. المحادثة للقراءة فقط.",
-    "fr": "Ce séjour est terminé. La conversation est en lecture seule."
+    "fr": "Ce séjour est terminé. La conversation est en lecture seule.",
+    "zh-CN": "本次入住已结束。对话仅供查看。",
+    "es": "Esta estancia ha terminado. La conversación es de solo lectura.",
+    "de": "Dieser Aufenthalt ist beendet. Der Chat ist schreibgeschützt.",
+    "ru": "Проживание завершено. Переписка доступна только для чтения.",
+    "pt": "Esta estadia terminou. A conversa é somente leitura.",
+    "tr": "Bu konaklama sona erdi. Görüşme salt okunur.",
+    "hi": "यह ठहराव समाप्त हो गया है। बातचीत केवल पढ़ने के लिए है।",
+    "ja": "宿泊が終了しました。会話は閲覧のみ可能です。"
   },
   "New": {
     "am": "አዲስ",
     "ar": "جديد",
-    "fr": "Nouvelle"
+    "fr": "Nouvelle",
+    "zh-CN": "新建",
+    "es": "Nuevo",
+    "de": "Neu",
+    "ru": "Новый",
+    "pt": "Novo",
+    "tr": "Yeni",
+    "hi": "नया",
+    "ja": "新規"
   },
   "Acknowledged": {
     "am": "ተቀብለዋል",
     "ar": "تم الاستلام",
-    "fr": "Reçue"
+    "fr": "Reçue",
+    "zh-CN": "已确认",
+    "es": "Recibido",
+    "de": "Bestätigt",
+    "ru": "Принят",
+    "pt": "Recebido",
+    "tr": "Alındı",
+    "hi": "स्वीकार किया गया",
+    "ja": "受付済み"
   },
   "Assigned": {
     "am": "ተመድቧል",
     "ar": "تم التعيين",
-    "fr": "Attribuée"
+    "fr": "Attribuée",
+    "zh-CN": "已分配",
+    "es": "Asignado",
+    "de": "Zugewiesen",
+    "ru": "Назначен",
+    "pt": "Atribuído",
+    "tr": "Atandı",
+    "hi": "सौंपा गया",
+    "ja": "担当割当済み"
   },
   "In Progress": {
     "am": "በሂደት ላይ",
     "ar": "قيد التنفيذ",
-    "fr": "En cours"
+    "fr": "En cours",
+    "zh-CN": "处理中",
+    "es": "En curso",
+    "de": "In Bearbeitung",
+    "ru": "В работе",
+    "pt": "Em andamento",
+    "tr": "İşlemde",
+    "hi": "प्रगति पर",
+    "ja": "対応中"
   },
   "Waiting": {
     "am": "በመጠባበቅ ላይ",
     "ar": "بانتظار",
-    "fr": "En attente"
+    "fr": "En attente",
+    "zh-CN": "等待中",
+    "es": "En espera",
+    "de": "Wartend",
+    "ru": "Ожидание",
+    "pt": "Aguardando",
+    "tr": "Beklemede",
+    "hi": "प्रतीक्षारत",
+    "ja": "保留中"
   },
   "Resolved": {
     "am": "ተፈቷል",
     "ar": "تم الحل",
-    "fr": "Résolue"
+    "fr": "Résolue",
+    "zh-CN": "已解决",
+    "es": "Resuelto",
+    "de": "Gelöst",
+    "ru": "Решён",
+    "pt": "Resolvido",
+    "tr": "Çözüldü",
+    "hi": "हल हो गया",
+    "ja": "解決済み"
   },
   "Reopened": {
     "am": "እንደገና ተከፍቷል",
     "ar": "أُعيد فتحه",
-    "fr": "Rouverte"
+    "fr": "Rouverte",
+    "zh-CN": "重新打开",
+    "es": "Reabierto",
+    "de": "Wiedereröffnet",
+    "ru": "Открыт повторно",
+    "pt": "Reaberto",
+    "tr": "Yeniden açıldı",
+    "hi": "फिर खोला गया",
+    "ja": "再開"
   },
   "Closed": {
     "am": "ተዘግቷል",
     "ar": "مغلق",
-    "fr": "Clôturée"
+    "fr": "Clôturée",
+    "zh-CN": "已关闭",
+    "es": "Cerrado",
+    "de": "Geschlossen",
+    "ru": "Закрыт",
+    "pt": "Encerrado",
+    "tr": "Kapatıldı",
+    "hi": "बंद",
+    "ja": "完了"
   },
   "Cancelled": {
     "am": "ተሰርዟል",
     "ar": "ملغى",
-    "fr": "Annulée"
+    "fr": "Annulée",
+    "zh-CN": "已取消",
+    "es": "Cancelado",
+    "de": "Storniert",
+    "ru": "Отменён",
+    "pt": "Cancelado",
+    "tr": "İptal edildi",
+    "hi": "रद्द",
+    "ja": "キャンセル済み"
   },
   "Low": {
     "am": "ዝቅተኛ",
     "ar": "منخفضة",
-    "fr": "Faible"
+    "fr": "Faible",
+    "zh-CN": "低",
+    "es": "Baja",
+    "de": "Niedrig",
+    "ru": "Низкий",
+    "pt": "Baixa",
+    "tr": "Düşük",
+    "hi": "कम",
+    "ja": "低"
   },
   "Medium": {
     "am": "መካከለኛ",
     "ar": "متوسطة",
-    "fr": "Moyenne"
+    "fr": "Moyenne",
+    "zh-CN": "中",
+    "es": "Media",
+    "de": "Mittel",
+    "ru": "Средний",
+    "pt": "Média",
+    "tr": "Orta",
+    "hi": "मध्यम",
+    "ja": "中"
   },
   "High": {
     "am": "ከፍተኛ",
     "ar": "عالية",
-    "fr": "Élevée"
+    "fr": "Élevée",
+    "zh-CN": "高",
+    "es": "Alta",
+    "de": "Hoch",
+    "ru": "Высокий",
+    "pt": "Alta",
+    "tr": "Yüksek",
+    "hi": "उच्च",
+    "ja": "高"
   },
   "Urgent": {
     "am": "አስቸኳይ",
     "ar": "عاجلة",
-    "fr": "Urgente"
+    "fr": "Urgente",
+    "zh-CN": "紧急",
+    "es": "Urgente",
+    "de": "Dringend",
+    "ru": "Срочный",
+    "pt": "Urgente",
+    "tr": "Acil",
+    "hi": "अत्यावश्यक",
+    "ja": "緊急"
   },
   "Maintenance": {
     "am": "ጥገና",
     "ar": "الصيانة",
-    "fr": "Maintenance"
+    "fr": "Maintenance",
+    "zh-CN": "维修",
+    "es": "Mantenimiento",
+    "de": "Wartung",
+    "ru": "Ремонт",
+    "pt": "Manutenção",
+    "tr": "Bakım",
+    "hi": "रखरखाव",
+    "ja": "メンテナンス"
   },
   "Maintenance & Repairs": {
     "am": "ጥገና",
     "ar": "الصيانة والإصلاح",
-    "fr": "Maintenance et réparations"
+    "fr": "Maintenance et réparations",
+    "zh-CN": "维护与维修",
+    "es": "Mantenimiento y reparaciones",
+    "de": "Wartung und Reparaturen",
+    "ru": "Обслуживание и ремонт",
+    "pt": "Manutenção e reparos",
+    "tr": "Bakım ve onarım",
+    "hi": "रखरखाव और मरम्मत",
+    "ja": "メンテナンス・修理"
   },
   "Plumbing, electrical & repairs": {
     "am": "የውሃ፣ ኤሌክትሪክና ጥገና",
     "ar": "السباكة والكهرباء والإصلاحات",
-    "fr": "Plomberie, électricité et réparations"
+    "fr": "Plomberie, électricité et réparations",
+    "zh-CN": "管道、电气及维修",
+    "es": "Fontanería, electricidad y reparaciones",
+    "de": "Sanitär, Elektrik und Reparaturen",
+    "ru": "Сантехника, электрика и ремонт",
+    "pt": "Encanamento, eletricidade e reparos",
+    "tr": "Tesisat, elektrik ve tamir",
+    "hi": "प्लंबिंग, बिजली और मरम्मत",
+    "ja": "水道・電気・修理"
   },
   "Housekeeping": {
     "am": "ጽዳት",
     "ar": "التنظيف",
-    "fr": "Ménage"
+    "fr": "Ménage",
+    "zh-CN": "客房清洁",
+    "es": "Limpieza",
+    "de": "Zimmerreinigung",
+    "ru": "Уборка",
+    "pt": "Limpeza",
+    "tr": "Temizlik",
+    "hi": "हाउसकीपिंग",
+    "ja": "ハウスキーピング"
   },
   "Housekeeping & Supplies": {
     "am": "ጽዳትና እቃዎች",
     "ar": "التنظيف والمستلزمات",
-    "fr": "Ménage et fournitures"
+    "fr": "Ménage et fournitures",
+    "zh-CN": "客房清洁与用品",
+    "es": "Limpieza y suministros",
+    "de": "Reinigung und Ausstattung",
+    "ru": "Уборка и принадлежности",
+    "pt": "Limpeza e suprimentos",
+    "tr": "Temizlik ve malzemeler",
+    "hi": "हाउसकीपिंग और सामग्री",
+    "ja": "清掃・備品"
   },
   "Cleaning, towels & supplies": {
     "am": "ጽዳት፣ ፎጣና እቃዎች",
     "ar": "التنظيف والمناشف والمستلزمات",
-    "fr": "Nettoyage, serviettes et fournitures"
+    "fr": "Nettoyage, serviettes et fournitures",
+    "zh-CN": "清洁、毛巾及用品",
+    "es": "Limpieza, toallas y suministros",
+    "de": "Reinigung, Handtücher und Ausstattung",
+    "ru": "Уборка, полотенца и принадлежности",
+    "pt": "Limpeza, toalhas e suprimentos",
+    "tr": "Temizlik, havlu ve malzemeler",
+    "hi": "सफाई, तौलिए और सामग्री",
+    "ja": "清掃・タオル・備品"
   },
   "Laundry": {
     "am": "ልብስ ማጠብ",
     "ar": "غسيل الملابس",
-    "fr": "Blanchisserie"
+    "fr": "Blanchisserie",
+    "zh-CN": "洗衣",
+    "es": "Lavandería",
+    "de": "Wäscheservice",
+    "ru": "Прачечная",
+    "pt": "Lavanderia",
+    "tr": "Çamaşırhane",
+    "hi": "कपड़े धुलाई",
+    "ja": "ランドリー"
   },
   "Laundry & Ironing": {
     "am": "ልብስ ማጠብና መተኮስ",
     "ar": "الغسيل والكي",
-    "fr": "Blanchisserie et repassage"
+    "fr": "Blanchisserie et repassage",
+    "zh-CN": "洗衣与熨烫",
+    "es": "Lavandería y planchado",
+    "de": "Wäsche und Bügeln",
+    "ru": "Стирка и глажка",
+    "pt": "Lavanderia e passagem",
+    "tr": "Çamaşır ve ütü",
+    "hi": "धुलाई और इस्त्री",
+    "ja": "洗濯・アイロン"
   },
   "Wash, fold & ironing": {
     "am": "ማጠብ፣ ማጠፍና መተኮስ",
     "ar": "الغسيل والطي والكي",
-    "fr": "Lavage, pliage et repassage"
+    "fr": "Lavage, pliage et repassage",
+    "zh-CN": "洗涤、折叠及熨烫",
+    "es": "Lavado, doblado y planchado",
+    "de": "Waschen, Falten und Bügeln",
+    "ru": "Стирка, складывание и глажка",
+    "pt": "Lavar, dobrar e passar",
+    "tr": "Yıkama, katlama ve ütü",
+    "hi": "धुलाई, तह और इस्त्री",
+    "ja": "洗濯・たたみ・アイロン"
   },
   "Shop & Delivery": {
     "am": "ግዢና ማድረስ",
     "ar": "التسوق والتوصيل",
-    "fr": "Courses et livraison"
+    "fr": "Courses et livraison",
+    "zh-CN": "购物与配送",
+    "es": "Compras y entrega",
+    "de": "Einkauf und Lieferung",
+    "ru": "Покупки и доставка",
+    "pt": "Compras e entrega",
+    "tr": "Alışveriş ve teslimat",
+    "hi": "खरीदारी और डिलीवरी",
+    "ja": "買い物・配達"
   },
   "Shop & Local Delivery": {
     "am": "ግዢና ማድረስ",
     "ar": "التسوق والتوصيل المحلي",
-    "fr": "Courses et livraison locale"
+    "fr": "Courses et livraison locale",
+    "zh-CN": "购物与本地配送",
+    "es": "Compras y entrega local",
+    "de": "Einkauf und lokale Lieferung",
+    "ru": "Покупки и местная доставка",
+    "pt": "Compras e entrega local",
+    "tr": "Alışveriş ve yerel teslimat",
+    "hi": "खरीदारी और स्थानीय डिलीवरी",
+    "ja": "買い物・近隣配達"
   },
   "Food, drinks & daily essentials": {
     "am": "ምግብ፣ መጠጥና የዕለት ግብዓቶች",
     "ar": "الطعام والشراب والاحتياجات اليومية",
-    "fr": "Repas, boissons et produits essentiels"
+    "fr": "Repas, boissons et produits essentiels",
+    "zh-CN": "食品、饮料及日用品",
+    "es": "Comida, bebidas y artículos diarios",
+    "de": "Lebensmittel, Getränke und täglicher Bedarf",
+    "ru": "Еда, напитки и повседневные товары",
+    "pt": "Alimentos, bebidas e itens diários",
+    "tr": "Yiyecek, içecek ve günlük ihtiyaçlar",
+    "hi": "खाना, पेय और रोज़मर्रा की ज़रूरतें",
+    "ja": "食品・飲料・日用品"
   },
   "Comfort": {
     "am": "ምቾት",
     "ar": "الراحة",
-    "fr": "Confort"
+    "fr": "Confort",
+    "zh-CN": "舒适用品",
+    "es": "Comodidad",
+    "de": "Komfort",
+    "ru": "Комфорт",
+    "pt": "Conforto",
+    "tr": "Konfor",
+    "hi": "आराम",
+    "ja": "快適さ"
   },
   "Comfort & Essentials": {
     "am": "ምቾትና አስፈላጊ እቃዎች",
     "ar": "الراحة والاحتياجات الأساسية",
-    "fr": "Confort et essentiels"
+    "fr": "Confort et essentiels",
+    "zh-CN": "舒适与必需品",
+    "es": "Comodidad y artículos esenciales",
+    "de": "Komfort und Ausstattung",
+    "ru": "Комфорт и предметы первой необходимости",
+    "pt": "Conforto e itens essenciais",
+    "tr": "Konfor ve temel ihtiyaçlar",
+    "hi": "आराम और ज़रूरी सामान",
+    "ja": "快適・必需品"
   },
   "Pillows, blankets & essentials": {
     "am": "ትራስ፣ ብርድ ልብስና እቃዎች",
     "ar": "الوسائد والبطانيات والمستلزمات",
-    "fr": "Oreillers, couvertures et essentiels"
+    "fr": "Oreillers, couvertures et essentiels",
+    "zh-CN": "枕头、毛毯及必需品",
+    "es": "Almohadas, mantas y artículos esenciales",
+    "de": "Kissen, Decken und Ausstattung",
+    "ru": "Подушки, одеяла и необходимые вещи",
+    "pt": "Travesseiros, cobertores e itens essenciais",
+    "tr": "Yastık, battaniye ve temel ihtiyaçlar",
+    "hi": "तकिए, कंबल और ज़रूरी सामान",
+    "ja": "枕・毛布・必需品"
   },
   "Wi-Fi & Tech": {
     "am": "Wi-Fi እና ቴክኖሎጂ",
     "ar": "الواي فاي والتقنية",
-    "fr": "Wi-Fi et technologie"
+    "fr": "Wi-Fi et technologie",
+    "zh-CN": "无线网络与技术",
+    "es": "Wi-Fi y tecnología",
+    "de": "WLAN und Technik",
+    "ru": "Wi-Fi и техника",
+    "pt": "Wi-Fi e tecnologia",
+    "tr": "Wi-Fi ve teknoloji",
+    "hi": "वाई-फ़ाई और तकनीक",
+    "ja": "Wi-Fi・機器"
   },
   "Internet, TV & device help": {
     "am": "ኢንተርኔት፣ TV እና መሣሪያ እርዳታ",
     "ar": "مساعدة في الإنترنت والتلفاز والأجهزة",
-    "fr": "Internet, TV et appareils"
+    "fr": "Internet, TV et appareils",
+    "zh-CN": "网络、电视及设备帮助",
+    "es": "Ayuda con internet, TV y dispositivos",
+    "de": "Hilfe bei Internet, TV und Geräten",
+    "ru": "Помощь с интернетом, ТВ и устройствами",
+    "pt": "Ajuda com internet, TV e dispositivos",
+    "tr": "İnternet, TV ve cihaz desteği",
+    "hi": "इंटरनेट, टीवी और उपकरण सहायता",
+    "ja": "インターネット・テレビ・機器サポート"
   },
   "Front Desk Services": {
     "am": "የሪሴፕሽን አገልግሎቶች",
     "ar": "خدمات الاستقبال",
-    "fr": "Services de réception"
+    "fr": "Services de réception",
+    "zh-CN": "前台服务",
+    "es": "Servicios de recepción",
+    "de": "Rezeptionsservice",
+    "ru": "Услуги ресепшена",
+    "pt": "Serviços de recepção",
+    "tr": "Resepsiyon hizmetleri",
+    "hi": "रिसेप्शन सेवाएँ",
+    "ja": "フロントサービス"
   },
   "Checkout, luggage & transport": {
     "am": "መውጫ፣ ሻንጣና መጓጓዣ",
     "ar": "المغادرة والأمتعة والنقل",
-    "fr": "Départ, bagages et transport"
+    "fr": "Départ, bagages et transport",
+    "zh-CN": "退房、行李及交通",
+    "es": "Salida, equipaje y transporte",
+    "de": "Check-out, Gepäck und Transport",
+    "ru": "Выезд, багаж и транспорт",
+    "pt": "Check-out, bagagem e transporte",
+    "tr": "Çıkış, bagaj ve ulaşım",
+    "hi": "चेक-आउट, सामान और परिवहन",
+    "ja": "チェックアウト・荷物・交通"
   },
   "Other Requests": {
     "am": "ሌሎች ጥያቄዎች",
     "ar": "طلبات أخرى",
-    "fr": "Autres demandes"
+    "fr": "Autres demandes",
+    "zh-CN": "其他请求",
+    "es": "Otras solicitudes",
+    "de": "Weitere Anfragen",
+    "ru": "Другие запросы",
+    "pt": "Outras solicitações",
+    "tr": "Diğer talepler",
+    "hi": "अन्य अनुरोध",
+    "ja": "その他のリクエスト"
   },
   "Invoices & special assistance": {
     "am": "ደረሰኝና ልዩ እርዳታ",
     "ar": "الفواتير والمساعدة الخاصة",
-    "fr": "Factures et assistance spéciale"
+    "fr": "Factures et assistance spéciale",
+    "zh-CN": "发票及特殊协助",
+    "es": "Facturas y asistencia especial",
+    "de": "Rechnungen und besondere Hilfe",
+    "ru": "Счета и особая помощь",
+    "pt": "Faturas e assistência especial",
+    "tr": "Fatura ve özel yardım",
+    "hi": "बीजक और विशेष सहायता",
+    "ja": "請求書・特別なサポート"
   },
   "Fresh towels": {
     "am": "ንጹህ ፎጣዎች",
     "ar": "مناشف نظيفة",
-    "fr": "Serviettes propres"
+    "fr": "Serviettes propres",
+    "zh-CN": "干净毛巾",
+    "es": "Toallas limpias",
+    "de": "Frische Handtücher",
+    "ru": "Свежие полотенца",
+    "pt": "Toalhas limpas",
+    "tr": "Temiz havlular",
+    "hi": "साफ़ तौलिए",
+    "ja": "新しいタオル"
   },
   "Apartment cleaning": {
     "am": "የአፓርታማ ጽዳት",
     "ar": "تنظيف الشقة",
-    "fr": "Ménage de l’appartement"
+    "fr": "Ménage de l’appartement",
+    "zh-CN": "公寓清洁",
+    "es": "Limpieza del apartamento",
+    "de": "Wohnungsreinigung",
+    "ru": "Уборка квартиры",
+    "pt": "Limpeza do apartamento",
+    "tr": "Daire temizliği",
+    "hi": "अपार्टमेंट की सफाई",
+    "ja": "アパートメントの清掃"
   },
   "Fresh bed linen": {
     "am": "ንጹህ የአልጋ ልብስ",
     "ar": "أغطية سرير نظيفة",
-    "fr": "Linge de lit propre"
+    "fr": "Linge de lit propre",
+    "zh-CN": "干净床单",
+    "es": "Ropa de cama limpia",
+    "de": "Frische Bettwäsche",
+    "ru": "Свежее постельное бельё",
+    "pt": "Roupa de cama limpa",
+    "tr": "Temiz nevresim",
+    "hi": "साफ़ बिस्तर की चादरें",
+    "ja": "新しい寝具リネン"
   },
   "Toiletries": {
     "am": "የመታጠቢያ እቃዎች",
     "ar": "مستلزمات النظافة",
-    "fr": "Articles de toilette"
+    "fr": "Articles de toilette",
+    "zh-CN": "洗漱用品",
+    "es": "Artículos de aseo",
+    "de": "Pflegeartikel",
+    "ru": "Туалетные принадлежности",
+    "pt": "Artigos de higiene",
+    "tr": "Tuvalet malzemeleri",
+    "hi": "प्रसाधन सामग्री",
+    "ja": "アメニティ"
   },
   "Laundry pickup": {
     "am": "ልብስ ለማጠብ መውሰድ",
     "ar": "استلام الغسيل",
-    "fr": "Collecte du linge"
+    "fr": "Collecte du linge",
+    "zh-CN": "收取洗衣物",
+    "es": "Recogida de ropa",
+    "de": "Wäscheabholung",
+    "ru": "Забор белья",
+    "pt": "Coleta de roupas",
+    "tr": "Çamaşır teslim alma",
+    "hi": "कपड़े लेने की सेवा",
+    "ja": "洗濯物の回収"
   },
   "Ironing": {
     "am": "ልብስ መተኮስ",
     "ar": "الكي",
-    "fr": "Repassage"
+    "fr": "Repassage",
+    "zh-CN": "熨烫",
+    "es": "Planchado",
+    "de": "Bügeln",
+    "ru": "Глажка",
+    "pt": "Passadoria",
+    "tr": "Ütü",
+    "hi": "इस्त्री",
+    "ja": "アイロン"
   },
   "Extra bedding": {
     "am": "ተጨማሪ የአልጋ እቃዎች",
     "ar": "أغطية سرير إضافية",
-    "fr": "Literie supplémentaire"
+    "fr": "Literie supplémentaire",
+    "zh-CN": "额外寝具",
+    "es": "Ropa de cama adicional",
+    "de": "Zusätzliche Bettwäsche",
+    "ru": "Дополнительное бельё",
+    "pt": "Roupa de cama extra",
+    "tr": "Ek yatak takımı",
+    "hi": "अतिरिक्त बिस्तर सामग्री",
+    "ja": "追加寝具"
   },
   "Extra pillows": {
     "am": "ተጨማሪ ትራሶች",
     "ar": "وسائد إضافية",
-    "fr": "Oreillers supplémentaires"
+    "fr": "Oreillers supplémentaires",
+    "zh-CN": "额外枕头",
+    "es": "Almohadas adicionales",
+    "de": "Zusätzliche Kissen",
+    "ru": "Дополнительные подушки",
+    "pt": "Travesseiros extras",
+    "tr": "Ek yastıklar",
+    "hi": "अतिरिक्त तकिए",
+    "ja": "追加の枕"
   },
   "Extra blankets": {
     "am": "ተጨማሪ ብርድ ልብስ",
     "ar": "بطانيات إضافية",
-    "fr": "Couvertures supplémentaires"
+    "fr": "Couvertures supplémentaires",
+    "zh-CN": "额外毛毯",
+    "es": "Mantas adicionales",
+    "de": "Zusätzliche Decken",
+    "ru": "Дополнительные одеяла",
+    "pt": "Cobertores extras",
+    "tr": "Ek battaniyeler",
+    "hi": "अतिरिक्त कंबल",
+    "ja": "追加の毛布"
   },
   "Wi-Fi help": {
     "am": "የWi-Fi እርዳታ",
     "ar": "مساعدة الواي فاي",
-    "fr": "Aide Wi-Fi"
+    "fr": "Aide Wi-Fi",
+    "zh-CN": "无线网络帮助",
+    "es": "Ayuda con Wi-Fi",
+    "de": "WLAN-Hilfe",
+    "ru": "Помощь с Wi-Fi",
+    "pt": "Ajuda com Wi-Fi",
+    "tr": "Wi-Fi desteği",
+    "hi": "वाई-फ़ाई सहायता",
+    "ja": "Wi-Fiサポート"
   },
   "Wi-Fi connection problem": {
     "am": "የWi-Fi ግንኙነት ችግር",
     "ar": "مشكلة اتصال الواي فاي",
-    "fr": "Problème de connexion Wi-Fi"
+    "fr": "Problème de connexion Wi-Fi",
+    "zh-CN": "无线网络连接问题",
+    "es": "Problema de conexión Wi-Fi",
+    "de": "WLAN-Verbindungsproblem",
+    "ru": "Проблема подключения Wi-Fi",
+    "pt": "Problema de conexão Wi-Fi",
+    "tr": "Wi-Fi bağlantı sorunu",
+    "hi": "वाई-फ़ाई कनेक्शन समस्या",
+    "ja": "Wi-Fi接続の問題"
   },
   "TV or remote help": {
     "am": "የTV ወይም ሪሞት እርዳታ",
     "ar": "مساعدة التلفاز أو جهاز التحكم",
-    "fr": "Aide TV ou télécommande"
+    "fr": "Aide TV ou télécommande",
+    "zh-CN": "电视或遥控器帮助",
+    "es": "Ayuda con TV o mando",
+    "de": "Hilfe bei TV oder Fernbedienung",
+    "ru": "Помощь с ТВ или пультом",
+    "pt": "Ajuda com TV ou controle",
+    "tr": "TV veya kumanda desteği",
+    "hi": "टीवी या रिमोट सहायता",
+    "ja": "テレビ・リモコンのサポート"
   },
   "Report a repair": {
     "am": "የጥገና ጥያቄ",
     "ar": "الإبلاغ عن إصلاح",
-    "fr": "Signaler une réparation"
+    "fr": "Signaler une réparation",
+    "zh-CN": "报修",
+    "es": "Informar de una avería",
+    "de": "Reparatur melden",
+    "ru": "Сообщить о поломке",
+    "pt": "Relatar um reparo",
+    "tr": "Arıza bildir",
+    "hi": "मरम्मत का अनुरोध",
+    "ja": "修理を依頼"
   },
   "Plumbing issue": {
     "am": "የቧንቧ ችግር",
     "ar": "مشكلة سباكة",
-    "fr": "Problème de plomberie"
+    "fr": "Problème de plomberie",
+    "zh-CN": "管道问题",
+    "es": "Problema de fontanería",
+    "de": "Sanitärproblem",
+    "ru": "Проблема с сантехникой",
+    "pt": "Problema de encanamento",
+    "tr": "Tesisat sorunu",
+    "hi": "प्लंबिंग समस्या",
+    "ja": "水道の問題"
   },
   "No hot water": {
     "am": "ሙቅ ውሃ የለም",
     "ar": "لا يوجد ماء ساخن",
-    "fr": "Pas d’eau chaude"
+    "fr": "Pas d’eau chaude",
+    "zh-CN": "没有热水",
+    "es": "Sin agua caliente",
+    "de": "Kein Warmwasser",
+    "ru": "Нет горячей воды",
+    "pt": "Sem água quente",
+    "tr": "Sıcak su yok",
+    "hi": "गर्म पानी नहीं है",
+    "ja": "お湯が出ない"
   },
   "Electrical issue": {
     "am": "የኤሌክትሪክ ችግር",
     "ar": "مشكلة كهربائية",
-    "fr": "Problème électrique"
+    "fr": "Problème électrique",
+    "zh-CN": "电气问题",
+    "es": "Problema eléctrico",
+    "de": "Elektrikproblem",
+    "ru": "Проблема с электричеством",
+    "pt": "Problema elétrico",
+    "tr": "Elektrik sorunu",
+    "hi": "बिजली की समस्या",
+    "ja": "電気の問題"
   },
   "Late checkout request": {
     "am": "የዘገየ መውጫ ጥያቄ",
     "ar": "طلب مغادرة متأخرة",
-    "fr": "Demande de départ tardif"
+    "fr": "Demande de départ tardif",
+    "zh-CN": "延迟退房请求",
+    "es": "Solicitud de salida tardía",
+    "de": "Anfrage für späten Check-out",
+    "ru": "Запрос на поздний выезд",
+    "pt": "Solicitação de check-out tardio",
+    "tr": "Geç çıkış talebi",
+    "hi": "देर से चेक-आउट का अनुरोध",
+    "ja": "レイトチェックアウトの依頼"
   },
   "Luggage storage enquiry": {
     "am": "ሻንጣ ማስቀመጫ ጥያቄ",
     "ar": "استفسار عن تخزين الأمتعة",
-    "fr": "Consigne à bagages"
+    "fr": "Consigne à bagages",
+    "zh-CN": "行李寄存咨询",
+    "es": "Consulta sobre consigna",
+    "de": "Anfrage zur Gepäckaufbewahrung",
+    "ru": "Запрос о хранении багажа",
+    "pt": "Consulta sobre guarda de bagagem",
+    "tr": "Bagaj saklama sorgusu",
+    "hi": "सामान रखने की पूछताछ",
+    "ja": "荷物預かりの問い合わせ"
   },
   "Airport transport enquiry": {
     "am": "የአየር ማረፊያ መጓጓዣ ጥያቄ",
     "ar": "استفسار عن النقل إلى المطار",
-    "fr": "Transport vers l’aéroport"
+    "fr": "Transport vers l’aéroport",
+    "zh-CN": "机场交通咨询",
+    "es": "Consulta de transporte al aeropuerto",
+    "de": "Anfrage zum Flughafentransfer",
+    "ru": "Запрос о трансфере в аэропорт",
+    "pt": "Consulta de transporte ao aeroporto",
+    "tr": "Havalimanı ulaşımı sorgusu",
+    "hi": "हवाई अड्डे के परिवहन की पूछताछ",
+    "ja": "空港送迎の問い合わせ"
   },
   "Drinking water": {
     "am": "የመጠጥ ውሃ",
     "ar": "مياه الشرب",
-    "fr": "Eau potable"
+    "fr": "Eau potable",
+    "zh-CN": "饮用水",
+    "es": "Agua potable",
+    "de": "Trinkwasser",
+    "ru": "Питьевая вода",
+    "pt": "Água potável",
+    "tr": "İçme suyu",
+    "hi": "पीने का पानी",
+    "ja": "飲料水"
   },
   "Coffee or tea": {
     "am": "ቡና ወይም ሻይ",
     "ar": "قهوة أو شاي",
-    "fr": "Café ou thé"
+    "fr": "Café ou thé",
+    "zh-CN": "咖啡或茶",
+    "es": "Café o té",
+    "de": "Kaffee oder Tee",
+    "ru": "Кофе или чай",
+    "pt": "Café ou chá",
+    "tr": "Kahve veya çay",
+    "hi": "कॉफ़ी या चाय",
+    "ja": "コーヒーまたは紅茶"
   },
   "Invoice request": {
     "am": "ደረሰኝ ጥያቄ",
     "ar": "طلب فاتورة",
-    "fr": "Demande de facture"
+    "fr": "Demande de facture",
+    "zh-CN": "发票请求",
+    "es": "Solicitud de factura",
+    "de": "Rechnungsanfrage",
+    "ru": "Запрос счёта",
+    "pt": "Solicitação de fatura",
+    "tr": "Fatura talebi",
+    "hi": "बीजक का अनुरोध",
+    "ja": "請求書の依頼"
   },
   "Special assistance": {
     "am": "ልዩ እርዳታ",
     "ar": "مساعدة خاصة",
-    "fr": "Assistance spéciale"
+    "fr": "Assistance spéciale",
+    "zh-CN": "特殊协助",
+    "es": "Asistencia especial",
+    "de": "Besondere Hilfe",
+    "ru": "Особая помощь",
+    "pt": "Assistência especial",
+    "tr": "Özel yardım",
+    "hi": "विशेष सहायता",
+    "ja": "特別なサポート"
   },
   "Around the neighborhood": {
     "am": "በአካባቢው",
     "ar": "في الحي",
-    "fr": "À proximité"
+    "fr": "À proximité",
+    "zh-CN": "周边地区",
+    "es": "Por el barrio",
+    "de": "In der Umgebung",
+    "ru": "В окрестностях",
+    "pt": "Pela vizinhança",
+    "tr": "Çevrede",
+    "hi": "आस-पास",
+    "ja": "周辺エリア"
   },
   "Local shops, food & transport": {
     "am": "ሱቆች፣ ምግብና መጓጓዣ",
     "ar": "متاجر وطعام ونقل",
-    "fr": "Commerces, repas et transport"
+    "fr": "Commerces, repas et transport",
+    "zh-CN": "当地商店、餐饮与交通",
+    "es": "Comercios, comida y transporte locales",
+    "de": "Lokale Geschäfte, Essen und Transport",
+    "ru": "Местные магазины, еда и транспорт",
+    "pt": "Lojas, comida e transporte locais",
+    "tr": "Yerel mağazalar, yemek ve ulaşım",
+    "hi": "स्थानीय दुकानें, खाना और परिवहन",
+    "ja": "近隣のお店・食事・交通"
   },
   "Find useful local businesses and transport contacts when available.": {
     "am": "የአካባቢ ንግዶችና መጓጓዣ አድራሻዎችን ያግኙ።",
     "ar": "اعثر على جهات اتصال للأعمال المحلية والنقل عند توفرها.",
-    "fr": "Trouvez des commerces et contacts de transport lorsqu’ils sont disponibles."
+    "fr": "Trouvez des commerces et contacts de transport lorsqu’ils sont disponibles.",
+    "zh-CN": "查找可用的本地商家与交通联系方式。",
+    "es": "Encuentra comercios locales y contactos de transporte cuando estén disponibles.",
+    "de": "Finden Sie verfügbare lokale Geschäfte und Transportkontakte.",
+    "ru": "Найдите местные организации и транспортные контакты, если они доступны.",
+    "pt": "Encontre negócios locais e contatos de transporte quando disponíveis.",
+    "tr": "Varsa yerel işletmeleri ve ulaşım iletişim bilgilerini bulun.",
+    "hi": "उपलब्ध स्थानीय व्यवसायों और परिवहन के संपर्क खोजें।",
+    "ja": "利用可能な近隣のお店や交通機関の連絡先を確認できます。"
   },
   "Stay guide": {
     "am": "የቆይታ መመሪያ",
     "ar": "دليل الإقامة",
-    "fr": "Guide du séjour"
+    "fr": "Guide du séjour",
+    "zh-CN": "入住指南",
+    "es": "Guía de estancia",
+    "de": "Aufenthaltsleitfaden",
+    "ru": "Памятка гостя",
+    "pt": "Guia da estadia",
+    "tr": "Konaklama rehberi",
+    "hi": "ठहरने की मार्गदर्शिका",
+    "ja": "ご滞在ガイド"
   },
   "House rules & service fees": {
     "am": "የቤት ደንቦችና የአገልግሎት ክፍያዎች",
     "ar": "قواعد الإقامة ورسوم الخدمات",
-    "fr": "Règlement et tarifs"
+    "fr": "Règlement et tarifs",
+    "zh-CN": "住宿规则与服务费用",
+    "es": "Normas de la casa y tarifas",
+    "de": "Hausregeln und Servicegebühren",
+    "ru": "Правила проживания и стоимость услуг",
+    "pt": "Regras da casa e taxas",
+    "tr": "Ev kuralları ve hizmet ücretleri",
+    "hi": "घर के नियम और सेवा शुल्क",
+    "ja": "ハウスルール・サービス料金"
   },
   "Check-in & checkout, included services, extra charges and safety.": {
     "am": "መግቢያና መውጫ፣ የተካተቱ አገልግሎቶች፣ ተጨማሪ ክፍያና ደህንነት።",
     "ar": "الوصول والمغادرة والخدمات المشمولة والرسوم الإضافية والسلامة.",
-    "fr": "Arrivée, départ, services inclus, frais supplémentaires et sécurité."
+    "fr": "Arrivée, départ, services inclus, frais supplémentaires et sécurité.",
+    "zh-CN": "入住与退房、包含的服务、额外费用及安全。",
+    "es": "Entrada y salida, servicios incluidos, cargos extra y seguridad.",
+    "de": "Check-in und Check-out, enthaltene Leistungen, Zusatzkosten und Sicherheit.",
+    "ru": "Заезд и выезд, включённые услуги, дополнительные сборы и безопасность.",
+    "pt": "Check-in e check-out, serviços incluídos, cobranças extras e segurança.",
+    "tr": "Giriş ve çıkış, dahil hizmetler, ek ücretler ve güvenlik.",
+    "hi": "चेक-इन और चेक-आउट, शामिल सेवाएँ, अतिरिक्त शुल्क और सुरक्षा।",
+    "ja": "チェックイン・チェックアウト、含まれるサービス、追加料金・安全について。"
   },
   "Read the stay guide": {
     "am": "የቆይታ መመሪያ ያንብቡ",
     "ar": "اقرأ دليل الإقامة",
-    "fr": "Lire le guide"
+    "fr": "Lire le guide",
+    "zh-CN": "阅读入住指南",
+    "es": "Leer la guía de estancia",
+    "de": "Aufenthaltsleitfaden lesen",
+    "ru": "Читать памятку гостя",
+    "pt": "Ler o guia da estadia",
+    "tr": "Konaklama rehberini oku",
+    "hi": "ठहरने की मार्गदर्शिका पढ़ें",
+    "ja": "ご滞在ガイドを読む"
   },
   "Service information & fees": {
     "am": "የአገልግሎት መረጃና ክፍያዎች",
     "ar": "معلومات الخدمة والرسوم",
-    "fr": "Informations et tarifs"
+    "fr": "Informations et tarifs",
+    "zh-CN": "服务信息与费用",
+    "es": "Información y tarifas de servicios",
+    "de": "Serviceinformationen und Gebühren",
+    "ru": "Информация об услугах и тарифы",
+    "pt": "Informações e taxas dos serviços",
+    "tr": "Hizmet bilgileri ve ücretler",
+    "hi": "सेवा की जानकारी और शुल्क",
+    "ja": "サービス案内・料金"
   },
   "Please contact reception to confirm availability and any applicable charges before ordering.": {
     "am": "ከማዘዝዎ በፊት አገልግሎቱና ክፍያውን ከሪሴፕሽን ያረጋግጡ።",
     "ar": "يرجى تأكيد التوفر وأي رسوم مطبقة مع الاستقبال قبل الطلب.",
-    "fr": "Veuillez confirmer la disponibilité et les frais éventuels auprès de la réception avant de commander."
+    "fr": "Veuillez confirmer la disponibilité et les frais éventuels auprès de la réception avant de commander.",
+    "zh-CN": "请在订购前联系前台确认服务可用性及适用费用。",
+    "es": "Consulta con recepción la disponibilidad y los cargos aplicables antes de solicitar.",
+    "de": "Bitte bestätigen Sie Verfügbarkeit und mögliche Gebühren vor der Bestellung mit der Rezeption.",
+    "ru": "Перед заказом уточните у ресепшена наличие услуги и возможные сборы.",
+    "pt": "Confirme com a recepção a disponibilidade e as cobranças aplicáveis antes de solicitar.",
+    "tr": "Sipariş vermeden önce uygunluğu ve geçerli ücretleri resepsiyona danışın.",
+    "hi": "ऑर्डर करने से पहले उपलब्धता और लागू शुल्क की पुष्टि रिसेप्शन से करें।",
+    "ja": "ご依頼前に、利用可否と適用される料金をフロントにご確認ください。"
   },
   "Visit our website": {
     "am": "ድረ ገጻችንን ይጎብኙ",
     "ar": "زر موقعنا",
-    "fr": "Visiter notre site"
+    "fr": "Visiter notre site",
+    "zh-CN": "访问我们的网站",
+    "es": "Visitar nuestro sitio web",
+    "de": "Unsere Website besuchen",
+    "ru": "Посетить наш сайт",
+    "pt": "Visitar nosso site",
+    "tr": "Web sitemizi ziyaret et",
+    "hi": "हमारी वेबसाइट देखें",
+    "ja": "ウェブサイトを見る"
   },
   "Some custom content and messages may appear in their original language.": {
     "am": "አንዳንድ ይዘቶችና መልዕክቶች በመጀመሪያ ቋንቋቸው ሊታዩ ይችላሉ።",
     "ar": "قد يظهر بعض المحتوى المخصص والرسائل بلغتها الأصلية.",
-    "fr": "Certains contenus personnalisés et messages peuvent rester dans leur langue originale."
+    "fr": "Certains contenus personnalisés et messages peuvent rester dans leur langue originale.",
+    "zh-CN": "部分自定义内容和消息可能以原语言显示。",
+    "es": "Algunos contenidos personalizados y mensajes pueden aparecer en el idioma original.",
+    "de": "Einige benutzerdefinierte Inhalte und Nachrichten erscheinen möglicherweise in der Originalsprache.",
+    "ru": "Некоторый пользовательский контент и сообщения могут отображаться на исходном языке.",
+    "pt": "Alguns conteúdos personalizados e mensagens podem aparecer no idioma original.",
+    "tr": "Bazı özel içerikler ve mesajlar özgün dilinde görünebilir.",
+    "hi": "कुछ कस्टम सामग्री और संदेश मूल भाषा में दिख सकते हैं।",
+    "ja": "一部のカスタム内容やメッセージは原文で表示される場合があります。"
   },
   "Close guide": {
     "am": "መመሪያውን ይዝጉ",
     "ar": "إغلاق الدليل",
-    "fr": "Fermer le guide"
+    "fr": "Fermer le guide",
+    "zh-CN": "关闭指南",
+    "es": "Cerrar guía",
+    "de": "Leitfaden schließen",
+    "ru": "Закрыть памятку",
+    "pt": "Fechar guia",
+    "tr": "Rehberi kapat",
+    "hi": "मार्गदर्शिका बंद करें",
+    "ja": "ガイドを閉じる"
   },
   "Close modal": {
     "am": "ይዝጉ",
     "ar": "إغلاق",
-    "fr": "Fermer"
+    "fr": "Fermer",
+    "zh-CN": "关闭窗口",
+    "es": "Cerrar ventana",
+    "de": "Fenster schließen",
+    "ru": "Закрыть окно",
+    "pt": "Fechar janela",
+    "tr": "Pencereyi kapat",
+    "hi": "विंडो बंद करें",
+    "ja": "ウィンドウを閉じる"
   },
   "Dismiss": {
     "am": "ይዝጉ",
     "ar": "إغلاق",
-    "fr": "Fermer"
+    "fr": "Fermer",
+    "zh-CN": "关闭",
+    "es": "Descartar",
+    "de": "Schließen",
+    "ru": "Закрыть",
+    "pt": "Dispensar",
+    "tr": "Kapat",
+    "hi": "खारिज करें",
+    "ja": "閉じる"
   },
   "total": {
     "am": "ጠቅላላ",
     "ar": "إجمالي",
-    "fr": "au total"
+    "fr": "au total",
+    "zh-CN": "总计",
+    "es": "total",
+    "de": "gesamt",
+    "ru": "всего",
+    "pt": "total",
+    "tr": "toplam",
+    "hi": "कुल",
+    "ja": "合計"
   },
   "How do I request a service?": {
     "am": "አገልግሎት እንዴት እጠይቃለሁ?",
     "ar": "كيف أطلب خدمة؟",
-    "fr": "Comment demander un service ?"
+    "fr": "Comment demander un service ?",
+    "zh-CN": "如何申请服务？",
+    "es": "¿Cómo solicito un servicio?",
+    "de": "Wie fordere ich einen Service an?",
+    "ru": "Как запросить услугу?",
+    "pt": "Como solicito um serviço?",
+    "tr": "Nasıl hizmet talep edebilirim?",
+    "hi": "मैं सेवा का अनुरोध कैसे करूँ?",
+    "ja": "サービスはどう依頼しますか？"
   },
   "How can I contact the front desk?": {
     "am": "ሪሴፕሽንን እንዴት አነጋግራለሁ?",
     "ar": "كيف أتواصل مع الاستقبال؟",
-    "fr": "Comment contacter la réception ?"
+    "fr": "Comment contacter la réception ?",
+    "zh-CN": "如何联系前台？",
+    "es": "¿Cómo contacto con recepción?",
+    "de": "Wie erreiche ich die Rezeption?",
+    "ru": "Как связаться с ресепшеном?",
+    "pt": "Como entro em contato com a recepção?",
+    "tr": "Resepsiyonla nasıl iletişime geçebilirim?",
+    "hi": "मैं रिसेप्शन से कैसे संपर्क करूँ?",
+    "ja": "フロントにはどう連絡しますか？"
   },
   "Where can I find the Wi-Fi details?": {
     "am": "የWi-Fi መረጃውን የት አገኛለሁ?",
     "ar": "أين أجد معلومات الواي فاي؟",
-    "fr": "Où trouver les informations Wi-Fi ?"
+    "fr": "Où trouver les informations Wi-Fi ?",
+    "zh-CN": "在哪里查看无线网络信息？",
+    "es": "¿Dónde encuentro los datos de Wi-Fi?",
+    "de": "Wo finde ich die WLAN-Daten?",
+    "ru": "Где найти данные Wi-Fi?",
+    "pt": "Onde encontro os dados do Wi-Fi?",
+    "tr": "Wi-Fi bilgilerini nerede bulabilirim?",
+    "hi": "वाई-फ़ाई की जानकारी कहाँ मिलेगी?",
+    "ja": "Wi-Fi情報はどこにありますか？"
   },
   "Can I attach a photo to a maintenance request?": {
     "am": "ከጥገና ጥያቄ ጋር ፎቶ ማያያዝ እችላለሁ?",
     "ar": "هل يمكن إرفاق صورة بطلب صيانة؟",
-    "fr": "Puis-je joindre une photo à une demande de maintenance ?"
+    "fr": "Puis-je joindre une photo à une demande de maintenance ?",
+    "zh-CN": "可以在报修请求中附加照片吗？",
+    "es": "¿Puedo adjuntar una foto a una solicitud de mantenimiento?",
+    "de": "Kann ich einer Reparaturanfrage ein Foto anhängen?",
+    "ru": "Можно прикрепить фото к запросу на ремонт?",
+    "pt": "Posso anexar uma foto a um pedido de manutenção?",
+    "tr": "Bakım talebine fotoğraf ekleyebilir miyim?",
+    "hi": "क्या मैं मरम्मत अनुरोध में फ़ोटो जोड़ सकता हूँ?",
+    "ja": "修理依頼に写真を添付できますか？"
   },
   "Do I need to scan the apartment QR code every time?": {
     "am": "የአፓርታማውን QR ኮድ ሁልጊዜ ማንበብ አለብኝ?",
     "ar": "هل يجب مسح رمز الشقة في كل مرة؟",
-    "fr": "Dois-je scanner le QR code à chaque fois ?"
+    "fr": "Dois-je scanner le QR code à chaque fois ?",
+    "zh-CN": "每次都需要扫描公寓二维码吗？",
+    "es": "¿Debo escanear el código QR del apartamento cada vez?",
+    "de": "Muss ich den Apartment-QR-Code jedes Mal scannen?",
+    "ru": "Нужно ли каждый раз сканировать QR-код квартиры?",
+    "pt": "Preciso escanear o QR do apartamento toda vez?",
+    "tr": "Her seferinde dairenin QR kodunu taramam gerekir mi?",
+    "hi": "क्या मुझे हर बार अपार्टमेंट का QR कोड स्कैन करना होगा?",
+    "ja": "毎回アパートメントのQRコードを読み取る必要がありますか？"
   },
   "What if my request has not been resolved?": {
     "am": "ጥያቄዬ ካልተፈታ ምን ላድርግ?",
     "ar": "ماذا إذا لم يُحل طلبي؟",
-    "fr": "Que faire si ma demande n’est pas résolue ?"
+    "fr": "Que faire si ma demande n’est pas résolue ?",
+    "zh-CN": "如果我的请求尚未解决怎么办？",
+    "es": "¿Qué hago si no se ha resuelto mi solicitud?",
+    "de": "Was mache ich, wenn meine Anfrage noch nicht gelöst wurde?",
+    "ru": "Что делать, если мой запрос ещё не решён?",
+    "pt": "E se minha solicitação não tiver sido resolvida?",
+    "tr": "Talebim çözülmediyse ne yapmalıyım?",
+    "hi": "यदि मेरा अनुरोध हल नहीं हुआ तो क्या करूँ?",
+    "ja": "依頼が解決していない場合はどうしますか？"
   },
   "How can I request a late checkout?": {
     "am": "የዘገየ መውጫ እንዴት እጠይቃለሁ?",
     "ar": "كيف أطلب مغادرة متأخرة؟",
-    "fr": "Comment demander un départ tardif ?"
+    "fr": "Comment demander un départ tardif ?",
+    "zh-CN": "如何申请延迟退房？",
+    "es": "¿Cómo solicito una salida tardía?",
+    "de": "Wie beantrage ich einen späten Check-out?",
+    "ru": "Как запросить поздний выезд?",
+    "pt": "Como solicito um check-out tardio?",
+    "tr": "Geç çıkış nasıl talep edilir?",
+    "hi": "मैं देर से चेक-आउट का अनुरोध कैसे करूँ?",
+    "ja": "レイトチェックアウトはどう依頼しますか？"
   },
   "How can I share feedback about my stay?": {
     "am": "ስለ ቆይታዬ አስተያየት እንዴት እሰጣለሁ?",
     "ar": "كيف أشارك رأيي حول الإقامة؟",
-    "fr": "Comment partager mon avis sur le séjour ?"
+    "fr": "Comment partager mon avis sur le séjour ?",
+    "zh-CN": "如何分享入住反馈？",
+    "es": "¿Cómo comparto comentarios sobre mi estancia?",
+    "de": "Wie teile ich Feedback zu meinem Aufenthalt?",
+    "ru": "Как оставить отзыв о проживании?",
+    "pt": "Como compartilho comentários sobre minha estadia?",
+    "tr": "Konaklamam hakkında nasıl geri bildirim verebilirim?",
+    "hi": "मैं अपने ठहराव पर प्रतिक्रिया कैसे साझा करूँ?",
+    "ja": "宿泊の感想はどう送信しますか？"
   },
   "Could not verify your stay. Please try again.": {
     "am": "ቆይታዎን ማረጋገጥ አልተቻለም። እንደገና ይሞክሩ።",
     "ar": "تعذر التحقق من إقامتك. حاول مجددًا.",
-    "fr": "Impossible de vérifier votre séjour. Réessayez."
+    "fr": "Impossible de vérifier votre séjour. Réessayez.",
+    "zh-CN": "无法验证您的入住。请重试。",
+    "es": "No se pudo verificar tu estancia. Inténtalo de nuevo.",
+    "de": "Ihr Aufenthalt konnte nicht verifiziert werden. Bitte erneut versuchen.",
+    "ru": "Не удалось подтвердить проживание. Попробуйте снова.",
+    "pt": "Não foi possível verificar sua estadia. Tente novamente.",
+    "tr": "Konaklamanız doğrulanamadı. Lütfen tekrar deneyin.",
+    "hi": "आपका ठहराव सत्यापित नहीं हो सका। फिर कोशिश करें।",
+    "ja": "宿泊を確認できませんでした。もう一度お試しください。"
   },
   "Your stay access has expired.": {
     "am": "የቆይታዎ መግቢያ ጊዜ አብቅቷል።",
     "ar": "انتهت صلاحية دخول إقامتك.",
-    "fr": "Votre accès au séjour a expiré."
+    "fr": "Votre accès au séjour a expiré.",
+    "zh-CN": "您的入住访问权限已过期。",
+    "es": "El acceso a tu estancia ha caducado.",
+    "de": "Ihr Aufenthaltszugang ist abgelaufen.",
+    "ru": "Срок доступа к проживанию истёк.",
+    "pt": "Seu acesso à estadia expirou.",
+    "tr": "Konaklama erişiminizin süresi doldu.",
+    "hi": "आपके ठहराव का प्रवेश समाप्त हो गया है।",
+    "ja": "宿泊へのアクセス期限が切れています。"
   },
   "Invalid or expired access pass": {
     "am": "የተሳሳተ ወይም ጊዜው ያለፈ መግቢያ",
     "ar": "رمز دخول غير صالح أو منتهي الصلاحية",
-    "fr": "Accès invalide ou expiré"
+    "fr": "Accès invalide ou expiré",
+    "zh-CN": "访问凭证无效或已过期",
+    "es": "Pase de acceso no válido o caducado",
+    "de": "Ungültiger oder abgelaufener Zugangspass",
+    "ru": "Недействительный или просроченный пропуск",
+    "pt": "Passe de acesso inválido ou expirado",
+    "tr": "Geçersiz veya süresi dolmuş erişim kartı",
+    "hi": "अमान्य या समाप्त प्रवेश पास",
+    "ja": "アクセスパスが無効または期限切れ"
   },
   "This access pass belongs to a different apartment.": {
     "am": "ይህ የመግቢያ ኮድ የሌላ አፓርታማ ነው።",
     "ar": "رمز الدخول يخص شقة أخرى.",
-    "fr": "Ce code appartient à un autre appartement."
+    "fr": "Ce code appartient à un autre appartement.",
+    "zh-CN": "此访问凭证属于另一套公寓。",
+    "es": "Este pase de acceso pertenece a otro apartamento.",
+    "de": "Dieser Zugangspass gehört zu einem anderen Apartment.",
+    "ru": "Этот пропуск относится к другой квартире.",
+    "pt": "Este passe de acesso pertence a outro apartamento.",
+    "tr": "Bu erişim kartı başka bir daireye ait.",
+    "hi": "यह प्रवेश पास किसी दूसरे अपार्टमेंट का है।",
+    "ja": "このアクセスパスは別のアパートメントのものです。"
   },
   "Could not load your stay. Check your connection and try again.": {
     "am": "ቆይታዎን መጫን አልተቻለም። ግንኙነትዎን ያረጋግጡና ይሞክሩ።",
     "ar": "تعذر تحميل إقامتك. تحقق من اتصالك وحاول مجددًا.",
-    "fr": "Impossible de charger votre séjour. Vérifiez votre connexion et réessayez."
+    "fr": "Impossible de charger votre séjour. Vérifiez votre connexion et réessayez.",
+    "zh-CN": "无法加载入住信息。请检查网络后重试。",
+    "es": "No se pudo cargar tu estancia. Comprueba la conexión e inténtalo de nuevo.",
+    "de": "Ihr Aufenthalt konnte nicht geladen werden. Prüfen Sie die Verbindung und versuchen Sie es erneut.",
+    "ru": "Не удалось загрузить проживание. Проверьте подключение и повторите попытку.",
+    "pt": "Não foi possível carregar sua estadia. Verifique a conexão e tente novamente.",
+    "tr": "Konaklamanız yüklenemedi. Bağlantınızı kontrol edip tekrar deneyin.",
+    "hi": "ठहराव लोड नहीं हो सका। कनेक्शन जाँचकर फिर कोशिश करें।",
+    "ja": "宿泊情報を読み込めませんでした。接続を確認して再試行してください。"
   },
   "Unable to verify your stay.": {
     "am": "ቆይታዎን ማረጋገጥ አልተቻለም።",
     "ar": "تعذر التحقق من إقامتك.",
-    "fr": "Impossible de vérifier votre séjour."
+    "fr": "Impossible de vérifier votre séjour.",
+    "zh-CN": "无法验证您的入住。",
+    "es": "No se puede verificar tu estancia.",
+    "de": "Ihr Aufenthalt kann nicht verifiziert werden.",
+    "ru": "Не удалось подтвердить проживание.",
+    "pt": "Não foi possível verificar sua estadia.",
+    "tr": "Konaklamanız doğrulanamadı.",
+    "hi": "आपका ठहराव सत्यापित नहीं हो सका।",
+    "ja": "宿泊を確認できません。"
   },
   "Invalid apartment QR. Please scan the label in your apartment.": {
     "am": "የአፓርታማ QR ትክክል አይደለም። በአፓርታማዎ ያለውን ኮድ ያንብቡ።",
     "ar": "رمز الشقة غير صالح. امسح الملصق الموجود في شقتك.",
-    "fr": "QR code invalide. Scannez celui de votre appartement."
+    "fr": "QR code invalide. Scannez celui de votre appartement.",
+    "zh-CN": "公寓二维码无效。请扫描您公寓内的标签。",
+    "es": "QR de apartamento no válido. Escanea la etiqueta de tu apartamento.",
+    "de": "Ungültiger Apartment-QR-Code. Scannen Sie bitte das Schild in Ihrem Apartment.",
+    "ru": "Недействительный QR-код квартиры. Отсканируйте этикетку в вашей квартире.",
+    "pt": "QR do apartamento inválido. Escaneie a etiqueta no seu apartamento.",
+    "tr": "Geçersiz daire QR kodu. Lütfen dairenizdeki etiketi tarayın.",
+    "hi": "अमान्य अपार्टमेंट QR। अपने अपार्टमेंट का लेबल स्कैन करें।",
+    "ja": "アパートメントのQRコードが無効です。室内のラベルを読み取ってください。"
   },
   "Signed out on this device.": {
     "am": "ከዚህ መሣሪያ ወጥተዋል።",
     "ar": "تم تسجيل الخروج من هذا الجهاز.",
-    "fr": "Déconnecté sur cet appareil."
+    "fr": "Déconnecté sur cet appareil.",
+    "zh-CN": "已在此设备退出登录。",
+    "es": "Sesión cerrada en este dispositivo.",
+    "de": "Auf diesem Gerät abgemeldet.",
+    "ru": "Вы вышли на этом устройстве.",
+    "pt": "Sessão encerrada neste dispositivo.",
+    "tr": "Bu cihazda oturum kapatıldı.",
+    "hi": "इस डिवाइस पर साइन आउट हो गया।",
+    "ja": "この端末からサインアウトしました。"
   },
   "Received": {
     "am": "ደርሷል",
     "ar": "تم الاستلام",
-    "fr": "Reçue"
+    "fr": "Reçue",
+    "zh-CN": "已收到",
+    "es": "Recibido",
+    "de": "Empfangen",
+    "ru": "Получено",
+    "pt": "Recebido",
+    "tr": "Alındı",
+    "hi": "प्राप्त",
+    "ja": "受付済み"
   },
   "Confirmed Closed": {
     "am": "መዘጋቱ ተረጋግጧል",
     "ar": "تم تأكيد الإغلاق",
-    "fr": "Clôture confirmée"
+    "fr": "Clôture confirmée",
+    "zh-CN": "确认关闭",
+    "es": "Cierre confirmado",
+    "de": "Abschluss bestätigt",
+    "ru": "Закрытие подтверждено",
+    "pt": "Encerramento confirmado",
+    "tr": "Kapatma onaylandı",
+    "hi": "बंद होने की पुष्टि",
+    "ja": "完了確認済み"
   },
   "Timeline & messages": {
     "am": "የሂደት ታሪክና መልዕክቶች",
     "ar": "المراحل والرسائل",
-    "fr": "Chronologie et messages"
+    "fr": "Chronologie et messages",
+    "zh-CN": "时间线与消息",
+    "es": "Cronología y mensajes",
+    "de": "Verlauf und Nachrichten",
+    "ru": "История и сообщения",
+    "pt": "Cronologia e mensagens",
+    "tr": "Zaman çizelgesi ve mesajlar",
+    "hi": "समयरेखा और संदेश",
+    "ja": "履歴・メッセージ"
   },
   "Please enter your general issue/request or select items to deliver.": {
     "am": "ችግርዎን ይጻፉ ወይም እቃዎችን ይምረጡ።",
     "ar": "يرجى كتابة المشكلة أو اختيار عناصر للتوصيل.",
-    "fr": "Saisissez votre demande ou sélectionnez des articles à livrer."
+    "fr": "Saisissez votre demande ou sélectionnez des articles à livrer.",
+    "zh-CN": "请输入一般问题或请求，或选择需要配送的物品。",
+    "es": "Introduce tu consulta o solicitud general, o selecciona artículos para entrega.",
+    "de": "Geben Sie Ihr Anliegen ein oder wählen Sie Artikel zur Lieferung.",
+    "ru": "Введите вопрос или запрос либо выберите товары для доставки.",
+    "pt": "Insira seu problema ou pedido geral ou selecione itens para entrega.",
+    "tr": "Genel sorunuzu veya talebinizi yazın ya da teslim edilecek ürünleri seçin.",
+    "hi": "अपनी सामान्य समस्या या अनुरोध लिखें, या डिलीवरी के सामान चुनें।",
+    "ja": "問題や依頼を入力するか、届けてほしい品目を選択してください。"
   },
   "Could not send request. Please try again.": {
     "am": "ጥያቄውን መላክ አልተቻለም። እንደገና ይሞክሩ።",
     "ar": "تعذر إرسال الطلب. حاول مجددًا.",
-    "fr": "Impossible d’envoyer la demande. Réessayez."
+    "fr": "Impossible d’envoyer la demande. Réessayez.",
+    "zh-CN": "请求发送失败。请重试。",
+    "es": "No se pudo enviar la solicitud. Inténtalo de nuevo.",
+    "de": "Anfrage konnte nicht gesendet werden. Bitte erneut versuchen.",
+    "ru": "Не удалось отправить запрос. Попробуйте снова.",
+    "pt": "Não foi possível enviar a solicitação. Tente novamente.",
+    "tr": "Talep gönderilemedi. Lütfen tekrar deneyin.",
+    "hi": "अनुरोध भेजा नहीं गया। फिर कोशिश करें।",
+    "ja": "リクエストを送信できませんでした。再試行してください。"
   },
   "Could not send reply. Please try again.": {
     "am": "ምላሹን መላክ አልተቻለም። እንደገና ይሞክሩ።",
     "ar": "تعذر إرسال الرد. حاول مجددًا.",
-    "fr": "Impossible d’envoyer la réponse. Réessayez."
+    "fr": "Impossible d’envoyer la réponse. Réessayez.",
+    "zh-CN": "回复发送失败。请重试。",
+    "es": "No se pudo enviar la respuesta. Inténtalo de nuevo.",
+    "de": "Antwort konnte nicht gesendet werden. Bitte erneut versuchen.",
+    "ru": "Не удалось отправить ответ. Попробуйте снова.",
+    "pt": "Não foi possível enviar a resposta. Tente novamente.",
+    "tr": "Yanıt gönderilemedi. Lütfen tekrar deneyin.",
+    "hi": "जवाब भेजा नहीं गया। फिर कोशिश करें।",
+    "ja": "返信を送信できませんでした。再試行してください。"
   },
   "Message not sent. Please try again.": {
     "am": "መልዕክት አልተላከም። እንደገና ይሞክሩ።",
     "ar": "لم تُرسل الرسالة. حاول مجددًا.",
-    "fr": "Message non envoyé. Réessayez."
+    "fr": "Message non envoyé. Réessayez.",
+    "zh-CN": "消息未发送。请重试。",
+    "es": "Mensaje no enviado. Inténtalo de nuevo.",
+    "de": "Nachricht nicht gesendet. Bitte erneut versuchen.",
+    "ru": "Сообщение не отправлено. Попробуйте снова.",
+    "pt": "Mensagem não enviada. Tente novamente.",
+    "tr": "Mesaj gönderilmedi. Lütfen tekrar deneyin.",
+    "hi": "संदेश नहीं भेजा गया। फिर कोशिश करें।",
+    "ja": "メッセージを送信できませんでした。再試行してください。"
   },
   "Unable to load messages.": {
     "am": "መልዕክቶችን መጫን አልተቻለም።",
     "ar": "تعذر تحميل الرسائل.",
-    "fr": "Impossible de charger les messages."
+    "fr": "Impossible de charger les messages.",
+    "zh-CN": "无法加载消息。",
+    "es": "No se pueden cargar los mensajes.",
+    "de": "Nachrichten konnten nicht geladen werden.",
+    "ru": "Не удалось загрузить сообщения.",
+    "pt": "Não foi possível carregar as mensagens.",
+    "tr": "Mesajlar yüklenemedi.",
+    "hi": "संदेश लोड नहीं हुए।",
+    "ja": "メッセージを読み込めません。"
   },
   "Find local contacts configured by your front desk.": {
     "am": "ሪሴፕሽን ያዘጋጃቸውን የአካባቢ አድራሻዎች ያግኙ።",
     "ar": "اعثر على جهات الاتصال التي أعدها الاستقبال.",
-    "fr": "Trouvez les contacts locaux configurés par la réception."
+    "fr": "Trouvez les contacts locaux configurés par la réception.",
+    "zh-CN": "查找前台设置的本地联系方式。",
+    "es": "Encuentra los contactos locales configurados por recepción.",
+    "de": "Finden Sie lokale Kontakte, die Ihre Rezeption eingerichtet hat.",
+    "ru": "Найдите местные контакты, добавленные сотрудниками ресепшена.",
+    "pt": "Encontre os contatos locais configurados pela recepção.",
+    "tr": "Resepsiyonunuzun eklediği yerel iletişim bilgilerini bulun.",
+    "hi": "रिसेप्शन द्वारा जोड़े गए स्थानीय संपर्क खोजें।",
+    "ja": "フロントが登録した近隣の連絡先を確認できます。"
   },
   "Local directory": {
     "am": "የአካባቢ አድራሻዎች",
     "ar": "الدليل المحلي",
-    "fr": "Annuaire local"
+    "fr": "Annuaire local",
+    "zh-CN": "本地目录",
+    "es": "Directorio local",
+    "de": "Lokales Verzeichnis",
+    "ru": "Местный справочник",
+    "pt": "Diretório local",
+    "tr": "Yerel rehber",
+    "hi": "स्थानीय निर्देशिका",
+    "ja": "近隣施設一覧"
   },
   "Local services": {
     "am": "የአካባቢ አገልግሎቶች",
     "ar": "الخدمات المحلية",
-    "fr": "Services locaux"
+    "fr": "Services locaux",
+    "zh-CN": "本地服务",
+    "es": "Servicios locales",
+    "de": "Lokale Dienstleistungen",
+    "ru": "Местные услуги",
+    "pt": "Serviços locais",
+    "tr": "Yerel hizmetler",
+    "hi": "स्थानीय सेवाएँ",
+    "ja": "近隣サービス"
   },
   "Please bring fresh towels to my apartment.": {
     "am": "እባክዎ ንጹህ ፎጣዎችን ወደ አፓርታማዬ ያምጡ።",
     "ar": "يرجى إحضار مناشف نظيفة إلى شقتي.",
-    "fr": "Merci d’apporter des serviettes propres à mon appartement."
+    "fr": "Merci d’apporter des serviettes propres à mon appartement.",
+    "zh-CN": "请给我的公寓送来干净毛巾。",
+    "es": "Por favor, traigan toallas limpias a mi apartamento.",
+    "de": "Bitte bringen Sie frische Handtücher in mein Apartment.",
+    "ru": "Пожалуйста, принесите свежие полотенца в мою квартиру.",
+    "pt": "Por favor, tragam toalhas limpas ao meu apartamento.",
+    "tr": "Lütfen daireme temiz havlu getirin.",
+    "hi": "कृपया मेरे अपार्टमेंट में साफ़ तौलिए लाएँ।",
+    "ja": "部屋に新しいタオルを届けてください。"
   },
   "Please arrange a laundry pickup and confirm when it is available.": {
     "am": "እባክዎ ልብስ ለማጠብ ይውሰዱ፣ ጊዜውንም ያረጋግጡ።",
     "ar": "يرجى ترتيب استلام الغسيل وتأكيد الموعد المتاح.",
-    "fr": "Merci d’organiser la collecte du linge et de confirmer le créneau."
+    "fr": "Merci d’organiser la collecte du linge et de confirmer le créneau.",
+    "zh-CN": "请安排收取洗衣物并确认可用时间。",
+    "es": "Por favor, organicen la recogida de ropa y confirmen cuándo está disponible.",
+    "de": "Bitte organisieren Sie die Wäscheabholung und bestätigen Sie die Verfügbarkeit.",
+    "ru": "Пожалуйста, организуйте забор белья и подтвердите, когда это возможно.",
+    "pt": "Por favor, organizem a coleta de roupas e confirmem o horário disponível.",
+    "tr": "Lütfen çamaşır alımını ayarlayın ve ne zaman mümkün olduğunu doğrulayın.",
+    "hi": "कृपया कपड़े लेने की व्यवस्था करें और उपलब्ध समय की पुष्टि करें।",
+    "ja": "洗濯物の回収を手配し、利用可能な時間を教えてください。"
   },
   "Please bring extra pillows or blankets to my apartment.": {
     "am": "እባክዎ ተጨማሪ ትራስ ወይም ብርድ ልብስ ያምጡ።",
     "ar": "يرجى إحضار وسائد أو بطانيات إضافية إلى شقتي.",
-    "fr": "Merci d’apporter des oreillers ou couvertures supplémentaires."
+    "fr": "Merci d’apporter des oreillers ou couvertures supplémentaires.",
+    "zh-CN": "请给我的公寓送来额外枕头或毛毯。",
+    "es": "Por favor, traigan almohadas o mantas adicionales a mi apartamento.",
+    "de": "Bitte bringen Sie zusätzliche Kissen oder Decken in mein Apartment.",
+    "ru": "Пожалуйста, принесите дополнительные подушки или одеяла в мою квартиру.",
+    "pt": "Por favor, tragam travesseiros ou cobertores extras ao meu apartamento.",
+    "tr": "Lütfen daireme ek yastık veya battaniye getirin.",
+    "hi": "कृपया मेरे अपार्टमेंट में अतिरिक्त तकिए या कंबल लाएँ।",
+    "ja": "部屋に追加の枕または毛布を届けてください。"
   },
   "I need help connecting to the apartment Wi-Fi.": {
     "am": "ከአፓርታማው Wi-Fi ጋር ለመገናኘት እርዳታ እፈልጋለሁ።",
     "ar": "أحتاج مساعدة للاتصال بواي فاي الشقة.",
-    "fr": "J’ai besoin d’aide pour me connecter au Wi-Fi de l’appartement."
+    "fr": "J’ai besoin d’aide pour me connecter au Wi-Fi de l’appartement.",
+    "zh-CN": "我需要连接公寓无线网络的帮助。",
+    "es": "Necesito ayuda para conectarme al Wi-Fi del apartamento.",
+    "de": "Ich benötige Hilfe beim Verbinden mit dem WLAN des Apartments.",
+    "ru": "Мне нужна помощь с подключением к Wi-Fi квартиры.",
+    "pt": "Preciso de ajuda para conectar ao Wi-Fi do apartamento.",
+    "tr": "Dairenin Wi-Fi ağına bağlanmak için yardıma ihtiyacım var.",
+    "hi": "मुझे अपार्टमेंट के वाई-फ़ाई से जुड़ने में मदद चाहिए।",
+    "ja": "部屋のWi-Fi接続についてサポートが必要です。"
   },
   "I would like to report a maintenance issue in my apartment.": {
     "am": "በአፓርታማዬ ያለውን የጥገና ችግር ማሳወቅ እፈልጋለሁ።",
     "ar": "أود الإبلاغ عن مشكلة صيانة في شقتي.",
-    "fr": "Je souhaite signaler un problème de maintenance dans mon appartement."
+    "fr": "Je souhaite signaler un problème de maintenance dans mon appartement.",
+    "zh-CN": "我想报告公寓内的维修问题。",
+    "es": "Quisiera informar de una avería en mi apartamento.",
+    "de": "Ich möchte ein Wartungsproblem in meinem Apartment melden.",
+    "ru": "Хочу сообщить о неисправности в моей квартире.",
+    "pt": "Gostaria de relatar um problema de manutenção no meu apartamento.",
+    "tr": "Dairemdeki bir bakım sorununu bildirmek istiyorum.",
+    "hi": "मैं अपने अपार्टमेंट की मरम्मत संबंधी समस्या बताना चाहता हूँ।",
+    "ja": "部屋の修理が必要な箇所を報告したいです。"
   },
   "Request sent": {
     "am": "ጥያቄ ተልኳል",
     "ar": "تم إرسال الطلب",
-    "fr": "Demande envoyée"
+    "fr": "Demande envoyée",
+    "zh-CN": "请求已发送",
+    "es": "Solicitud enviada",
+    "de": "Anfrage gesendet",
+    "ru": "Запрос отправлен",
+    "pt": "Solicitação enviada",
+    "tr": "Talep gönderildi",
+    "hi": "अनुरोध भेज दिया गया",
+    "ja": "リクエスト送信済み"
   },
   "Feedback sent directly to management. Thank you!": {
     "am": "አስተያየትዎ ለማኔጅመንት ተልኳል። እናመሰግናለን!",
     "ar": "تم إرسال ملاحظاتك إلى الإدارة مباشرةً. شكرًا!",
-    "fr": "Votre avis a été envoyé à la direction. Merci !"
+    "fr": "Votre avis a été envoyé à la direction. Merci !",
+    "zh-CN": "反馈已直接发送给管理团队。谢谢！",
+    "es": "Comentarios enviados directamente a la dirección. ¡Gracias!",
+    "de": "Feedback direkt an die Verwaltung gesendet. Vielen Dank!",
+    "ru": "Отзыв отправлен напрямую руководству. Спасибо!",
+    "pt": "Comentários enviados diretamente à gerência. Obrigado!",
+    "tr": "Geri bildirim doğrudan yönetime gönderildi. Teşekkürler!",
+    "hi": "प्रतिक्रिया सीधे प्रबंधन को भेज दी गई। धन्यवाद!",
+    "ja": "ご意見を管理部門に直接送信しました。ありがとうございます！"
   }
 }

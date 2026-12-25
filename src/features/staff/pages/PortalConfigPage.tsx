@@ -53,7 +53,7 @@ const CATEGORY_OPTIONS: Array<{ value: CategoryCode; label: string }> = [
   { value: 'other', label: 'Other' },
 ];
 
-type ConfigTab = 'translations' | 'guide' | 'branding' | 'categories' | 'popular' | 'items' | 'providers' | 'faqs' | 'presets';
+type ConfigTab = 'fees' | 'translations' | 'guide' | 'branding' | 'categories' | 'popular' | 'items' | 'providers' | 'faqs' | 'presets';
 
 export const PortalConfigPage: React.FC = () => {
   const [activeTab, setActiveTab] = useState<ConfigTab>('providers');
@@ -402,6 +402,7 @@ export const PortalConfigPage: React.FC = () => {
     { id: 'providers', label: `Local Directory (${providers.length})`, icon: Store },
     { id: 'branding', label: 'Hero & Branding', icon: Megaphone },
     { id: 'guide', label: 'Stay Guide & Fees', icon: HelpCircle },
+    { id: 'fees', label: 'Service information & fees', icon: Package },
     { id: 'translations', label: 'Translations', icon: Sliders },
     { id: 'categories', label: `Categories (${categories.length})`, icon: LayoutGrid },
     { id: 'popular', label: `Popular Cards (${popularCards.length})`, icon: Flame },
@@ -501,7 +502,8 @@ export const PortalConfigPage: React.FC = () => {
       </div>
 
       {/* TAB: BRANDING, HERO & LIVE NOTICE BANNER */}
-      {activeTab === 'guide' && <StayGuideEditor value={branding.stayGuide} />}
+      {activeTab === 'guide' && <StayGuideEditor key="guide" value={branding.stayGuide} />}
+      {activeTab === 'fees' && <StayGuideEditor key="fees" mode="fees" value={branding.stayGuide} />}
       {activeTab === 'translations' && <GuestTranslationEditor value={branding.guestTranslations} sources={[
         branding.heroHeadline,branding.heroSubtitle,branding.heroCtaLabel,branding.noticeBanner,branding.directorySectionTitle,branding.directoryCardTitle,branding.directoryCardDescription,
         ...categories.flatMap(c=>[c.name,c.shortName||'',c.tagline||'',c.description]),

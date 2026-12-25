@@ -4,15 +4,10 @@ import { Globe2 } from 'lucide-react';
 import copy from './guest-copy.json';
 import {portalConfigService} from '@/features/config/portalConfigService';
 
-export const GUEST_LANGUAGES = [
-  { code: 'en', label: 'English' }, { code: 'am', label: 'አማርኛ' },
-  { code: 'ar', label: 'العربية' }, { code: 'fr', label: 'Français' },
-] as const;
-export type GuestLanguage = typeof GUEST_LANGUAGES[number]['code'];
+import {GUEST_LANGUAGES,GuestLanguage,isGuestLanguage,languageDirection} from './languages';
+export {GUEST_LANGUAGES,isGuestLanguage} from './languages';
+export type {GuestLanguage} from './languages';
 export const GUEST_LANGUAGE_KEY = 'guestcare_guest_language_v1';
-export function isGuestLanguage(value: unknown): value is GuestLanguage {
-  return GUEST_LANGUAGES.some(l => l.code === value);
-}
 type Variables = Record<string, string | number>;
 export function translate(language: GuestLanguage, text: string, vars: Variables = {}, custom?: Record<string,string>) {
   const entry = (copy as Record<string, Partial<Record<GuestLanguage, string>>>)[text];
@@ -40,7 +35,7 @@ export function GuestLanguageProvider({children}: {children: React.ReactNode}) {
   }, [language]);
   useEffect(() => {
     document.documentElement.lang = active;
-    document.documentElement.dir = active === 'ar' ? 'rtl' : 'ltr';
+    document.documentElement.dir = languageDirection(active);
     return () => { document.documentElement.lang = 'en'; document.documentElement.dir = 'ltr'; };
   }, [active]);
   const t=useCallback((s:string,vars?:Variables)=>translate(active,s,vars,active==='en'?undefined:translations?.[active]),[active,translations]);
