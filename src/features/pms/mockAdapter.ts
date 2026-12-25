@@ -295,6 +295,7 @@ export class MockPMSAdapter implements IPMSAdapter {
     if (resIdx >= 0) {
       const existing = reservations[resIdx];
       const newStay = Boolean(fullName && fullName !== existing.primaryGuest.fullName)
+        || Boolean(patch.checkInDate && patch.checkInDate.slice(0, 10) !== existing.checkInDate.slice(0, 10))
         || (existing.stayStatus !== 'checked_in' && patch.stayStatus === 'checked_in');
       reservations[resIdx] = {
         ...existing,

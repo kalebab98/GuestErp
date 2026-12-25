@@ -32,4 +32,6 @@ for (const filename of readdirSync(root+'/migrations').sort()) {
 await db.exec("INSERT INTO auth.users(id) VALUES ('abcde000-0000-4000-8000-000000000001'); INSERT INTO guestcare.staff_directory(user_id,display_name,department) VALUES ('abcde000-0000-4000-8000-000000000001','QA Staff','reception');");
 try { await db.exec(readFileSync(root+'/tests/production_readiness.sql','utf8')); } catch(e) { console.error('FAIL test',e.message,e.detail,e.where,e.code); process.exit(1); }
 console.log('PASS rollback-only guest isolation and persistence SQL test');
+try { await db.exec(readFileSync(root+'/tests/permanent_apartment_qr.sql','utf8')); } catch(e) { console.error('FAIL permanent QR test',e.message,e.detail,e.where,e.code); process.exit(1); }
+console.log('PASS permanent QR issuance, reuse, apartment isolation, rotation, checkout and replacement');
 await db.close();

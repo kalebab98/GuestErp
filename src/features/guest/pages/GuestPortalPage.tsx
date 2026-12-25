@@ -2,6 +2,7 @@ import { isDemoMode } from '@/lib/supabase';
 import React, { useState, useEffect, useMemo } from 'react';
 import { useSearchParams, useNavigate } from 'react-router-dom';
 import { tokenService } from '@/lib/tokenService';
+import { deriveStayAccessToken, normalizeApartmentUnit } from '@/lib/apartmentAccess';
 import { requestService } from '@/features/requests/requestService';
 import {
   portalConfigService,
@@ -10,7 +11,6 @@ import {
   PortalBrandingConfig,
   PopularServiceConfig,
 } from '@/features/config/portalConfigService';
-import { mockPMSAdapter } from '@/features/pms/mockAdapter';
 import { PortalSession, Category, GuestRequest, FAQItem, LocalServiceProvider } from '@/types/guestcare';
 import { ServiceGrid } from '../components/ServiceGrid';
 import { PopularServicesRow, PopularServiceItem } from '../components/PopularServicesRow';
@@ -56,10 +56,13 @@ export const GuestPortalPage: React.FC = () => {
   const navigate = useNavigate();
   const tokenParam = searchParams.get('token');
   const unitParam = searchParams.get('unit');
+  const accessUnit = normalizeApartmentUnit(unitParam || sessionStorage.getItem('guestcare_apartment_unit'));
 
   const [session, setSession] = useState<PortalSession | null>(null);
   const [loading, setLoading] = useState(true);
   const [authError, setAuthError] = useState<string | null>(null);
+  const [stayAccessCode, setStayAccessCode] = useState('');
+  const [unlocking, setUnlocking] = useState(false);
 
   const [categories, setCategories] = useState<Category[]>([]);
   const [myRequests, setMyRequests] = useState<GuestRequest[]>([]);
@@ -110,151 +113,98 @@ export const GuestPortalPage: React.FC = () => {
       .catch(() => setWifiQrDataUrl(null));
   }, [wifiQrOpen, wifi.networkName, wifi.password]);
 
-  // Resolve apartment session cleanly from QR token (cross-device via Supabase) or unit code (1A-8B)
+  // The permanent room URL is a locator, never a guest credential.
+  async function validateStay(token: string, expectedUnit: string | null): Promise<PortalSession> {
+    const result = await tokenService.validateToken(token);
+    if (!result.valid || !result.session) throw new Error(result.error || 'Invalid or expired access code.');
+    const actualUnit = normalizeApartmentUnit(result.session.apartmentRef.split(' - ')[0]);
+    if (!actualUnit || (expectedUnit && actualUnit !== expectedUnit)) {
+      throw new Error('This access pass belongs to a different apartment.');
+    }
+    return result.session;
+  }
+
+  async function rememberStay(token: string, verified: PortalSession, stripToken: boolean) {
+    const unit = verified.apartmentRef.split(' - ')[0];
+    sessionStorage.setItem('guestcare_token', token);
+    sessionStorage.setItem('guestcare_apartment_unit', unit);
+    if (isDemoMode) sessionStorage.setItem('guestcare_active_session', JSON.stringify(verified));
+    else sessionStorage.removeItem('guestcare_active_session');
+    if (stripToken) window.history.replaceState(window.history.state, '', `/portal?unit=${encodeURIComponent(unit)}`);
+    if (!isDemoMode) await Promise.all([requestService.syncFromSupabase(), portalConfigService.syncFromSupabase()]);
+  }
+
+  function clearGuestCredential() {
+    sessionStorage.removeItem('guestcare_token');
+    sessionStorage.removeItem('guestcare_active_session');
+  }
+
   useEffect(() => {
+    let active = true;
     async function initSession() {
       setLoading(true);
+      setSession(null);
       setAuthError(null);
-
-      if (!isDemoMode) {
-        setSession(null);
-        const token = tokenParam || sessionStorage.getItem('guestcare_token');
-        try {
-          if (!token) throw new Error('Scan the QR code issued by reception for your current stay.');
-          const result = await tokenService.validateToken(token);
-          if (!result.valid || !result.session) throw new Error(result.error || 'Invalid access pass.');
-          sessionStorage.setItem('guestcare_token', token);
-          if (tokenParam) window.history.replaceState(window.history.state, '', '/portal');
-          setSession(result.session);
-          await Promise.all([requestService.syncFromSupabase(), portalConfigService.syncFromSupabase()]);
-        } catch (error) {
-          sessionStorage.removeItem('guestcare_token');
-          sessionStorage.removeItem('guestcare_active_session');
-          setAuthError(error instanceof Error ? error.message : 'Access pass could not be verified.');
-        } finally { setLoading(false); }
-        return;
-      }
-
-      // Helper to resolve a session directly for a building apartment unit (1A - 8B)
-      const resolveByUnit = async (unitCode: string): Promise<boolean> => {
-        const normalized = unitCode.trim().toUpperCase();
-        const apt = mockPMSAdapter
-          .listAllBuildingApartments()
-          .find(a => a.unitNumber.toUpperCase() === normalized);
-        if (!apt) return false;
-
-        const res = await mockPMSAdapter.getReservationByApartmentUnit(apt.unitNumber);
-        if (res && res.stayStatus === 'checked_in') {
-          try {
-            const generated = await tokenService.getOrCreateUnitSession(apt.unitNumber, res.id);
-            setSession(generated.session);
-            sessionStorage.setItem('guestcare_token', generated.rawToken);
-            sessionStorage.setItem('guestcare_active_session', JSON.stringify(generated.session));
-            return true;
-          } catch {
-            // Fall through to apartment session
-          }
-        }
-
-        // Direct unit session for vacant/standby apartments so every QR opens its apartment cleanly
-        const unitSession: PortalSession = {
-          id: `unit-sess-${apt.unitNumber}`,
-          reservationRef: res?.id || `UNIT-${apt.unitNumber}`,
-          apartmentRef: `${apt.unitNumber} - ${apt.name}`,
-          guestName: res?.primaryGuest.fullName || `Apartment ${apt.unitNumber} Guest`,
-          tokenHash: `unit-${apt.unitNumber}`,
-          checkInDate: res?.checkInDate || new Date().toISOString(),
-          checkOutDate: res?.checkOutDate || new Date(Date.now() + 7 * 24 * 60 * 60 * 1000).toISOString(),
-          expiresAt: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000).toISOString(),
-          lastActiveAt: new Date().toISOString(),
-          createdAt: new Date().toISOString(),
-        };
-        setSession(unitSession);
-        sessionStorage.removeItem('guestcare_token');
-        sessionStorage.setItem('guestcare_active_session', JSON.stringify(unitSession));
-        return true;
-      };
-
-      // 1. Validate explicit QR token from URL against local cache + live Supabase
-      if (tokenParam) {
-        const res = await tokenService.validateToken(tokenParam);
-        if (res.valid && res.session) {
-          setSession(res.session);
-          sessionStorage.setItem('guestcare_token', tokenParam);
-          sessionStorage.setItem('guestcare_active_session', JSON.stringify(res.session));
-          setLoading(false);
-          return;
-        }
-        // Respect explicit revocation, otherwise fall back to exact apartment unit code if present
-        const isExplicitlyRevoked = Boolean(res.error && res.error.toLowerCase().includes('revoked'));
-        if (!isExplicitlyRevoked && unitParam && (await resolveByUnit(unitParam))) {
-          setLoading(false);
-          return;
-        }
-        setAuthError(res.error || 'Access pass could not be verified. Please contact Front Desk.');
+      const requestedUnit = normalizeApartmentUnit(unitParam);
+      if (unitParam && !requestedUnit) {
+        clearGuestCredential();
+        setAuthError('Invalid apartment QR. Please scan the label in your apartment.');
         setLoading(false);
         return;
       }
-
-      // 2. Direct apartment QR code (?unit=3A, ?unit=8B, etc.)
-      if (unitParam) {
-        const resolved = await resolveByUnit(unitParam);
-        if (resolved) {
-          setLoading(false);
-          return;
-        }
-        setAuthError(`Apartment "${unitParam}" was not found. Please scan the QR code inside your apartment.`);
-        setLoading(false);
-        return;
+      const token = tokenParam || sessionStorage.getItem('guestcare_token');
+      if (!token) { setLoading(false); return; }
+      try {
+        const verified = await validateStay(token, requestedUnit);
+        if (!active) return;
+        await rememberStay(token, verified, Boolean(tokenParam));
+        if (active) setSession(verified);
+      } catch (error) {
+        if (!active) return;
+        clearGuestCredential();
+        if (tokenParam) setAuthError(error instanceof Error ? error.message : 'Access pass could not be verified.');
+      } finally {
+        if (active) setLoading(false);
       }
-
-      // 3. Returning guest in same browser tab (e.g. back from /portal/requests)
-      const cachedSessionRaw = sessionStorage.getItem('guestcare_active_session');
-      if (cachedSessionRaw) {
-        try {
-          const parsed = JSON.parse(cachedSessionRaw) as PortalSession;
-          setSession(parsed);
-          setLoading(false);
-          return;
-        } catch {
-          // Ignore malformed cache
-        }
-      }
-
-      const storedToken = sessionStorage.getItem('guestcare_token');
-      if (storedToken) {
-        const res = await tokenService.validateToken(storedToken);
-        if (res.valid && res.session) {
-          setSession(res.session);
-          sessionStorage.setItem('guestcare_active_session', JSON.stringify(res.session));
-          setLoading(false);
-          return;
-        }
-      }
-
-      // 4. Direct visit to /portal with no parameters -> default to Apartment 1A
-      const fallbackOk = await resolveByUnit('1A');
-      if (!fallbackOk) {
-        setAuthError('No active room pass found. Please scan the QR code located in your apartment.');
-      }
-      setLoading(false);
     }
-
-    initSession();
+    void initSession();
+    return () => { active = false; };
   }, [tokenParam, unitParam]);
+
+  async function unlockStay(event: React.FormEvent) {
+    event.preventDefault();
+    if (!accessUnit || unlocking) return;
+    setUnlocking(true);
+    setAuthError(null);
+    try {
+      const token = await deriveStayAccessToken(accessUnit, stayAccessCode);
+      const verified = await validateStay(token, accessUnit);
+      await rememberStay(token, verified, Boolean(tokenParam));
+      setSession(verified);
+      setStayAccessCode('');
+    } catch (error) {
+      clearGuestCredential();
+      setAuthError(error instanceof Error ? error.message : 'Unable to verify the stay access code.');
+    } finally { setUnlocking(false); }
+  }
 
   useEffect(() => {
     if (isDemoMode || !session) return;
+    let active = true;
     const timer = window.setInterval(async () => {
       const token = sessionStorage.getItem('guestcare_token');
       const result = token ? await tokenService.validateToken(token) : { valid: false };
-      if (!result.valid) {
-        sessionStorage.removeItem('guestcare_token');
+      if (!active) return;
+      if (!result.valid || !result.session) {
+        clearGuestCredential();
         setSession(null);
         setAuthError('This access pass is no longer valid. Contact reception.');
+      } else if (result.session.guestName !== session.guestName || result.session.apartmentRef !== session.apartmentRef ||
+                 result.session.checkOutDate !== session.checkOutDate || result.session.checkInDate !== session.checkInDate) {
+        setSession(result.session);
       }
     }, 30000);
-    return () => window.clearInterval(timer);
+    return () => { active = false; window.clearInterval(timer); };
   }, [session]);
 
   // Load live data & subscribe to requestService, staff portalConfigService, and apartment stays
@@ -272,31 +222,13 @@ export const GuestPortalPage: React.FC = () => {
       setBranding(portalConfigService.getBranding());
     };
 
-    const refreshGuestNameFromPMS = async () => {
-      if (!isDemoMode) return;
-      const unitCode = session.apartmentRef.split(' - ')[0];
-      const latestRes = await mockPMSAdapter.getReservationByApartmentUnit(unitCode);
-      if (latestRes && latestRes.primaryGuest.fullName !== session.guestName) {
-        const updatedSession: PortalSession = {
-          ...session,
-          guestName: latestRes.primaryGuest.fullName,
-          apartmentRef: `${latestRes.apartment.unitNumber} - ${latestRes.apartment.name}`,
-        };
-        setSession(updatedSession);
-        sessionStorage.setItem('guestcare_active_session', JSON.stringify(updatedSession));
-      }
-    };
 
     loadData();
     const unsubReq = requestService.subscribe(loadData);
     const unsubCfg = portalConfigService.subscribe(loadData);
-    const unsubPms = mockPMSAdapter.subscribe(() => {
-      void refreshGuestNameFromPMS();
-    });
     return () => {
       unsubReq();
       unsubCfg();
-      unsubPms();
     };
   }, [session]);
 
@@ -424,28 +356,35 @@ export const GuestPortalPage: React.FC = () => {
     return (
       <div className="porcelain-canvas flex min-h-[100dvh] flex-col items-center justify-center p-5 text-center">
         <div className="bezel-shell max-w-md w-full rounded-[1.5rem] p-1.5">
-          <div className="bezel-core rounded-[1.15rem] p-7 space-y-4">
-            <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-2xl bg-rose-50 ring-1 ring-rose-200/80 text-rose-600">
-              <AlertCircle className="h-5 w-5" />
+          <div className="bezel-core rounded-[1.15rem] p-7 space-y-5">
+            <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-teal-50 ring-1 ring-teal-200 text-teal-800">
+              <QrCode className="h-6 w-6" />
             </div>
-            <div className="space-y-1">
-              <h2 className="text-base font-semibold tracking-[-0.02em] text-slate-900">
-                Access Restricted
+            <div className="space-y-2">
+              <h2 className="text-xl font-semibold tracking-tight text-slate-900">
+                {accessUnit ? `Welcome to Apartment ${accessUnit}` : 'GuestCare access'}
               </h2>
-              <p className="text-xs text-slate-500 leading-relaxed">{authError}</p>
+              <p className="text-sm text-slate-600 leading-relaxed">
+                {accessUnit ? 'Enter the stay access code from reception to open your private guest portal.' : 'Scan the permanent QR label inside your apartment.'}
+              </p>
             </div>
-            <div className="pt-1">
-              <Button
-                variant="outline"
-                className="w-full text-xs rounded-xl"
-                onClick={() => {
-                  sessionStorage.removeItem('guestcare_token');
-                  window.location.href = '/';
-                }}
-              >
-                Return to Home
-              </Button>
-            </div>
+            {accessUnit && (
+              <form className="space-y-3 text-left" onSubmit={unlockStay}>
+                <label htmlFor="stay-access-code" className="block text-sm font-semibold text-slate-700">Stay access code</label>
+                <input id="stay-access-code" value={stayAccessCode} onChange={e => setStayAccessCode(e.target.value.toUpperCase())}
+                  autoComplete="one-time-code" autoCapitalize="characters" spellCheck={false} maxLength={22} required
+                  placeholder="XXXX-XXXX-XXXX" className="w-full rounded-xl border border-slate-300 px-3 py-3 text-center font-mono text-base tracking-wider focus:outline-none focus:ring-2 focus:ring-teal-600" />
+                {authError && <p role="alert" className="rounded-lg bg-rose-50 p-2.5 text-sm text-rose-700">{authError}</p>}
+                <Button type="submit" className="w-full rounded-xl" loading={unlocking}>Unlock Guest Portal</Button>
+              </form>
+            )}
+            {!accessUnit && authError && <p role="alert" className="text-sm text-rose-700">{authError}</p>}
+            <p className="text-xs text-slate-500">Need a code? Contact reception.</p>
+            <Button variant="outline" className="w-full text-xs rounded-xl" onClick={() => {
+              clearGuestCredential();
+              sessionStorage.removeItem('guestcare_apartment_unit');
+              window.location.href = '/';
+            }}>Return to Home</Button>
           </div>
         </div>
       </div>

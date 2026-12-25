@@ -6,7 +6,6 @@ import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { notificationService } from '@/features/notifications/notificationService';
 import { portalConfigService } from '@/features/config/portalConfigService';
 import { NotificationItem } from '@/types/guestcare';
-import { QRGeneratorModal } from '@/features/staff/components/QRGeneratorModal';
 import {
   LayoutDashboard,
   Inbox,
@@ -60,7 +59,6 @@ const ALL_NAV_ITEMS = NAV_GROUPS.flatMap(g => g.items);
 export const StaffLayout: React.FC = () => {
   const location = useLocation();
   const navigate = useNavigate();
-  const [qrModalOpen, setQrModalOpen] = useState(false);
   const [notifsOpen, setNotifsOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [notifications, setNotifications] = useState<NotificationItem[]>([]);
@@ -135,7 +133,7 @@ export const StaffLayout: React.FC = () => {
           type="button"
           onClick={() => {
             setMobileMenuOpen(false);
-            setQrModalOpen(true);
+            navigate('/staff/qr-codes');
           }}
           className="group flex w-full items-center justify-between rounded-xl bg-[#F2F7F5] hover:bg-[#E5F2EE] px-3 py-2.5 text-xs font-semibold text-[#0F4C40] ring-1 ring-[#0F4C40]/[0.12] active:scale-[0.985] transition-all"
         >
@@ -143,7 +141,7 @@ export const StaffLayout: React.FC = () => {
             <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-white text-[#0F4C40] ring-1 ring-[#0F4C40]/10 shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-1">
               <QrCode className="h-3.5 w-3.5 stroke-[1.75]" />
             </div>
-            <span>Generate Room QR</span>
+            <span>Apartment QR Codes</span>
           </div>
           <ChevronRight className="h-3.5 w-3.5 text-[#0F4C40]/60 group-hover:translate-x-0.5 transition-transform" />
         </button>
@@ -331,8 +329,6 @@ export const StaffLayout: React.FC = () => {
         </main>
       </div>
 
-      {/* QR Generator Modal */}
-      <QRGeneratorModal isOpen={qrModalOpen} onClose={() => setQrModalOpen(false)} />
     </div>
   );
 };

@@ -84,7 +84,7 @@ class TokenService {
    * Generates a new cryptographic portal token for an eligible PMS reservation
    * and persists the SHA-256 hash to Supabase `guestcare.portal_sessions` for cross-device scanning.
    */
-  async createPortalSession(reservationId: string, gracePeriodHours = 2): Promise<GeneratedTokenResult> {
+  async createPortalSession(reservationId: string, gracePeriodHours = 2, demoToken?: string): Promise<GeneratedTokenResult> {
     const pms = pmsService.getAdapter();
     const eligibility = await pms.verifyStayEligibility(reservationId);
 
@@ -93,7 +93,7 @@ class TokenService {
     }
 
     const res = eligibility.reservation;
-    const rawToken = generateSecureToken();
+    const rawToken = isDemoMode && demoToken ? demoToken : generateSecureToken();
     const tokenHash = await hashToken(rawToken);
 
     const checkIn = new Date(res.checkInDate);

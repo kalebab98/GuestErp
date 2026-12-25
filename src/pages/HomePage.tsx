@@ -106,7 +106,7 @@ export const HomePage: React.FC = () => {
                 <QrCode className="h-[18px] w-[18px] text-teal-300/90" />
                 <h2 className="text-sm font-semibold text-white">Per-Apartment QR</h2>
                 <p className="text-xs text-slate-400 leading-relaxed">
-                  Dedicated QR codes for apartments 1A through 8B with instant print and token reset.
+                  Permanent apartment QR labels, with a private stay access code from reception.
                 </p>
               </div>
 

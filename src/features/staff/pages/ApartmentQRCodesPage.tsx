@@ -1,8 +1,7 @@
-import { isDemoMode } from '@/lib/supabase';
 import React, { useState, useEffect, useCallback } from 'react';
-import { BUILDING_INFO, mockPMSAdapter } from '@/features/pms/mockAdapter';
+import { mockPMSAdapter } from '@/features/pms/mockAdapter';
 import { portalConfigService, ContactAndBuildingConfig } from '@/features/config/portalConfigService';
-import { tokenService } from '@/lib/tokenService';
+import { apartmentPortalUrl, formatStayAccessCode, getStaffStayAccessCode } from '@/lib/apartmentAccess';
 import { generateQRCodeDataUrl } from '@/lib/crypto';
 import { PMSApartment, PMSStayStatus } from '@/types/pms';
 import { Button } from '@/components/ui/Button';
@@ -31,6 +30,8 @@ interface ApartmentQRState {
   portalUrl: string;
   qrDataUrl: string;
   loading: boolean;
+  accessCode: string | null;
+  accessError?: string;
 }
 
 export const ApartmentQRCodesPage: React.FC = () => {
@@ -62,43 +63,28 @@ export const ApartmentQRCodesPage: React.FC = () => {
   const buildQRForApartment = useCallback(
     async (apt: PMSApartment, forceRotate = false): Promise<ApartmentQRState> => {
       const res = await mockPMSAdapter.getReservationByApartmentUnit(apt.unitNumber);
-      const baseUrl = typeof window !== 'undefined' ? window.location.origin : 'http://localhost:3000';
-
-      if (res && res.stayStatus === 'checked_in') {
+      const portalUrl = apartmentPortalUrl(apt.unitNumber, window.location.origin);
+      const qrDataUrl = await generateQRCodeDataUrl(portalUrl);
+      const checkedIn = res?.stayStatus === 'checked_in';
+      let accessCode: string | null = null;
+      let accessError: string | undefined;
+      if (checkedIn && res) {
         try {
-          const generated = await tokenService.getOrCreateUnitSession(
-            apt.unitNumber,
-            res.id,
-            forceRotate
-          );
-          const fullPortalUrl = `${baseUrl}/portal?token=${generated.rawToken}&unit=${apt.unitNumber}`;
-          const qrDataUrl = await generateQRCodeDataUrl(fullPortalUrl);
-          return {
-            apartment: apt,
-            reservationId: res.id,
-            guestLabel: res.primaryGuest.fullName,
-            stayStatus: 'Active Stay',
-            portalUrl: fullPortalUrl,
-            qrDataUrl,
-            loading: false,
-          };
-        } catch {
-          // Fallback below
+          accessCode = await getStaffStayAccessCode(apt.unitNumber, res.id, forceRotate);
+          if (!accessCode) accessError = 'Access opens during the current checked-in stay. Verify the dates.';
+        } catch (error) {
+          accessError = error instanceof Error ? error.message : 'Could not retrieve the stay access code.';
         }
       }
-
-      const fallbackUrl = isDemoMode ? `${baseUrl}/portal?unit=${apt.unitNumber}` : '';
-      const qrDataUrl = fallbackUrl ? await generateQRCodeDataUrl(fallbackUrl) : '';
       return {
         apartment: apt,
-        reservationId: res?.id || `UNIT-${apt.unitNumber}`,
-        guestLabel:
-          res?.stayStatus === 'booked'
-            ? `Arriving: ${res.primaryGuest.fullName}`
-            : 'Ready for Check-in',
-        stayStatus: res?.stayStatus === 'booked' ? 'Upcoming' : 'Vacant',
-        portalUrl: fallbackUrl,
+        reservationId: res?.id || '',
+        guestLabel: checkedIn && res ? res.primaryGuest.fullName : res?.stayStatus === 'booked' ? `Arriving: ${res.primaryGuest.fullName}` : 'Ready for Check-in',
+        stayStatus: checkedIn ? 'Active Stay' : res?.stayStatus === 'booked' ? 'Upcoming' : 'Vacant',
+        portalUrl,
         qrDataUrl,
+        accessCode,
+        accessError,
         loading: false,
       };
     },
@@ -107,11 +93,13 @@ export const ApartmentQRCodesPage: React.FC = () => {
 
   useEffect(() => {
     let cancelled = false;
+    let generation = 0;
     async function initAll() {
+      const currentGeneration = ++generation;
       setInitializing(true);
       const allApts = mockPMSAdapter.listAllBuildingApartments();
       const results = await Promise.all(allApts.map(apt => buildQRForApartment(apt)));
-      if (!cancelled) {
+      if (!cancelled && currentGeneration === generation) {
         setCards(results);
         setInitializing(false);
       }
@@ -166,28 +154,45 @@ export const ApartmentQRCodesPage: React.FC = () => {
   };
 
   const handleRegenerate = async (unitNumber: string) => {
-    setCards(prev =>
-      prev.map(c => (c.apartment.unitNumber === unitNumber ? { ...c, loading: true } : c))
-    );
-    const apt = mockPMSAdapter
-      .listAllBuildingApartments()
-      .find(a => a.unitNumber === unitNumber);
-    if (!apt) return;
-
     const existing = cards.find(c => c.apartment.unitNumber === unitNumber);
+    if (!existing || existing.stayStatus !== 'Active Stay') return;
+    if (existing.accessCode && !window.confirm('Reset this stay access code? The printed QR stays the same, but the old code and guest sessions will stop working.')) return;
+    setCards(prev => prev.map(c => c.apartment.unitNumber === unitNumber ? { ...c, loading: true } : c));
     try {
-    if (existing?.reservationId) {
-      await tokenService.revokeAllForReservation(existing.reservationId, 'Manual QR rotation by staff');
-    }
-
-    const refreshed = await buildQRForApartment(apt, true);
-    setCards(prev =>
-      prev.map(c => (c.apartment.unitNumber === unitNumber ? refreshed : c))
-    );
+      const refreshed = await buildQRForApartment(existing.apartment, true);
+      setCards(prev => prev.map(c => c.apartment.unitNumber === unitNumber ? refreshed : c));
+      if (refreshed.accessError) window.alert(refreshed.accessError);
     } catch (error) {
-      setCards(prev => prev.map(c => c.apartment.unitNumber === unitNumber ? { ...c, loading: false, qrDataUrl: '', portalUrl: '' } : c));
-      window.alert(error instanceof Error ? error.message : 'Could not rotate QR pass.');
+      setCards(prev => prev.map(c => c.apartment.unitNumber === unitNumber ? { ...c, loading: false } : c));
+      window.alert(error instanceof Error ? error.message : 'Could not reset the access code.');
     }
+  };
+
+  // Print only permanent labels. Never include the guest name, dates, or secret.
+  const handlePrintAll = () => {
+    const available = cards.filter(card => card.qrDataUrl);
+    if (!available.length) return;
+    const popup = window.open('', '_blank', 'width=900,height=900');
+    if (!popup) { window.alert('Allow pop-ups to print the apartment QR cards.'); return; }
+    const doc = popup.document;
+    doc.title = 'GuestCare apartment QR labels';
+    const style = doc.createElement('style');
+    style.textContent = '@page{size:A4;margin:10mm}body{font:16px system-ui;color:#0f172a;margin:0}.labels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8mm}article{border:1px solid #cbd5e1;border-radius:12px;padding:8mm;text-align:center;break-inside:avoid;page-break-inside:avoid}h2{font-size:24px;margin:0 0 3mm}img{width:47mm;height:47mm;display:block;margin:0 auto}p{font-size:13px;margin:3mm 0 0}';
+    doc.head.appendChild(style);
+    const grid = doc.createElement('main');
+    grid.className = 'labels';
+    const loaded = available.map(card => {
+      const item = doc.createElement('article');
+      const title = doc.createElement('h2'); title.textContent = `Apartment ${card.apartment.unitNumber}`;
+      const qr = doc.createElement('img'); qr.alt = `Apartment ${card.apartment.unitNumber} QR`;
+      const ready = new Promise<void>((resolve) => { qr.onload = () => resolve(); qr.onerror = () => resolve(); });
+      qr.src = card.qrDataUrl;
+      const note = doc.createElement('p'); note.textContent = 'Scan for GuestCare services. Enter the access code provided by reception.';
+      item.append(title, qr, note); grid.appendChild(item);
+      return ready;
+    });
+    doc.body.appendChild(grid);
+    void Promise.all(loaded).then(() => { if (!popup.closed) { popup.focus(); popup.print(); } });
   };
 
   const handleCopy = (unitNumber: string, url: string) => {
@@ -252,19 +257,20 @@ export const ApartmentQRCodesPage: React.FC = () => {
             <div className="space-y-2">
               <div className="inline-flex items-center gap-1.5 rounded-full bg-white/[0.08] ring-1 ring-white/[0.14] px-3 py-1 text-[11px] font-medium text-teal-100">
                 <Building2 className="h-3.5 w-3.5 text-teal-300" />
-                <span>16 Apartments (1A – 8B) • Ground Floor Medical Store</span>
+                <span>{cards.length} Apartments</span>
               </div>
               <h1 className="text-[22px] sm:text-[26px] font-bold tracking-[-0.03em] text-white leading-tight">
                 Apartments & QR Codes
               </h1>
               <p className="text-xs sm:text-[13.5px] text-teal-100/80 max-w-xl font-normal leading-relaxed">
-                Edit guest stays, download room PNGs, copy live links, print for room plaques, or rotate tokens on check-in.
+                Print each apartment QR once. Update the stay at reception and share the current access code with the guest.
               </p>
             </div>
 
             <button
               type="button"
-              onClick={() => window.print()}
+              onClick={handlePrintAll}
+              disabled={initializing || !cards.length}
               className="print:hidden self-start sm:self-auto inline-flex items-center gap-1.5 rounded-full bg-white hover:bg-teal-50 text-[#0B231E] font-semibold text-xs px-4 h-9 shadow-[0_6px_20px_-6px_rgba(0,0,0,0.4)] active:scale-95 transition-all shrink-0"
             >
               <Printer className="h-3.5 w-3.5" />
@@ -275,7 +281,7 @@ export const ApartmentQRCodesPage: React.FC = () => {
       </div>
 
       {/* Ground Floor Medical Store Card (Porcelain) */}
-      <div className="porcelain-card rounded-2xl border border-slate-200/75 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      {contact.medicalStoreName && <div className="porcelain-card rounded-2xl border border-slate-200/75 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div className="flex items-start sm:items-center gap-3">
           <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-rose-50 ring-1 ring-rose-200/70 text-rose-600">
             <Cross className="h-[18px] w-[18px]" />
@@ -306,7 +312,7 @@ export const ApartmentQRCodesPage: React.FC = () => {
             {contact.medicalStorePhone}
           </a>
         </div>
-      </div>
+      </div>}
 
       {/* Floor Filter Pills (1A-8B) + Spotlight Search */}
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 print:hidden">
@@ -320,9 +326,9 @@ export const ApartmentQRCodesPage: React.FC = () => {
                 : 'bg-white text-slate-600 ring-1 ring-slate-900/[0.07] hover:ring-[#0F4C40]/35'
             }`}
           >
-            All (16)
+            All ({cards.length})
           </button>
-          {BUILDING_INFO.floors.map(floor => (
+          {[...new Set(cards.map(card => card.apartment.floor))].sort((a,b) => a-b).map(floor => (
             <button
               key={floor}
               type="button"
@@ -350,7 +356,8 @@ export const ApartmentQRCodesPage: React.FC = () => {
         </div>
       </div>
 
-      {/* 16 Apartment QR Code Cards Grid */}
+      {!initializing && !filteredCards.length && <p role="status" className="p-4 text-sm text-slate-600">{cards.length ? 'No apartments match your search.' : 'No apartments are available from the database.'}</p>}
+      {/* Permanent apartment QR code cards */}
       {initializing ? (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
           {Array.from({ length: 8 }).map((_, i) => (
@@ -417,7 +424,7 @@ export const ApartmentQRCodesPage: React.FC = () => {
                       <RefreshCw className="h-5 w-5 animate-spin text-[#0F4C40]" />
                     </div>
                   ) : !card.qrDataUrl ? (
-                    <div className="h-36 w-36 flex items-center justify-center text-center text-xs text-slate-500 p-3">No valid QR pass. Check in the guest or regenerate the pass.</div>
+                    <div className="h-36 w-36 flex items-center justify-center text-center text-xs text-slate-500 p-3">QR unavailable. Refresh the page.</div>
                   ) : (
                     <img
                       src={card.qrDataUrl}
@@ -425,14 +432,26 @@ export const ApartmentQRCodesPage: React.FC = () => {
                       className="h-36 w-36 rounded-xl bg-white p-1.5 ring-1 ring-slate-900/[0.06] shadow-[0_2px_8px_-4px_rgba(15,23,42,0.12)] object-contain"
                     />
                   )}
-                  <span className="mt-2.5 text-xs font-semibold text-slate-800 truncate max-w-full">
+                  <span className="print:hidden mt-2.5 text-xs font-semibold text-slate-800 truncate max-w-full">
                     {card.guestLabel}
                   </span>
                   <span className="text-[10px] font-mono text-slate-400">
-                    Apt {card.apartment.unitNumber} Portal Pass
+                    Apartment {card.apartment.unitNumber} • Permanent QR
                   </span>
                 </div>
 
+                {isActive && (
+                  <div className="print:hidden mb-3 rounded-xl border border-teal-100 bg-teal-50/50 px-3 py-2 text-center">
+                    <p className="text-[10px] font-semibold uppercase tracking-wide text-teal-800">Current stay access code</p>
+                    {card.accessCode ? (
+                      <button type="button" onClick={() => void navigator.clipboard.writeText(formatStayAccessCode(card.accessCode!))}
+                        className="font-mono text-sm font-bold tracking-wider text-slate-900 mt-1" title="Copy stay access code" aria-label={`Copy stay access code for apartment ${card.apartment.unitNumber}`}>
+                        {formatStayAccessCode(card.accessCode)}
+                      </button>
+                    ) : <p role="status" className="text-xs text-amber-800 mt-1">{card.accessError || 'Access code not available yet.'}</p>}
+                    <p className="text-[10px] text-slate-500 mt-1">Share privately at check-in. Do not print the code on the apartment label.</p>
+                  </div>
+                )}
                 {/* Action Buttons */}
                 <div className="grid grid-cols-4 gap-1.5 pt-0.5 print:hidden">
                   <button
@@ -474,12 +493,13 @@ export const ApartmentQRCodesPage: React.FC = () => {
 
                   <button
                     type="button"
-                    onClick={() => handleRegenerate(card.apartment.unitNumber)}
+                    onClick={() => void handleRegenerate(card.apartment.unitNumber)}
                     className="flex flex-col items-center justify-center gap-0.5 rounded-xl bg-[#F6F8FA] hover:bg-amber-50 hover:text-amber-700 text-slate-700 ring-1 ring-slate-900/[0.05] py-1.5 text-[10px] font-semibold active:scale-95 transition-all"
-                    title="Rotate QR Token"
+                    disabled={!isActive || card.loading}
+                    title="Reset stay access code"
                   >
                     <RefreshCw className={`h-3.5 w-3.5 ${card.loading ? 'animate-spin' : ''}`} />
-                    <span>Reset</span>
+                    <span>Reset code</span>
                   </button>
                 </div>
               </div>

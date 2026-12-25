@@ -76,3 +76,23 @@ website are unchanged. The new SQL migrations and rollback-only acceptance tests
   session validity is confirmed in the database.
 - The migration is intentionally staged separately, not silently run against
   production. New staff accounts and real property data are prerequisites.
+
+## Permanent apartment QR labels
+
+Apply `20261225000009_permanent_apartment_qr.sql` after the authorization
+cutover. It is additive and does not change existing stay or request records.
+Use the deployed production URL to print the 16 apartment labels once. They
+contain only the unit locator (`/portal?unit=1A`), never a guest name or secret.
+At check-in, reception records the current stay in Apartments & QR Codes and
+shares the displayed 12-character stay access code privately. The code is
+retrieved from a staff-only Supabase RPC; refreshes and multiple staff devices
+retrieve the same code for the same active stay. A new stay gets a new code.
+Always mark a guest checked out before checking in another guest, even when
+both guests have the same name. Reset code revokes the current stay's existing
+passes, not the permanent printed QR. Guests already using an older secure QR
+link can still use that link until checkout/revocation.
+
+The SQL acceptance test `supabase/tests/permanent_apartment_qr.sql` checks
+permission boundaries, code reuse, apartment isolation, reset, checkout and
+replacement, in a transaction that rolls back. Run `npm run test:db-local` and
+`npm run test:e2e` with an isolated demo server before changing production.
