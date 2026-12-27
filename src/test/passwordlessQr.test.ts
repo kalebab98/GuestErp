@@ -1,38 +1,99 @@
 import React from 'react';
-import {afterEach,beforeEach,describe,expect,it} from 'vitest';
-import {render,screen,fireEvent,cleanup,waitFor} from '@testing-library/react';
+import {afterEach,beforeEach,describe,expect,it,vi} from 'vitest';
+import {render,screen,fireEvent,cleanup,waitFor,act} from '@testing-library/react';
 import {MemoryRouter} from 'react-router-dom';
 import {GuestLanguageProvider,GUEST_LANGUAGE_KEY} from '@/features/guest/i18n/GuestLanguage';
 import {GuestPortalPage} from '@/features/guest/pages/GuestPortalPage';
-import {getActiveGuestToken,getRememberedGuest} from '@/lib/guestAccessStorage';
+import {getActiveGuestToken,getRememberedGuest,REMEMBERED_GUEST_KEY,rememberVerifiedGuest} from '@/lib/guestAccessStorage';
 import {startQrGuestSession,setStaffQrPaused} from '@/lib/apartmentAccess';
 import {tokenService} from '@/lib/tokenService';
 import {stayMessagingService} from '@/features/messaging/stayMessagingService';
 
 const h=React.createElement;
-describe('Passwordless permanent QR welcome',()=>{
+function openPortal(path='/portal?unit=1A',strict=false) {
+  const portal=h(MemoryRouter,{initialEntries:[path]},h(GuestLanguageProvider,{children:h(GuestPortalPage)}));
+  return render(strict?h(React.StrictMode,null,portal):portal);
+}
+
+describe('Direct passwordless permanent QR entry',()=>{
   beforeEach(()=>{localStorage.clear();sessionStorage.clear();});
-  afterEach(()=>cleanup());
-  it('new scan shows welcome, all languages and continue, never a PIN; remembers the chosen language and opens the portal',async()=>{
-    render(h(MemoryRouter,{initialEntries:['/portal?unit=1A']},h(GuestLanguageProvider,{children:h(GuestPortalPage)})));
-    await waitFor(()=>expect(screen.getByRole('heading',{name:'Welcome to Apartment 1A'})).toBeTruthy());
-    expect(screen.getByRole('button',{name:'简体中文'})).toBeTruthy();
+  afterEach(()=>{cleanup();vi.restoreAllMocks();});
+  it('opens the guest portal immediately, preserves the language picker and reuses its credential across reloads',async()=>{
+    openPortal('/portal?unit=1A',true);
+    await screen.findByRole('heading',{name:'How can we help?'});
+    expect(screen.queryByRole('heading',{name:'Welcome to Apartment 1A'})).toBeNull();
+    expect(screen.queryByRole('button',{name:/^Continue$/})).toBeNull();
     expect(screen.queryByLabelText('Stay access code')).toBeNull();
-    expect(screen.queryByRole('textbox')).toBeNull();
-    expect(getActiveGuestToken()).toBeNull();
-    fireEvent.click(screen.getByRole('button',{name:'Français'}));
-    expect(screen.getByRole('button',{name:'Continuer'})).toBeTruthy();
-    fireEvent.click(screen.getByRole('button',{name:'Continuer'}));
-    await waitFor(()=>expect(getRememberedGuest()?.unit).toBe('1A'));
-    await waitFor(()=>expect(screen.queryByRole('button',{name:'Continuer'})).toBeNull());
-    expect(localStorage.getItem(GUEST_LANGUAGE_KEY)).toBe('fr');
+    expect(getRememberedGuest()?.unit).toBe('1A');
     expect(getActiveGuestToken()?.length).toBe(64);
+    // StrictMode replays the effect but one QR scan consumes only one session.
+    expect(await tokenService.listDemoQrSessions()).toHaveLength(1);
+    fireEvent.change(screen.getByRole('combobox',{name:'Language'}),{target:{value:'fr'}});
+    await screen.findByRole('heading',{name:'Comment pouvons-nous vous aider ?'});
+    expect(localStorage.getItem(GUEST_LANGUAGE_KEY)).toBe('fr');
     const token=getActiveGuestToken()!;
     cleanup();
     sessionStorage.clear();
-    render(h(MemoryRouter,{initialEntries:['/portal?unit=1A']},h(GuestLanguageProvider,{children:h(GuestPortalPage)})));
-    await waitFor(()=>expect(getActiveGuestToken()).toBe(token));
-    expect(screen.queryByRole('button',{name:'Continuer'})).toBeNull();
+    openPortal();
+    await screen.findByRole('heading',{name:'Comment pouvons-nous vous aider ?'});
+    expect(getActiveGuestToken()).toBe(token);
+    expect(await tokenService.listDemoQrSessions()).toHaveLength(1);
+  });
+  it('does not automatically create a session without an explicit apartment QR, or after sign-out in another tab',async()=>{
+    openPortal('/portal');
+    await screen.findByText('Scan the permanent QR label inside your apartment.');
+    expect(getActiveGuestToken()).toBeNull();
+    cleanup();
+    openPortal();
+    await screen.findByRole('heading',{name:'How can we help?'});
+    const saved=localStorage.getItem(REMEMBERED_GUEST_KEY)!;
+    act(()=>{
+      localStorage.removeItem(REMEMBERED_GUEST_KEY);
+      window.dispatchEvent(new StorageEvent('storage',{key:REMEMBERED_GUEST_KEY,oldValue:saved,newValue:null}));
+    });
+    await screen.findByText('Signed out on this device.');
+    expect(screen.queryByRole('heading',{name:'How can we help?'})).toBeNull();
+    expect(getActiveGuestToken()).toBeNull();
+    expect(getRememberedGuest()).toBeNull();
+    expect(await tokenService.listDemoQrSessions()).toHaveLength(1);
+  });
+  it('automatically replaces a revoked device session on a fresh QR opening, never exposing the old scope',async()=>{
+    const old=await startQrGuestSession('1A');
+    const oldSession=(await tokenService.validateToken(old)).session!;
+    rememberVerifiedGuest(old,'1A',true);
+    await stayMessagingService.sendGuest(oldSession,'Old private message');
+    await tokenService.revokeSession(oldSession.id,'Expired stay');
+    openPortal();
+    await screen.findByRole('heading',{name:'How can we help?'});
+    const current=getActiveGuestToken()!;
+    expect(current).not.toBe(old);
+    const currentSession=(await tokenService.validateToken(current)).session!;
+    expect(currentSession.reservationRef).not.toBe(oldSession.reservationRef);
+    expect(await stayMessagingService.guestMessages(currentSession)).toEqual([]);
+  });
+  it('shows a recovery notice for a paused apartment; retry works after reception enables access',async()=>{
+    await setStaffQrPaused('1A',true);
+    openPortal();
+    await screen.findByText('Guest access is not available yet. Please contact reception.');
+    expect(screen.queryByRole('heading',{name:'How can we help?'})).toBeNull();
+    expect(getActiveGuestToken()).toBeNull();
+    await setStaffQrPaused('1A',false);
+    fireEvent.click(screen.getByRole('button',{name:'Retry connection'}));
+    await screen.findByRole('heading',{name:'How can we help?'});
+    expect(getActiveGuestToken()?.length).toBe(64);
+  });
+  it('never replaces a remembered credential on a temporary validation error',async()=>{
+    const token=await startQrGuestSession('1A');
+    rememberVerifiedGuest(token,'1A',true);
+    vi.spyOn(tokenService,'validateToken').mockResolvedValueOnce({valid:false,retryable:true,error:'Could not verify your stay. Please try again.'});
+    openPortal();
+    await screen.findByRole('button',{name:'Retry connection'});
+    expect(getActiveGuestToken()).toBeNull();
+    expect(getRememberedGuest()?.token).toBe(token);
+    fireEvent.click(screen.getByRole('button',{name:'Retry connection'}));
+    await screen.findByRole('heading',{name:'How can we help?'});
+    expect(getActiveGuestToken()).toBe(token);
+    expect(await tokenService.listDemoQrSessions()).toHaveLength(1);
   });
   it('creates distinct browser scopes, hides booking names and isolates direct messages',async()=>{
     const a=await startQrGuestSession('1A'),b=await startQrGuestSession('1A');

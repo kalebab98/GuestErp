@@ -10,7 +10,7 @@ import {Button} from '@/components/ui/Button';
 export function GuestMessagesPage(){
   const {t} = useGuestLanguage();
   const navigate=useNavigate();
-  const {session,loading:verifying,accessUnit}=useGuestStay();
+  const {session,loading:verifying}=useGuestStay();
   const [messages,setMessages]=useState<StayMessage[]>([]);
   const [error,setError]=useState('');
   const [loading,setLoading]=useState(true);
@@ -23,15 +23,15 @@ export function GuestMessagesPage(){
       if(run!==generation.current)return;
       const message=e instanceof Error?e.message:'Unable to load messages.';
       if(/invalid or expired access pass|stay access has expired/i.test(message)){
-        setMessages([]);navigate(accessUnit ? `/portal?unit=${encodeURIComponent(accessUnit)}` : '/portal',{replace:true});return;
+        setMessages([]);navigate('/portal',{replace:true});return;
       }
       setError(message);
     }
     finally{if(run===generation.current)setLoading(false);}
-  },[session,navigate,accessUnit]);
+  },[session,navigate]);
   useEffect(()=>{if(!session)return;void refresh();const timer=window.setInterval(()=>{if(!document.hidden)void refresh();},7000);window.addEventListener('focus',refresh);return()=>{window.clearInterval(timer);window.removeEventListener('focus',refresh);};},[session,refresh]);
   if(verifying)return <main role="status" className="min-h-[100dvh] flex items-center justify-center p-6 text-sm text-slate-600">{t("Verifying your stay…")}</main>;
-  if(!session)return <Navigate to={accessUnit ? `/portal?unit=${encodeURIComponent(accessUnit)}` : '/portal'} replace/>;
+  if(!session)return <Navigate to="/portal" replace/>;
   return <div className="porcelain-canvas min-h-[100dvh] pb-10">
     <header className="bg-white/85 border-b border-slate-200 sticky top-0 z-20 backdrop-blur"><div className="max-w-5xl mx-auto px-4 sm:px-8 h-16 flex items-center justify-between"><Button variant="outline" onClick={()=>navigate('/portal')}><ArrowLeft className="h-4 w-4"/> {t("Portal")}</Button><LanguagePicker /><Button variant="outline" onClick={()=>void refresh()} aria-label={t("Refresh messages")}><RefreshCw className="h-4 w-4"/></Button></div></header>
     <main className="max-w-5xl mx-auto px-4 sm:px-8 py-6 sm:py-9 space-y-5">

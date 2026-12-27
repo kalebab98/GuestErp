@@ -12,7 +12,7 @@ import {
   PopularServiceConfig,
 } from '@/features/config/portalConfigService';
 import { Category, GuestRequest, FAQItem, LocalServiceProvider } from '@/types/guestcare';
-import { GuestWelcome } from '../components/GuestWelcome';
+import { GuestAccessNotice } from '../components/GuestAccessNotice';
 import { StayGuideCard } from "../components/StayGuideCard";
 import { ServiceGrid } from '../components/ServiceGrid';
 import { PopularServicesRow, PopularServiceItem } from '../components/PopularServicesRow';
@@ -61,7 +61,7 @@ export const GuestPortalPage: React.FC = () => {
   const navigate = useNavigate();
   const tokenParam = searchParams.get('token');
   const unitParam = searchParams.get('unit');
-  const {session, loading, error: authError, retryable, accessUnit, unlocking, continueStay, forget, retry} = useGuestStay(unitParam, tokenParam);
+  const {session, loading, error: authError, retryable, accessUnit, forget, retry} = useGuestStay(unitParam, tokenParam);
 
   const [categories, setCategories] = useState<Category[]>([]);
   const [myRequests, setMyRequests] = useState<GuestRequest[]>([]);
@@ -276,7 +276,7 @@ export const GuestPortalPage: React.FC = () => {
 
   if (loading) {
     return (
-      <div className="porcelain-canvas flex min-h-[100dvh] flex-col items-center justify-center p-4">
+      <div role="status" className="porcelain-canvas flex min-h-[100dvh] flex-col items-center justify-center p-4">
         <div className="flex flex-col items-center space-y-3">
           <div className="h-8 w-8 animate-spin rounded-full border-2 border-[#0F4C40] border-t-transparent" />
           <p className="text-xs font-medium tracking-[-0.01em] text-slate-500">
@@ -288,9 +288,8 @@ export const GuestPortalPage: React.FC = () => {
   }
 
   if (authError || !session) {
-    return <GuestWelcome unit={accessUnit} error={authError} busy={unlocking} retryable={retryable}
-      onContinue={()=>void continueStay()} onRetry={retry}
-      onForget={()=>{if(window.confirm(t('Start a new session? Your previous messages will not be available on this device.')))forget();}}
+    return <GuestAccessNotice error={authError}
+      onRetry={retryable || (unitParam !== null && accessUnit !== null) ? retry : undefined}
       onHome={()=>navigate('/')}/>;
   }
 
@@ -883,7 +882,7 @@ export const GuestPortalPage: React.FC = () => {
       </main>
 
       <footer className="mx-auto max-w-[1320px] px-4 sm:px-6 lg:px-10 pt-5 flex items-center justify-center">
-        <button type="button" onClick={() => forget()} className="inline-flex items-center gap-2 rounded-xl px-4 py-3 text-xs font-semibold text-slate-500 hover:bg-white hover:text-slate-800 focus-visible:ring-2 focus-visible:ring-teal-600">
+        <button type="button" onClick={() => { forget(); navigate('/', {replace:true}); }} className="inline-flex items-center gap-2 rounded-xl px-4 py-3 text-xs font-semibold text-slate-500 hover:bg-white hover:text-slate-800 focus-visible:ring-2 focus-visible:ring-teal-600">
           <LogOut className="h-4 w-4" /> {t("Sign out on this device")}
         </button>
       </footer>

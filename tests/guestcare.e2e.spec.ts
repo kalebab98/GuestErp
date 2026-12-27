@@ -60,11 +60,9 @@ test('permanent QR opens passwordlessly and isolates requests across apartments 
 
   const guest = await context.newPage();
   await guest.goto(urlA);
-  await expect(guest.getByRole('heading',{name:'Welcome to Apartment 1A'})).toBeVisible();
-  await expect(guest.getByRole('button',{name:'简体中文'})).toBeVisible();
-  await expect(guest.getByRole('button',{name:'Continue',exact:true})).toBeVisible();
-  await expect(guest.getByRole('heading', {name: 'How can we help?'})).toHaveCount(0);
-  await guest.getByRole('button', {name:'Continue',exact:true}).click();
+  await expect(guest.getByRole('heading',{name:'How can we help?'})).toBeVisible();
+  await expect(guest.getByRole('combobox',{name:'Language'})).toBeVisible();
+  await expect(guest.getByRole('button',{name:'Continue',exact:true})).toHaveCount(0);
   const services = guest.locator('section').filter({ has: guest.getByRole('heading', { name: 'How can we help?' }) });
   await expect(services).toBeVisible();
   const stayPanel = guest.getByRole('region', {name: 'Your stay'});
@@ -105,8 +103,6 @@ test('permanent QR opens passwordlessly and isolates requests across apartments 
 
   const otherGuest = await context.newPage();
   await otherGuest.goto(urlB);
-  await expect(otherGuest.getByRole('heading',{name:'Welcome to Apartment 1B'})).toBeVisible();
-  await otherGuest.getByRole('button',{name:'Continue',exact:true}).click();
   await expect(otherGuest.getByRole('heading', { name: 'How can we help?' })).toBeVisible();
   await otherGuest.goto('/portal/requests');
   await expect(otherGuest.getByText('Apt 1B', { exact: true })).toBeVisible();
@@ -174,8 +170,6 @@ test('permanent QR opens passwordlessly and isolates requests across apartments 
   await expect(cardA.getByText('Replacement QA Guest', {exact:true})).toBeVisible();
   await expect(linkA).toHaveAttribute('href', urlA);
   await guest.goto(urlA);
-  await expect(guest.getByRole('heading',{name:'Welcome to Apartment 1A'})).toBeVisible();
-  await guest.getByRole('button',{name:'Continue',exact:true}).click();
   await expect(guest.getByRole('heading',{name:'How can we help?'})).toBeVisible();
   await guest.goto('/portal/requests');
   await expect(guest.getByText(title,{exact:true})).toHaveCount(0);
@@ -197,7 +191,6 @@ test('direct desk chat is independent of service tickets and category photos are
   const urlB=(await b.getByTitle('Open Guest Portal').getAttribute('href'))!;
   const guest=await context.newPage();
   await guest.goto(urlA);
-  await guest.getByRole('button',{name:'Continue',exact:true}).click();
   const service=guest.locator('#service-categories-section').getByRole('button',{name:/Housekeeping/});
   await expect(service).toBeVisible();
   await expect(service.locator('img')).toHaveAttribute('src',/^data:image\/png;base64,/);
@@ -219,7 +212,6 @@ test('direct desk chat is independent of service tickets and category photos are
   await expect(guest.getByText('QA reply from reception',{exact:true})).toBeVisible();
   const other=await context.newPage();
   await other.goto(urlB);
-  await other.getByRole('button',{name:'Continue',exact:true}).click();
   await other.getByRole('button',{name:'Messages',exact:true}).filter({visible:true}).click();
   await expect(other.getByRole('heading',{name:'Start a conversation'})).toBeVisible();
   await expect(other.getByText('QA reply from reception',{exact:true})).toHaveCount(0);
@@ -239,7 +231,6 @@ test('front desk opens a contact chooser and feedback is removed from the mobile
   const url = (await room.getByTitle('Open Guest Portal').getAttribute('href'))!;
   const guest = await context.newPage();
   await guest.goto(url);
-  await guest.getByRole('button',{name:'Continue',exact:true}).click();
   await expect(guest.getByRole('heading',{name:'How can we help?'})).toBeVisible();
 
   const dialog = guest.getByRole('dialog',{name:'Contact Front Desk'});
@@ -300,7 +291,6 @@ test('remembered guest survives closing tabs, returns from the homepage, and loc
   const key = 'guestcare_remembered_stay_v1';
   let guest = await context.newPage();
   await guest.goto(url);
-  await guest.getByRole('button',{name:'Continue',exact:true}).click();
   await expect(guest.getByRole('heading',{name:'How can we help?'})).toBeVisible();
   const saved = await guest.evaluate(k=>JSON.parse(localStorage.getItem(k)!),key);
   expect(Object.keys(saved).sort()).toEqual(['token','unit']);
@@ -328,23 +318,24 @@ test('remembered guest survives closing tabs, returns from the homepage, and loc
   await expect(messages.getByText('QA message after returning',{exact:true})).toBeVisible();
 
   await guest.getByRole('button',{name:'Sign out on this device'}).click();
-  await expect(guest.getByRole('button',{name:'Continue',exact:true})).toBeVisible();
-  await expect(requests.getByRole('button',{name:'Continue',exact:true})).toBeVisible();
-  await expect(messages.getByRole('button',{name:'Continue',exact:true})).toBeVisible();
+  await expect(guest.getByText('Scan the apartment QR code to begin.')).toBeVisible();
+  await expect(requests.getByText('Scan the permanent QR label inside your apartment.')).toBeVisible();
+  await expect(messages.getByText('Scan the permanent QR label inside your apartment.')).toBeVisible();
   expect(await guest.evaluate(k=>localStorage.getItem(k),key)).toBeNull();
   await requests.close();
   await messages.close();
 
-  await guest.getByRole('button',{name:'Continue',exact:true}).click();
+  await guest.goto(url);
   await expect(guest.getByRole('heading',{name:'How can we help?'})).toBeVisible();
-  // The same browser cannot silently enter a different apartment's QR.
+  const newSaved=await guest.evaluate(k=>JSON.parse(localStorage.getItem(k)!),key);
+  expect(newSaved.token).not.toBe(saved.token);
+  // A real scan of another apartment opens that apartment, not the remembered one.
   const other = await context.newPage();
   await other.goto('/portal?unit=1B');
-  await expect(other.getByRole('button',{name:'Continue',exact:true})).toBeVisible();
-  await expect(other.getByText('Welcome to Apartment 1B')).toBeVisible();
+  await expect(other.getByRole('heading',{name:'How can we help?'})).toBeVisible();
+  await expect(other.getByText('Apt 1B',{exact:true}).first()).toBeVisible();
   await other.goto('/portal/requests');
-  await expect(other.getByRole('button',{name:'Continue',exact:true})).toBeVisible();
-  await expect(other.getByText('Welcome to Apartment 1B')).toBeVisible();
+  await expect(other.getByText('Apt 1B',{exact:true})).toBeVisible();
   await other.close();
 
   await guest.close();
@@ -353,14 +344,12 @@ test('remembered guest survives closing tabs, returns from the homepage, and loc
   await expect(cardA.getByText('QR access paused',{exact:true})).toBeVisible();
   guest = await context.newPage();
   await guest.goto(url);
-  await expect(guest.getByRole('button',{name:'Continue',exact:true})).toBeVisible();
-  expect(await guest.evaluate(k=>localStorage.getItem(k),key)).toBeNull();
-  await guest.getByRole('button',{name:'Continue',exact:true}).click();
   await expect(guest.getByText('Guest access is not available yet. Please contact reception.')).toBeVisible();
+  expect(await guest.evaluate(()=>sessionStorage.getItem('guestcare_token'))).toBeNull();
   page.once('dialog',dialog=>dialog.accept());
   await cardA.getByTitle('Enable QR access').click();
   await expect(cardA.getByText('Passwordless guest access',{exact:true})).toBeVisible();
-  await guest.getByRole('button',{name:'Continue',exact:true}).click();
+  await guest.getByRole('button',{name:'Retry connection'}).click();
   await expect(guest.getByRole('heading',{name:'How can we help?'})).toBeVisible();
   await guest.close();
 
@@ -369,8 +358,8 @@ test('remembered guest survives closing tabs, returns from the homepage, and loc
   await page.getByRole('button',{name:'Save Stay Changes'}).click();
   await expect(cardA.getByText('Vacant',{exact:false}).first()).toBeVisible();
   guest = await context.newPage();
-  await guest.goto('/portal');
-  await expect(guest.getByRole('button',{name:'Continue',exact:true})).toBeVisible();
+  await guest.goto(url);
+  await expect(guest.getByText('Guest access is not available yet. Please contact reception.')).toBeVisible();
   expect(await guest.evaluate(k=>localStorage.getItem(k),key)).toBeNull();
 });
 
@@ -391,7 +380,6 @@ test('prominent returning guest, translated stay guide and service fees, locale 
     localStorage.setItem(key,JSON.stringify({...current,stayGuide:guide}));
   },guide);
   await guest.reload();
-  await guest.getByRole('button',{name:'Continue',exact:true}).click();
   await expect(guest.getByRole('heading',{name:'How can we help?'})).toBeVisible();
   await expect(guest.getByRole('button',{name:/House rules & service fees/})).toBeVisible();
   await guest.getByRole('button',{name:/House rules & service fees/}).click();

@@ -48,12 +48,14 @@ async function syncGuestData() {
 /** All guest routes restore and validate the same per-tab stay before showing data. */
 export function useGuestStay(unitParam: string | null = null, tokenParam: string | null = null) {
   const [state, setState] = useState<StayState>(loadingState);
-  const [unlocking, setUnlocking] = useState(false);
   const [retryCount, setRetryCount] = useState(0);
   const [selectedUnit, setSelectedUnit] = useState<string | null>(() => getSelectedGuestUnit());
   const generation = useRef(0);
   const sessionToken = useRef<string | null>(null);
   const pendingLogin = useRef<{token:string;unit:string} | null>(null);
+  // React StrictMode can replay the mount effect. Share its in-flight issuance
+  // so opening a single QR does not create two independent device sessions.
+  const pendingIssue = useRef<{unit:string;promise:Promise<string>} | null>(null);
   const accessUnit = unitParam !== null ? normalizeApartmentUnit(unitParam) : selectedUnit;
   const routeKey = JSON.stringify([unitParam, tokenParam]);
   const [loadedRoute, setLoadedRoute] = useState<string | null>(null);
@@ -70,7 +72,6 @@ export function useGuestStay(unitParam: string | null = null, tokenParam: string
     const run = ++generation.current;
     setState(loadingState);
     setLoadedRoute(routeKey);
-    setUnlocking(false);
     sessionToken.current = null;
     const unit = unitParam !== null ? normalizeApartmentUnit(unitParam) : getSelectedGuestUnit();
     setSelectedUnit(unit);
@@ -81,15 +82,51 @@ export function useGuestStay(unitParam: string | null = null, tokenParam: string
     }
     if (pendingLogin.current?.unit !== unit) pendingLogin.current = null;
     const pending = pendingLogin.current;
-    const token = tokenParam || pending?.token || getGuestAccessCandidate(unit);
+    let token = tokenParam || pending?.token || getGuestAccessCandidate(unit);
     selectGuestUnit(unit);
-    if (!token) { setState({...loadingState, loading:false}); return () => { generation.current++; }; }
+    // Only an explicit apartment QR can start a new session automatically.
+    // Requests/messages and the generic portal route only restore credentials.
+    const autoUnit = unitParam !== null && !tokenParam ? unit : null;
+    if (!token && !autoUnit) {
+      setState({...loadingState, loading:false});
+      return () => { generation.current++; };
+    }
     async function restore() {
+      let newLogin = Boolean(tokenParam || pending);
       try {
-        const verified = await validate(token!, unit);
+        let verified: PortalSession | null = null;
+        if (token) {
+          try {
+            verified = await validate(token, unit);
+          } catch (error) {
+            if (run !== generation.current) return;
+            // An expired or revoked saved session must never reopen its old
+            // history. A fresh QR scan may instead start a new device scope.
+            // A temporary network error must keep the credential for retry.
+            if (!autoUnit || !(error instanceof StayValidationError) || error.retryable) throw error;
+            discardGuestToken(token);
+            pendingLogin.current = null;
+            token = null;
+          }
+          if (run !== generation.current) return;
+        }
+        if (!verified && autoUnit) {
+          let issue = pendingIssue.current;
+          if (!issue || issue.unit !== autoUnit) {
+            issue = {unit:autoUnit,promise:startQrGuestSession(autoUnit)};
+            pendingIssue.current = issue;
+          }
+          try { token = await issue.promise; }
+          finally { if (pendingIssue.current === issue) pendingIssue.current = null; }
+          if (run !== generation.current) return;
+          pendingLogin.current = {token,unit:autoUnit};
+          verified = await validate(token, autoUnit);
+          newLogin = true;
+        }
+        if (!verified || !token) throw new StayValidationError('Your stay access has expired.');
         if (run !== generation.current) return;
         const actualUnit = unitOf(verified)!;
-        rememberVerifiedGuest(token!, actualUnit, Boolean(tokenParam || pending));
+        rememberVerifiedGuest(token, actualUnit, newLogin);
         pendingLogin.current = null;
         sessionToken.current = token;
         setSelectedUnit(actualUnit);
@@ -117,35 +154,6 @@ export function useGuestStay(unitParam: string | null = null, tokenParam: string
     void restore();
     return () => { generation.current++; window.removeEventListener('storage', onForget); };
   }, [unitParam, tokenParam, routeKey, retryCount, fail]);
-
-  async function continueStay() {
-    if (!accessUnit || unlocking) return false;
-    const run = ++generation.current;
-    setUnlocking(true);
-    setState(prev => ({...prev,error:null,retryable:false}));
-    let token: string | null = null;
-    try {
-      token = await startQrGuestSession(accessUnit);
-      if (run !== generation.current) return false;
-      // Retain the newly issued token in memory for network retry, never a guest identity.
-      pendingLogin.current = {token,unit:accessUnit};
-      const verified = await validate(token, accessUnit);
-      if (run !== generation.current) return false;
-      rememberVerifiedGuest(token, accessUnit, true);
-      pendingLogin.current = null;
-      sessionToken.current = token;
-      await syncGuestData();
-      if (run !== generation.current) return false;
-      setState({session:verified,loading:false,error:null,retryable:false});
-      return true;
-    } catch (error) {
-      if (run === generation.current) {
-        if (!(error instanceof StayValidationError && error.retryable)) pendingLogin.current = null;
-        fail(error, token);
-      }
-      return false;
-    } finally { if (run === generation.current) setUnlocking(false); }
-  }
 
   useEffect(() => {
     const session = state.session;
@@ -198,14 +206,14 @@ export function useGuestStay(unitParam: string | null = null, tokenParam: string
     generation.current++;
     sessionToken.current = null;
     pendingLogin.current = null;
+    pendingIssue.current = null;
     forgetGuestDevice(accessUnit);
-    setState({...loadingState,loading:false});
-    setUnlocking(false);
+    setState({...loadingState,loading:false,error:'Signed out on this device.'});
   }
 
   return {
     ...(loadedRoute === routeKey ? state : loadingState),
-    accessUnit, unlocking, continueStay, forget,
+    accessUnit, forget,
     retry: () => setRetryCount(count => count + 1),
   };
 }

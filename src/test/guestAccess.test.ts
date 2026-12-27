@@ -72,7 +72,7 @@ describe('Remembered guest device', () => {
     unmount();
   });
 
-  it('removes a revoked saved token and requires a new code', async () => {
+  it('removes a revoked saved token and requires a new QR opening', async () => {
     rememberVerifiedGuest(tokenA,'1A',true);
     sessionStorage.clear();
     vi.spyOn(tokenService,'validateToken').mockResolvedValue({valid:false,error:'Invalid, revoked or expired access pass.'});

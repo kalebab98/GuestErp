@@ -82,8 +82,9 @@ website are unchanged. The new SQL migrations and rollback-only acceptance tests
 Apply migration `20261227000014_passwordless_qr_devices.sql` to the existing
 Guest Exp project before deploying the matching frontend. Existing printed
 unit URLs (e.g. `/portal?unit=1A`) are unchanged. No PIN or new QR is needed.
-Reception records each check-in and checkout; an initial scan opens the
-multilingual welcome screen. Continue issues a private browser credential.
+Reception records each check-in and checkout; an initial scan verifies the stay, issues a private
+browser credential and opens the portal directly. The language picker stays
+in the portal header.
 The same browser can return until checkout; a new device begins a separate
 request/photo/conversation history. Earlier authorized PIN-based sessions
 remain compatible until expiry/revocation.

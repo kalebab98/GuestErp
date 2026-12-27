@@ -134,7 +134,7 @@ export const HomePage: React.FC = () => {
                 <QrCode className="h-[18px] w-[18px] text-teal-300/90" />
                 <h2 className="text-sm font-semibold text-white">Per-Apartment QR</h2>
                 <p className="text-xs text-slate-400 leading-relaxed">
-                  Permanent apartment QR labels with a welcome screen and private browser session.
+                  Permanent apartment QR labels open the guest portal directly with a private browser session.
                 </p>
               </div>
 

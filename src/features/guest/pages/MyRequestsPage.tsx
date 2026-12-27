@@ -36,7 +36,7 @@ export const MyRequestsPage: React.FC = () => {
   const {t} = useGuestLanguage();
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
-  const {session, loading, accessUnit} = useGuestStay();
+  const {session, loading} = useGuestStay();
   const [requests, setRequests] = useState<GuestRequest[]>([]);
   const [filter, setFilter] = useState<RequestFilter>('all');
   const [expandedId, setExpandedId] = useState<string | null | undefined>(() => searchParams.get('request') || undefined);
@@ -105,7 +105,7 @@ export const MyRequestsPage: React.FC = () => {
   }, [requests, filter]);
 
   if (loading) return <main role="status" className="min-h-[100dvh] flex items-center justify-center p-6 text-sm text-slate-600">{t("Verifying your stay…")}</main>;
-  if (!session) return <Navigate to={accessUnit ? `/portal?unit=${encodeURIComponent(accessUnit)}` : '/portal'} replace />;
+  if (!session) return <Navigate to="/portal" replace />;
 
   const unitLabel = session?.apartmentRef.split(' - ')[0];
 

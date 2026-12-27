@@ -179,7 +179,7 @@ export const ApartmentQRCodesPage: React.FC = () => {
       const qr = doc.createElement('img'); qr.alt = `Apartment ${card.apartment.unitNumber} QR`;
       const ready = new Promise<void>((resolve) => { qr.onload = () => resolve(); qr.onerror = () => resolve(); });
       qr.src = card.qrDataUrl;
-      const note = doc.createElement('p'); note.textContent = 'Scan, choose your language, and tap Continue.';
+      const note = doc.createElement('p'); note.textContent = 'Scan to open your guest portal.';
       item.append(title, qr, note); grid.appendChild(item);
       return ready;
     });
@@ -255,7 +255,7 @@ export const ApartmentQRCodesPage: React.FC = () => {
                 Apartments & QR Codes
               </h1>
               <p className="text-xs sm:text-[13.5px] text-teal-100/80 max-w-xl font-normal leading-relaxed">
-                Print each apartment QR once. Guests scan, choose a language and continue. Access closes at checkout.
+                Print each apartment QR once. Guests scan to open the portal directly. Access closes at checkout.
               </p>
             </div>
 
@@ -438,7 +438,7 @@ export const ApartmentQRCodesPage: React.FC = () => {
 
                 <div className={`print:hidden mb-3 rounded-xl border px-3 py-2 text-center ${card.paused?'border-amber-200 bg-amber-50':'border-teal-100 bg-teal-50/50'}`}>
                   <p className="text-xs font-semibold text-slate-800">{qrSettingsError?'QR access status unavailable':card.paused?'QR access paused':isActive?'Passwordless guest access':'Opens during active check-in'}</p>
-                  <p className="text-[10px] text-slate-500 mt-1">{card.paused?'Enable QR when ready.':'Guests choose their language and continue. Each browser has its own conversation.'}</p>
+                  <p className="text-[10px] text-slate-500 mt-1">{card.paused?'Enable QR when ready.':'Opens directly; language is selectable in the portal. Each browser has its own conversation.'}</p>
                 </div>
                 {/* Action Buttons */}
                 <div className="grid grid-cols-4 gap-1.5 pt-0.5 print:hidden">
