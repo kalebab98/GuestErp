@@ -77,22 +77,30 @@ website are unchanged. The new SQL migrations and rollback-only acceptance tests
 - The migration is intentionally staged separately, not silently run against
   production. New staff accounts and real property data are prerequisites.
 
-## Permanent apartment QR labels
+## Permanent apartment QR labels — passwordless entry
 
-Apply `20261225000009_permanent_apartment_qr.sql` after the authorization
-cutover. It is additive and does not change existing stay or request records.
-Use the deployed production URL to print the 16 apartment labels once. They
-contain only the unit locator (`/portal?unit=1A`), never a guest name or secret.
-At check-in, reception records the current stay in Apartments & QR Codes and
-shares the displayed 12-character stay access code privately. The code is
-retrieved from a staff-only Supabase RPC; refreshes and multiple staff devices
-retrieve the same code for the same active stay. A new stay gets a new code.
-Always mark a guest checked out before checking in another guest, even when
-both guests have the same name. Reset code revokes the current stay's existing
-passes, not the permanent printed QR. Guests already using an older secure QR
-link can still use that link until checkout/revocation.
+Apply migration `20261227000014_passwordless_qr_devices.sql` to the existing
+Guest Exp project before deploying the matching frontend. Existing printed
+unit URLs (e.g. `/portal?unit=1A`) are unchanged. No PIN or new QR is needed.
+Reception records each check-in and checkout; an initial scan opens the
+multilingual welcome screen. Continue issues a private browser credential.
+The same browser can return until checkout; a new device begins a separate
+request/photo/conversation history. Earlier authorized PIN-based sessions
+remain compatible until expiry/revocation.
 
-The SQL acceptance test `supabase/tests/permanent_apartment_qr.sql` checks
-permission boundaries, code reuse, apartment isolation, reset, checkout and
-replacement, in a transaction that rolls back. Run `npm run test:db-local` and
-`npm run test:e2e` with an isolated demo server before changing production.
+A unit link is public, not identity verification: anyone with the link can
+open a new isolated session during an active stay, view guest-facing settings
+(including guest Wi-Fi), and submit service requests/messages subject to server
+limits. Use a guest-only Wi-Fi network. Verify guests directly before
+apartment entry, charges or disclosure of private booking details; a new QR
+request cannot authorize entry. Reception can pause an apartment's QR entry
+point and revoke its device sessions without changing the printed label.
+Resume admits new devices; old credentials do not revive.
+
+The rollback-only `supabase/tests/passwordless_qr_devices.sql` checks
+same-apartment device isolation, staff-only controls, request/photo/message
+privacy, throttling, checkout, replacement and pause/resume. Run
+`npm run lint`, `npm test`, `npm run test:db-local`, and `npm run build`.
+The isolated demo Playwright suite does not connect to production; run
+`npm run test:e2e` with an installed browser engine. Verify live connectivity
+and a test apartment in production after deploying.

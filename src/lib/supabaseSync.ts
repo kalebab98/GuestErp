@@ -12,7 +12,7 @@ export function canUseLiveSupabase(): boolean {
 
 // Guest pages always use the validated QR credential, even in a staff browser.
 function isStaffPage() { return window.location.pathname.startsWith('/staff'); }
-function guestToken() { return sessionStorage.getItem('guestcare_token'); }
+function guestToken() { return window.location.pathname.startsWith('/portal') ? sessionStorage.getItem('guestcare_token') : null; }
 
 // --- Settings / Portal Config Sync (guestcare.settings) ---
 

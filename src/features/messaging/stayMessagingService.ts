@@ -1,6 +1,7 @@
 import { isDemoMode, supabase } from '@/lib/supabase';
 import { PortalSession } from '@/types/guestcare';
 import { mockPMSAdapter } from '@/features/pms/mockAdapter';
+import { tokenService } from '@/lib/tokenService';
 
 export interface StayMessage {
   id: string;
@@ -57,6 +58,7 @@ export const stayMessagingService = {
     const threads = new Map<string,StayThread>();
     rows.forEach(m => threads.set(m.reservation_ref,{reservation_ref:m.reservation_ref,apartment_ref:m.apartment_ref,guest_name:m.guest_name,active:false,last_message:m.content,last_author:m.author_type,last_at:m.created_at,unread_count:0}));
     active.forEach(r => threads.set(r.id,{...threads.get(r.id),reservation_ref:r.id,apartment_ref:r.apartment.unitNumber+' - '+r.apartment.name,guest_name:r.primaryGuest.fullName,active:true,unread_count:0}));
+    for(const s of await tokenService.listDemoQrSessions())threads.set(s.reservationRef,{...threads.get(s.reservationRef),reservation_ref:s.reservationRef,apartment_ref:s.apartmentRef,guest_name:s.guestName,active:true,unread_count:0});
     rows.forEach(m => {if(m.author_type==='guest'&&!m.staff_read_at) threads.get(m.reservation_ref)!.unread_count++;});
     return [...threads.values()].sort((a,b)=>Number(b.active)-Number(a.active)||b.unread_count-a.unread_count||(b.last_at||'').localeCompare(a.last_at||''));
   },

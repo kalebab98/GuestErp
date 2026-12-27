@@ -1,0 +1,66 @@
+import React from 'react';
+import {afterEach,beforeEach,describe,expect,it} from 'vitest';
+import {render,screen,fireEvent,cleanup,waitFor} from '@testing-library/react';
+import {MemoryRouter} from 'react-router-dom';
+import {GuestLanguageProvider,GUEST_LANGUAGE_KEY} from '@/features/guest/i18n/GuestLanguage';
+import {GuestPortalPage} from '@/features/guest/pages/GuestPortalPage';
+import {getActiveGuestToken,getRememberedGuest} from '@/lib/guestAccessStorage';
+import {startQrGuestSession,setStaffQrPaused} from '@/lib/apartmentAccess';
+import {tokenService} from '@/lib/tokenService';
+import {stayMessagingService} from '@/features/messaging/stayMessagingService';
+
+const h=React.createElement;
+describe('Passwordless permanent QR welcome',()=>{
+  beforeEach(()=>{localStorage.clear();sessionStorage.clear();});
+  afterEach(()=>cleanup());
+  it('new scan shows welcome, all languages and continue, never a PIN; remembers the chosen language and opens the portal',async()=>{
+    render(h(MemoryRouter,{initialEntries:['/portal?unit=1A']},h(GuestLanguageProvider,{children:h(GuestPortalPage)})));
+    await waitFor(()=>expect(screen.getByRole('heading',{name:'Welcome to Apartment 1A'})).toBeTruthy());
+    expect(screen.getByRole('button',{name:'简体中文'})).toBeTruthy();
+    expect(screen.queryByLabelText('Stay access code')).toBeNull();
+    expect(screen.queryByRole('textbox')).toBeNull();
+    expect(getActiveGuestToken()).toBeNull();
+    fireEvent.click(screen.getByRole('button',{name:'Français'}));
+    expect(screen.getByRole('button',{name:'Continuer'})).toBeTruthy();
+    fireEvent.click(screen.getByRole('button',{name:'Continuer'}));
+    await waitFor(()=>expect(getRememberedGuest()?.unit).toBe('1A'));
+    await waitFor(()=>expect(screen.queryByRole('button',{name:'Continuer'})).toBeNull());
+    expect(localStorage.getItem(GUEST_LANGUAGE_KEY)).toBe('fr');
+    expect(getActiveGuestToken()?.length).toBe(64);
+    const token=getActiveGuestToken()!;
+    cleanup();
+    sessionStorage.clear();
+    render(h(MemoryRouter,{initialEntries:['/portal?unit=1A']},h(GuestLanguageProvider,{children:h(GuestPortalPage)})));
+    await waitFor(()=>expect(getActiveGuestToken()).toBe(token));
+    expect(screen.queryByRole('button',{name:'Continuer'})).toBeNull();
+  });
+  it('creates distinct browser scopes, hides booking names and isolates direct messages',async()=>{
+    const a=await startQrGuestSession('1A'),b=await startQrGuestSession('1A');
+    expect(a).not.toBe(b);
+    const s1=(await tokenService.validateToken(a)).session!;
+    const s2=(await tokenService.validateToken(b)).session!;
+    expect(s1.reservationRef).toMatch(/^qr-device:/);
+    expect(s1.reservationRef).not.toBe(s2.reservationRef);
+    expect(s1.guestName).toMatch(/^Guest device /);
+    expect(s1.guestEmail).toBeUndefined();
+    await stayMessagingService.sendGuest(s1,'Device A private chat');
+    expect(await stayMessagingService.guestMessages(s2)).toEqual([]);
+    const thread=(await stayMessagingService.staffThreads()).find(t=>t.reservation_ref===s1.reservationRef);
+    expect(thread?.active).toBe(true);
+    await stayMessagingService.sendStaff(thread!,'Private staff reply');
+    expect((await stayMessagingService.guestMessages(s1)).map(m=>m.content)).toEqual(['Device A private chat','Private staff reply']);
+    expect(await stayMessagingService.guestMessages(s2)).toEqual([]);
+  });
+  it('blocks unavailable units, pauses access and never revives disconnected devices',async()=>{
+    await expect(startQrGuestSession('MISSING')).rejects.toThrow(/not available/);
+    const old=await startQrGuestSession('1A');
+    await setStaffQrPaused('1A',true);
+    await expect(startQrGuestSession('1A')).rejects.toThrow(/not available/);
+    expect((await tokenService.validateToken(old)).valid).toBe(false);
+    await setStaffQrPaused('1A',false);
+    expect((await tokenService.validateToken(old)).valid).toBe(false);
+    const next=await startQrGuestSession('1A');
+    expect(next).not.toBe(old);
+    expect((await tokenService.validateToken(next)).valid).toBe(true);
+  });
+});

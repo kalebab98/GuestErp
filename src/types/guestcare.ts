@@ -93,6 +93,8 @@ export interface Category {
 
 export interface PortalSession {
   id: string;
+  /** Demo-only parent stay; live device scopes are linked privately in Supabase. */
+  demoParentReservationRef?: string;
   reservationRef: string;
   apartmentRef: string;
   guestName: string;

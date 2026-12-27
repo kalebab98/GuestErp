@@ -84,7 +84,7 @@ class TokenService {
    * Generates a new cryptographic portal token for an eligible PMS reservation
    * and persists the SHA-256 hash to Supabase `guestcare.portal_sessions` for cross-device scanning.
    */
-  async createPortalSession(reservationId: string, gracePeriodHours = 2, demoToken?: string): Promise<GeneratedTokenResult> {
+  async createPortalSession(reservationId: string, gracePeriodHours = 2, demoToken?: string, demoDevice = false): Promise<GeneratedTokenResult> {
     const pms = pmsService.getAdapter();
     const eligibility = await pms.verifyStayEligibility(reservationId);
 
@@ -100,13 +100,16 @@ class TokenService {
     const checkOut = new Date(res.checkOutDate);
     const expiresAt = new Date(checkOut.getTime() + gracePeriodHours * 60 * 60 * 1000);
 
+    const id = typeof crypto !== 'undefined' && crypto.randomUUID ? crypto.randomUUID() : `sess-${Date.now()}`;
+    const privateDevice = isDemoMode && demoDevice;
     const newSession: PortalSession = {
-      id: typeof crypto !== 'undefined' && crypto.randomUUID ? crypto.randomUUID() : `sess-${Date.now()}`,
-      reservationRef: res.id,
+      id,
+      reservationRef: privateDevice ? `qr-device:${id}` : res.id,
+      ...(privateDevice ? {demoParentReservationRef:res.id} : {}),
       apartmentRef: `${res.apartment.unitNumber} - ${res.apartment.name}`,
-      guestName: res.primaryGuest.fullName,
-      guestEmail: res.primaryGuest.email,
-      guestPhone: res.primaryGuest.phone,
+      guestName: privateDevice ? `Guest device ${id.slice(-6).toUpperCase()}` : res.primaryGuest.fullName,
+      guestEmail: privateDevice ? undefined : res.primaryGuest.email,
+      guestPhone: privateDevice ? undefined : res.primaryGuest.phone,
       tokenHash,
       checkInDate: checkIn.toISOString(),
       checkOutDate: checkOut.toISOString(),
@@ -222,7 +225,7 @@ class TokenService {
 
     // PMS verification
     const pms = pmsService.getAdapter();
-    const eligibility = await pms.verifyStayEligibility(session.reservationRef);
+    const eligibility = await pms.verifyStayEligibility(session.demoParentReservationRef || session.reservationRef);
     if (!eligibility.isEligible) {
       return {
         valid: false,
@@ -230,6 +233,9 @@ class TokenService {
       };
     }
 
+    if (session.demoParentReservationRef && (!eligibility.reservation || eligibility.reservation.stayStatus !== 'checked_in' ||
+      Date.parse(eligibility.reservation.checkInDate)>now.getTime() || Date.parse(eligibility.reservation.checkOutDate)<=now.getTime() ||
+      eligibility.reservation.apartment.unitNumber!==session.apartmentRef.split(' - ')[0])) return {valid:false,error:'Invalid or expired access pass'};
     session.lastActiveAt = now.toISOString();
     rateLimiter.reset(`auth:${clientIp}`);
 
@@ -237,6 +243,19 @@ class TokenService {
       valid: true,
       session,
     };
+  }
+
+  /** Demo-only staff inbox: never infer or expose parent stay records to guests. */
+  async listDemoQrSessions(): Promise<PortalSession[]> {
+    if (!isDemoMode) return [];
+    const active: PortalSession[]=[];
+    const now=Date.now();
+    for(const session of loadStoredSessions()) {
+      if(!session.demoParentReservationRef||session.revokedAt||Date.parse(session.expiresAt)<=now)continue;
+      const stay=await pmsService.getAdapter().getReservation(session.demoParentReservationRef);
+      if(stay?.stayStatus==='checked_in'&&Date.parse(stay.checkInDate)<=now&&Date.parse(stay.checkOutDate)>now&&stay.apartment.unitNumber===session.apartmentRef.split(' - ')[0])active.push(session);
+    }
+    return active;
   }
 
   /**

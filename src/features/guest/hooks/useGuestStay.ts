@@ -1,11 +1,11 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { tokenService } from '@/lib/tokenService';
-import { exchangeStayAccessCode } from '@/lib/apartmentAccess';
+import { startQrGuestSession } from '@/lib/apartmentAccess';
 import { isDemoMode } from '@/lib/supabase';
 import {
   discardGuestToken, forgetGuestDevice, getActiveGuestToken, getGuestAccessCandidate,
   getSelectedGuestUnit, normalizeApartmentUnit, parseRememberedGuest,
-  rememberVerifiedGuest, REMEMBERED_GUEST_KEY, selectGuestUnit,
+  rememberVerifiedGuest, REMEMBERED_GUEST_KEY, selectGuestUnit, suspendActiveGuestToken,
 } from '@/lib/guestAccessStorage';
 import { portalConfigService } from '@/features/config/portalConfigService';
 import { requestService } from '@/features/requests/requestService';
@@ -61,6 +61,7 @@ export function useGuestStay(unitParam: string | null = null, tokenParam: string
   const fail = useCallback((error: unknown, token: string | null) => {
     const retryable = error instanceof StayValidationError && error.retryable;
     if (!retryable) discardGuestToken(token);
+    else suspendActiveGuestToken(token);
     sessionToken.current = null;
     setState({session:null, loading:false, retryable, error:error instanceof Error ? error.message : 'Unable to verify your stay.'});
   }, []);
@@ -117,16 +118,16 @@ export function useGuestStay(unitParam: string | null = null, tokenParam: string
     return () => { generation.current++; window.removeEventListener('storage', onForget); };
   }, [unitParam, tokenParam, routeKey, retryCount, fail]);
 
-  async function unlock(pin: string) {
+  async function continueStay() {
     if (!accessUnit || unlocking) return false;
     const run = ++generation.current;
     setUnlocking(true);
     setState(prev => ({...prev,error:null,retryable:false}));
     let token: string | null = null;
     try {
-      token = await exchangeStayAccessCode(accessUnit, pin);
+      token = await startQrGuestSession(accessUnit);
       if (run !== generation.current) return false;
-      // Retain the newly issued token in memory for network retry, never the PIN.
+      // Retain the newly issued token in memory for network retry, never a guest identity.
       pendingLogin.current = {token,unit:accessUnit};
       const verified = await validate(token, accessUnit);
       if (run !== generation.current) return false;
@@ -162,7 +163,7 @@ export function useGuestStay(unitParam: string | null = null, tokenParam: string
       try {
         const verified = await validate(token, unitOf(session));
         if (!active || sessionToken.current !== token || getActiveGuestToken() !== token) return;
-        if (verified.reservationRef !== session.reservationRef) throw new StayValidationError('Your stay has changed. Please enter your current stay code.');
+        if (verified.reservationRef !== session.reservationRef) throw new StayValidationError('Your stay has changed. Please open your guest portal again.');
         if (verified.guestName !== session.guestName || verified.apartmentRef !== session.apartmentRef ||
             verified.checkOutDate !== session.checkOutDate || verified.checkInDate !== session.checkInDate) {
           setState(prev => ({...prev,session:verified}));
@@ -204,7 +205,7 @@ export function useGuestStay(unitParam: string | null = null, tokenParam: string
 
   return {
     ...(loadedRoute === routeKey ? state : loadingState),
-    accessUnit, unlocking, unlock, forget,
+    accessUnit, unlocking, continueStay, forget,
     retry: () => setRetryCount(count => count + 1),
   };
 }

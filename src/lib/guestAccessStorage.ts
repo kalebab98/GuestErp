@@ -1,5 +1,5 @@
 // Remember only the high-entropy stay token and its public apartment locator.
-// The four-digit PIN and guest details are never stored by this module.
+// Guest details are never stored by this module.
 // Guest RPCs continue to use the per-tab credential (not the shared fallback).
 export const REMEMBERED_GUEST_KEY = 'guestcare_remembered_stay_v1';
 const TOKEN_KEY = 'guestcare_token';
@@ -91,6 +91,14 @@ export function forgetGuestDevice(unit: string | null = getSelectedGuestUnit()) 
   }
   writeStorage('sessionStorage', TOKEN_KEY, null);
   writeStorage('sessionStorage', LEGACY_SESSION_KEY, null);
-  // Keep the public apartment locator so the next guest can enter a new PIN.
+  // Keep the public apartment locator so a new device session can be opened.
   writeStorage('sessionStorage', UNIT_KEY, unit);
+}
+
+/** Stop background guest reads while a credential is being revalidated. */
+export function suspendActiveGuestToken(token:string|null) {
+  if(token&&getActiveGuestToken()===token){
+    writeStorage('sessionStorage', TOKEN_KEY, null);
+    writeStorage('sessionStorage', LEGACY_SESSION_KEY, null);
+  }
 }

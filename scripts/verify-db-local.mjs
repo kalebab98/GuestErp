@@ -36,6 +36,8 @@ try { await db.exec(readFileSync(root+'/tests/permanent_apartment_qr.sql','utf8'
 console.log('PASS permanent QR issuance, reuse, apartment isolation, rotation, checkout, replacement, direct messaging and unread isolation');
 try { await db.exec(readFileSync(root+'/tests/short_codes_photo_attachments.sql','utf8')); } catch(e) { console.error('FAIL four-digit PIN and photo test',e.message,e.detail,e.where,e.code); process.exit(1); }
 console.log('PASS four-digit PIN issuance, attempt lockout, token rotation, private photo persistence and isolation');
+try { await db.exec(readFileSync(root+'/tests/passwordless_qr_devices.sql','utf8')); } catch(e) { console.error('FAIL passwordless QR test',e.message,e.detail,e.where,e.code); process.exit(1); }
+console.log('PASS passwordless QR: independent devices, private requests/photos, chat replies, checkout/replacement, staff pause/resume and throttling');
 
 // Rehearse the idempotent, nested guide seed against existing branding.
 const guideSql=readFileSync(root+'/migrations/20261226000012_stadium_stay_guide.sql','utf8');

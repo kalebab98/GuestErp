@@ -1,7 +1,8 @@
-// A printed unit URL is public. Four-digit PINs are exchanged server-side for
-// high-entropy session tokens; never derive bearer tokens from short PINs.
+// A printed unit URL is public. The passwordless flow issues independent
+// device tokens; older PIN-based sessions are supported for migration.
 import { isDemoMode, supabase } from './supabase';
 import { tokenService } from './tokenService';
+import { pmsService } from '@/features/pms/pmsService';
 import { normalizeApartmentUnit } from './guestAccessStorage';
 export { normalizeApartmentUnit } from './guestAccessStorage';
 
@@ -77,4 +78,48 @@ export async function getStaffStayAccessCode(unit:string,reservationId:string,ro
   })();
   demoPending.set(pendingKey,issue);
   try{return await issue;}finally{if(demoPending.get(pendingKey)===issue)demoPending.delete(pendingKey);}
+}
+
+/** Public apartment locator -> private browser session. No actual guest identity
+ * or shared reservation token is accessible through the new QR endpoint. */
+export async function startQrGuestSession(unit:string):Promise<string> {
+  const normalized=normalizeApartmentUnit(unit);
+  if(!normalized)throw new Error('Invalid apartment QR. Please scan the label in your apartment.');
+  if(!isDemoMode){
+    const {data,error}=await supabase.rpc('guest_start_qr_session',{unit_code:normalized});
+    if(error)throw new Error('Could not verify your stay. Please try again.');
+    if(!data?.ok||typeof data.token!=='string'||!(/^[a-f0-9]{64}$/).test(data.token))throw new Error(data?.message||'Guest access is not available yet. Please contact reception.');
+    return data.token;
+  }
+  if((await getStaffPausedQrUnits()).includes(normalized))throw new Error('Guest access is not available yet. Please contact reception.');
+  const now=Date.now();
+  const stays=(await pmsService.getAdapter().listActiveReservations()).filter(r=>
+    normalizeApartmentUnit(r.apartment.unitNumber)===normalized&&r.stayStatus==='checked_in'&&
+    Date.parse(r.checkInDate)<=now&&Date.parse(r.checkOutDate)>now);
+  if(stays.length!==1)throw new Error('Guest access is not available yet. Please contact reception.');
+  return (await tokenService.createPortalSession(stays[0].id,0,undefined,true)).rawToken;
+}
+
+const DEMO_PAUSED_QRS='guestcare_demo_paused_qrs_v1';
+export async function getStaffPausedQrUnits():Promise<string[]> {
+  if(!isDemoMode) {
+    const {data,error}=await supabase.rpc('staff_qr_paused_units');
+    if(error)throw new Error('Unable to load QR access settings.');
+    if(!Array.isArray(data))throw new Error('Unable to load QR access settings.');
+    return data;
+  }
+  try {return JSON.parse(localStorage.getItem(DEMO_PAUSED_QRS)||'[]');} catch{return [];}
+}
+export async function setStaffQrPaused(unit:string,paused:boolean):Promise<void> {
+  if(!isDemoMode) {
+    const {data,error}=await supabase.rpc('staff_set_qr_paused',{unit_code:unit,paused});
+    if(error||data!==paused)throw new Error('Unable to update QR access settings.');
+    return;
+  }
+  const units=new Set(await getStaffPausedQrUnits());
+  if(paused) {
+    units.add(unit);
+    for(const session of await tokenService.listDemoQrSessions())if(session.apartmentRef.split(' - ')[0]===unit)await tokenService.revokeSession(session.id,'QR paused by staff');
+  }else units.delete(unit);
+  localStorage.setItem(DEMO_PAUSED_QRS,JSON.stringify([...units]));
 }

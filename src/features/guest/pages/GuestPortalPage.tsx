@@ -12,6 +12,7 @@ import {
   PopularServiceConfig,
 } from '@/features/config/portalConfigService';
 import { Category, GuestRequest, FAQItem, LocalServiceProvider } from '@/types/guestcare';
+import { GuestWelcome } from '../components/GuestWelcome';
 import { StayGuideCard } from "../components/StayGuideCard";
 import { ServiceGrid } from '../components/ServiceGrid';
 import { PopularServicesRow, PopularServiceItem } from '../components/PopularServicesRow';
@@ -60,8 +61,7 @@ export const GuestPortalPage: React.FC = () => {
   const navigate = useNavigate();
   const tokenParam = searchParams.get('token');
   const unitParam = searchParams.get('unit');
-  const {session, loading, error: authError, retryable, accessUnit, unlocking, unlock, forget, retry} = useGuestStay(unitParam, tokenParam);
-  const [stayAccessCode, setStayAccessCode] = useState('');
+  const {session, loading, error: authError, retryable, accessUnit, unlocking, continueStay, forget, retry} = useGuestStay(unitParam, tokenParam);
 
   const [categories, setCategories] = useState<Category[]>([]);
   const [myRequests, setMyRequests] = useState<GuestRequest[]>([]);
@@ -113,11 +113,6 @@ export const GuestPortalPage: React.FC = () => {
       .then(setWifiQrDataUrl)
       .catch(() => setWifiQrDataUrl(null));
   }, [wifiQrOpen, wifi.networkName, wifi.password]);
-
-  async function unlockStay(event: React.FormEvent) {
-    event.preventDefault();
-    if (await unlock(stayAccessCode)) setStayAccessCode('');
-  }
 
   // Load live data & subscribe to requestService, staff portalConfigService, and apartment stays
   useEffect(() => {
@@ -293,47 +288,10 @@ export const GuestPortalPage: React.FC = () => {
   }
 
   if (authError || !session) {
-    return (
-      <div className="porcelain-canvas flex min-h-[100dvh] flex-col items-center justify-center p-5 text-center">
-        <div className="bezel-shell max-w-md w-full rounded-[1.5rem] p-1.5">
-          <div className="bezel-core rounded-[1.15rem] p-7 space-y-5">
-            <div className="flex justify-center"><LanguagePicker /></div>
-            <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-teal-50 ring-1 ring-teal-200 text-teal-800">
-              <QrCode className="h-6 w-6" />
-            </div>
-            <div className="space-y-2">
-              <h2 className="text-xl font-semibold tracking-tight text-slate-900">
-                {accessUnit ? t("Welcome to Apartment {unit}", {unit:accessUnit}) : t("GuestCare access")}
-              </h2>
-              <p className="text-sm text-slate-600 leading-relaxed">
-                {retryable ? t("Your sign-in is remembered. Reconnect to verify your stay.") : accessUnit ? t("Enter the four-digit stay code from reception to open your private guest portal. On your next visit, this browser will remember your sign-in.") : t("Scan the permanent QR label inside your apartment.")}
-              </p>
-            </div>
-            {retryable ? (
-              <div className="space-y-3">
-                <p role="alert" className="rounded-lg bg-rose-50 p-2.5 text-sm text-rose-700">{t(authError || "")}</p>
-                <Button type="button" className="w-full rounded-xl" onClick={retry}>{t("Retry connection")}</Button>
-                <button type="button" onClick={forget} className="text-xs text-slate-600 underline">{t("Use a new stay code")}</button>
-              </div>
-            ) : accessUnit && (
-              <form className="space-y-3 text-left" onSubmit={unlockStay}>
-                <label htmlFor="stay-access-code" className="block text-sm font-semibold text-slate-700">{t("Stay access code")}</label>
-                <input id="stay-access-code" value={stayAccessCode} onChange={e => setStayAccessCode(e.target.value.replace(/[^0-9]/g, '').slice(0,4))}
-                  autoComplete="one-time-code" inputMode="numeric" pattern="[0-9]{4}" spellCheck={false} maxLength={4} required
-                  placeholder="0000" className="w-full rounded-xl border border-slate-300 px-3 py-3 text-center font-mono text-base tracking-wider focus:outline-none focus:ring-2 focus:ring-teal-600" />
-                {authError && <p role="alert" className="rounded-lg bg-rose-50 p-2.5 text-sm text-rose-700">{t(authError || "")}</p>}
-                <Button type="submit" className="w-full rounded-xl" loading={unlocking} disabled={stayAccessCode.length!==4}>{t("Unlock Guest Portal")}</Button>
-              </form>
-            )}
-            {!retryable && !accessUnit && authError && <p role="alert" className="text-sm text-rose-700">{t(authError || "")}</p>}
-            <p className="text-xs text-slate-500">{t("Need a code? Contact reception.")}</p>
-            <Button variant="outline" className="w-full text-xs rounded-xl" onClick={() => {
-              navigate('/');
-            }}>{t("Return to Home")}</Button>
-          </div>
-        </div>
-      </div>
-    );
+    return <GuestWelcome unit={accessUnit} error={authError} busy={unlocking} retryable={retryable}
+      onContinue={()=>void continueStay()} onRetry={retry}
+      onForget={()=>{if(window.confirm(t('Start a new session? Your previous messages will not be available on this device.')))forget();}}
+      onHome={()=>navigate('/')}/>;
   }
 
   const activeRequests = myRequests.filter(r => !['closed', 'cancelled'].includes(r.status));
@@ -500,7 +458,7 @@ export const GuestPortalPage: React.FC = () => {
                       <span className="inline-flex items-center gap-1.5 rounded-full bg-white/[0.09] ring-1 ring-white/[0.14] px-2.5 py-0.5 text-[11px] font-medium text-teal-100 backdrop-blur-md">
                         <MapPin className="h-3 w-3 text-teal-300" />
                         <span>
-                          {t(getTimeGreeting())}, {session.guestName.split(' ')[0]} • {t("Apt")} {unitLabel}
+                          {t(getTimeGreeting())}{session.reservationRef.startsWith('qr-device:')?'':', '+session.guestName.split(' ')[0]} • {t("Apt")} {unitLabel}
                         </span>
                       </span>
                       {session.checkOutDate && (
@@ -925,7 +883,7 @@ export const GuestPortalPage: React.FC = () => {
       </main>
 
       <footer className="mx-auto max-w-[1320px] px-4 sm:px-6 lg:px-10 pt-5 flex items-center justify-center">
-        <button type="button" onClick={() => { setStayAccessCode(''); forget(); }} className="inline-flex items-center gap-2 rounded-xl px-4 py-3 text-xs font-semibold text-slate-500 hover:bg-white hover:text-slate-800 focus-visible:ring-2 focus-visible:ring-teal-600">
+        <button type="button" onClick={() => forget()} className="inline-flex items-center gap-2 rounded-xl px-4 py-3 text-xs font-semibold text-slate-500 hover:bg-white hover:text-slate-800 focus-visible:ring-2 focus-visible:ring-teal-600">
           <LogOut className="h-4 w-4" /> {t("Sign out on this device")}
         </button>
       </footer>

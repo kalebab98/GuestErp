@@ -147,6 +147,7 @@ export const RequestDetailDrawer: React.FC<RequestDetailDrawerProps> = ({
             <div>
               <span className="text-slate-400 font-medium">Guest Name</span>
               <p className="font-semibold text-slate-800 truncate mt-0.5">{request.guestName}</p>
+              {request.reservationRef.startsWith('qr-device:')&&<p className="text-xs text-amber-700 mt-1">Unverified QR device — confirm directly before apartment entry or charges.</p>}
             </div>
             <div>
               <span className="text-slate-400 font-medium">Department</span>
