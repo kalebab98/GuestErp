@@ -110,17 +110,17 @@ export const MyRequestsPage: React.FC = () => {
   const unitLabel = session?.apartmentRef.split(' - ')[0];
 
   return (
-    <div className="porcelain-canvas min-h-[100dvh] overflow-x-hidden text-slate-900 font-sans pb-28 lg:pb-14 antialiased text-left">
+    <div className="guest-mobile-shell porcelain-canvas min-h-[100dvh] text-slate-900 font-sans pb-28 lg:pb-14 antialiased text-left">
       {/* Frosted Porcelain Header */}
-      <header className="sticky top-0 z-30 border-b border-slate-200/65 bg-[#F6F8FA]/80 backdrop-blur-xl">
-        <div className="mx-auto flex max-w-[1200px] items-center justify-between px-4 sm:px-6 lg:px-10 h-14 sm:h-16 lg:h-[76px]">
+      <header className="guest-safe-header sticky top-0 z-30 border-b border-slate-200/65 bg-[#F6F8FA]/80 backdrop-blur-xl">
+        <div className="guest-requests-header mx-auto flex max-w-[1200px] items-center justify-between gap-2 px-4 sm:px-6 lg:px-10 min-h-14 sm:h-16 lg:h-[76px]">
           <button
             type="button"
             onClick={() => navigate('/portal')}
-            className="inline-flex items-center gap-1.5 rounded-full bg-white ring-1 ring-slate-900/[0.07] hover:ring-[#0F4C40]/35 px-3 h-8 text-xs font-semibold text-slate-700 hover:text-[#0F4C40] shadow-[0_1px_2px_rgba(15,23,42,0.03)] active:scale-95 transition-all"
+            className="guest-touch-target inline-flex items-center gap-1.5 rounded-full bg-white ring-1 ring-slate-900/[0.07] hover:ring-[#0F4C40]/35 px-3 h-8 text-xs font-semibold text-slate-700 hover:text-[#0F4C40] shadow-[0_1px_2px_rgba(15,23,42,0.03)] active:scale-95 transition-all"
           >
             <ArrowLeft className="h-3.5 w-3.5 stroke-[2]" />
-            <span>{t("Back to Portal")}</span>
+            <span className="hidden sm:inline">{t("Back to Portal")}</span><span className="sm:hidden">{t("Portal")}</span>
           </button>
 
           <div className="flex items-center gap-2"><LanguagePicker />
@@ -130,7 +130,7 @@ export const MyRequestsPage: React.FC = () => {
                 <span>{t("Apt")} {unitLabel}</span>
               </span>
             )}
-            <span className="text-[11px] font-mono tabular-nums font-medium text-slate-400">
+            <span className="hidden sm:inline text-[11px] font-mono tabular-nums font-medium text-slate-400">
               {requests.length} {t("total")}
             </span>
           </div>
@@ -138,7 +138,7 @@ export const MyRequestsPage: React.FC = () => {
       </header>
 
       {/* Main Container */}
-      <main className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-10 pt-5 sm:pt-7 lg:pt-9 space-y-5 lg:space-y-7">
+      <main className="guest-content mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-10 pt-5 sm:pt-7 lg:pt-9 space-y-5 lg:space-y-7">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
           <div>
             <h1 className="text-xl sm:text-2xl lg:text-3xl font-bold text-slate-900 tracking-[-0.025em]">
@@ -158,7 +158,7 @@ export const MyRequestsPage: React.FC = () => {
           <button
             type="button"
             onClick={() => navigate('/portal')}
-            className="self-start sm:self-auto inline-flex items-center gap-1.5 rounded-full bg-[#0F4C40] hover:bg-[#0B3B31] text-white px-4 h-9 text-xs font-semibold shadow-[0_2px_10px_-2px_rgba(15,76,64,0.4)] active:scale-95 transition-all"
+            className="guest-touch-target self-start sm:self-auto inline-flex items-center gap-1.5 rounded-full bg-[#0F4C40] hover:bg-[#0B3B31] text-white px-4 h-9 text-xs font-semibold shadow-[0_2px_10px_-2px_rgba(15,76,64,0.4)] active:scale-95 transition-all"
           >
             <Plus className="h-3.5 w-3.5 stroke-[2.2]" />
             <span>{t("New Request")}</span>
@@ -180,7 +180,7 @@ export const MyRequestsPage: React.FC = () => {
                   key={tab.id}
                   type="button"
                   onClick={() => setFilter(tab.id)}
-                  className={`shrink-0 rounded-full px-3 py-1.5 text-[11.5px] font-semibold tabular-nums transition-all ${
+                  className={`guest-touch-target shrink-0 rounded-full px-3 py-1.5 text-[11.5px] font-semibold tabular-nums transition-all ${
                     isSelected
                       ? 'bg-[#0F4C40] text-white shadow-[0_2px_8px_-2px_rgba(15,76,64,0.4)]'
                       : 'text-slate-500 hover:text-slate-900'
@@ -241,7 +241,7 @@ export const MyRequestsPage: React.FC = () => {
                     className="p-4 sm:p-5 lg:p-6 cursor-pointer hover:bg-[#FAFBFD] transition-colors"
                   >
                     <div className="flex items-center justify-between gap-2 mb-2.5">
-                      <div className="flex items-center gap-1.5">
+                      <div className="flex flex-wrap items-center gap-1.5 min-w-0">
                         <StatusBadge status={req.status} />
                         <PriorityBadge priority={req.priority} />
                       </div>
@@ -250,10 +250,10 @@ export const MyRequestsPage: React.FC = () => {
                       </span>
                     </div>
 
-                    <h3 className="text-[14px] sm:text-[15.5px] lg:text-lg font-semibold tracking-[-0.015em] text-slate-900 leading-snug">
+                    <h3 className="text-base lg:text-lg font-semibold break-words tracking-[-0.015em] text-slate-900 leading-snug">
                       {req.title}
                     </h3>
-                    <p className="text-xs text-slate-500 mt-1 line-clamp-2 leading-relaxed">
+                    <p className="text-sm text-slate-500 mt-1 line-clamp-2 break-words leading-relaxed">
                       {req.description}
                     </p>
 
@@ -369,7 +369,7 @@ export const MyRequestsPage: React.FC = () => {
                                       : 'bg-white text-slate-800 ring-1 ring-slate-900/[0.06] mr-8 shadow-[0_1px_2px_rgba(15,23,42,0.03)]'
                                   }`}
                                 >
-                                  <div className="flex items-center justify-between gap-2 mb-0.5">
+                                  <div className="flex flex-wrap items-center justify-between gap-2 mb-0.5">
                                     <span
                                       className={`text-[11px] font-semibold ${
                                         isGuest ? 'text-teal-200' : 'text-slate-900'

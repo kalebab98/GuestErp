@@ -214,3 +214,208 @@ html[dir="rtl"] .text-left { text-align: right; }
 html[dir="rtl"] .text-right { text-align: left; }
 html[dir="rtl"] input:not([type="checkbox"]):not([inputmode="numeric"]), html[dir="rtl"] textarea { text-align: start; }
 html[dir="rtl"] .font-mono, html[dir="rtl"] input[inputmode="numeric"], html[dir="rtl"] a[href^="tel:"] { direction: ltr; unicode-bidi: isolate; }
+
+/* GuestCare mobile: viewport-safe, touch-friendly layout shared by Android
+   Chrome and iOS Safari. Guest routes only; staff desktop is unaffected. */
+html[data-guest-ui] {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+html[data-guest-ui] .guest-mobile-shell,
+html[data-guest-ui] .guest-access-screen {
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+html[data-guest-ui] .guest-safe-header {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+html[data-guest-ui] .guest-content,
+html[data-guest-ui] .guest-safe-header > div {
+  padding-left: max(1rem, env(safe-area-inset-left, 0px));
+  padding-right: max(1rem, env(safe-area-inset-right, 0px));
+}
+html[data-guest-ui] .guest-modal-scroll,
+html[data-guest-ui] .guest-chat-list {
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+html[data-guest-ui] .guest-modal-panel {
+  max-height: 90vh;
+  max-height: 90dvh;
+}
+html[data-guest-ui] .guest-modal-scroll {
+  scroll-padding-block: 1rem 4rem;
+}
+html[data-guest-ui] .guest-language-picker:focus-within {
+  outline: 2px solid #159879;
+  outline-offset: 3px;
+}
+html[data-guest-ui] .guest-language-picker select {
+  min-width: 0;
+  max-width: none;
+  -webkit-appearance: none;
+  appearance: none;
+}
+html[data-guest-ui] .guest-toast {
+  top: calc(4.75rem + env(safe-area-inset-top, 0px));
+}
+html[data-guest-ui] .guest-toast > div {
+  max-width: 100%;
+}
+html[data-guest-ui] :where(button, a, select) {
+  -webkit-tap-highlight-color: transparent;
+}
+html[data-guest-ui] :where(button, a, input, textarea, select, summary):focus-visible {
+  outline: 2px solid #159879;
+  outline-offset: 3px;
+}
+
+@media (max-width: 1023px) {
+  html[data-guest-ui="portal"] .guest-mobile-shell {
+    padding-bottom: calc(7.25rem + env(safe-area-inset-bottom, 0px));
+  }
+  html[data-guest-ui="portal"] .guest-mobile-dock {
+    bottom: calc(0.625rem + env(safe-area-inset-bottom, 0px));
+    left: max(0.75rem, env(safe-area-inset-left, 0px));
+    right: max(0.75rem, env(safe-area-inset-right, 0px));
+  }
+  html[data-guest-keyboard] .guest-mobile-dock {
+    display: none;
+  }
+  html[data-guest-keyboard] .guest-mobile-shell {
+    padding-bottom: 1rem;
+  }
+  html[data-guest-ui] .guest-touch-target,
+  html[data-guest-ui] .guest-safe-header button,
+  html[data-guest-ui] .guest-language-picker,
+  html[data-guest-ui] .guest-content button[type="submit"],
+  html[data-guest-ui] .guest-chat-composer button[type="submit"],
+  html[data-guest-ui] .guest-request-actions button {
+    min-height: 44px;
+  }
+  html[data-guest-ui] .guest-safe-header button[aria-label],
+  html[data-guest-ui] .guest-wifi button[aria-label],
+  html[data-guest-ui] .guest-modal-panel > div:first-child > button,
+  html[data-guest-ui] .guest-contact-sheet button[aria-label] {
+    min-width: 44px;
+  }
+  /* Mobile Safari zooms focused controls with small text. Keep the user's
+     ability to pinch-zoom, and use readable fields rather than disabling it. */
+  html[data-guest-ui] :is(input:not([type="checkbox"]):not([type="radio"]):not([type="file"]), textarea, select) {
+    font-size: 16px;
+  }
+  html[data-guest-ui] .guest-language-picker {
+    max-width: 124px;
+    padding-inline: 8px;
+  }
+  html[data-guest-ui] .guest-language-picker select {
+    width: 100%;
+    min-height: 44px;
+  }
+  html[data-guest-ui] .guest-service-tile {
+    overflow-wrap: anywhere;
+  }
+  html[data-guest-ui] .guest-search input {
+    min-height: 48px;
+    padding-inline-start: 2.5rem;
+    padding-inline-end: 3rem;
+  }
+  html[data-guest-ui] .guest-search > svg {
+    left: auto;
+    inset-inline-start: 0.875rem;
+  }
+  html[data-guest-ui] .guest-search-clear {
+    right: auto;
+    inset-inline-end: 2px;
+    width: 44px;
+    height: 44px;
+  }
+  html[data-guest-ui] .guest-modal-overlay {
+    top: var(--guest-visible-top, 0px);
+    bottom: auto;
+    height: 100vh;
+    height: var(--guest-visible-height, 100dvh);
+    padding-left: env(safe-area-inset-left, 0px);
+    padding-right: env(safe-area-inset-right, 0px);
+  }
+  html[data-guest-ui] .guest-modal-backdrop { position: absolute; }
+  html[data-guest-ui] .guest-modal-panel {
+    max-height: calc(100% - max(0.75rem, env(safe-area-inset-top, 0px)));
+    padding-bottom: max(1rem, env(safe-area-inset-bottom, 0px));
+  }
+  html[data-guest-ui] .guest-modal-panel > div:first-child { flex-shrink: 0; }
+  html[data-guest-ui] .guest-sheet-padding {
+    padding-left: max(1.25rem, env(safe-area-inset-left, 0px));
+    padding-right: max(1.25rem, env(safe-area-inset-right, 0px));
+    padding-bottom: calc(1.25rem + env(safe-area-inset-bottom, 0px));
+  }
+  html[data-guest-ui] .guest-request-actions {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    gap: 0.75rem;
+  }
+  html[data-guest-ui] .guest-request-actions button {
+    width: 100%;
+    white-space: normal;
+    line-height: 1.25;
+    height: auto;
+    padding-block: 0.75rem;
+  }
+  html[data-guest-ui] .guest-chat-list {
+    height: clamp(10rem, calc(var(--guest-visible-height, 100vh) - 23rem), 36rem);
+    min-height: 0;
+  }
+  html[data-guest-ui] .guest-chat-empty { padding-block: 1.75rem; }
+  html[data-guest-ui] .guest-chat-composer { padding: 0.75rem; }
+  html[data-guest-ui] .guest-chat-composer button[type="submit"] {
+    min-width: 44px;
+    padding-inline: 0.875rem;
+  }
+  html[data-guest-keyboard] .guest-chat-screen {
+    position: fixed;
+    top: var(--guest-visible-top, 0px);
+    inset-inline: 0;
+    z-index: 35;
+    height: var(--guest-visible-height, 100dvh);
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  html[data-guest-keyboard] .guest-chat-screen .guest-chat-heading { display: none; }
+  html[data-guest-keyboard] .guest-chat-list {
+    height: clamp(5rem, calc(var(--guest-visible-height, 100vh) - 13rem), 24rem);
+  }
+  html[data-guest-keyboard] .guest-chat-content { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+}
+
+@media (max-width: 639px) {
+  html[data-guest-ui] .guest-hero { padding: 1rem; }
+  html[data-guest-ui] .guest-wifi > div:first-child > div:first-child { flex: 1 1 100px; }
+  html[data-guest-ui] .guest-wifi > div:first-child > div:last-child { max-width: 100%; }
+  html[data-guest-ui] .guest-wifi { padding: 0.75rem; }
+  html[data-guest-ui] .guest-wifi > div:first-child { gap: 0.5rem; }
+  html[data-guest-ui] .guest-mobile-shell :where(h1,h2,h3,p) { overflow-wrap: break-word; }
+  html[data-guest-ui] .guest-requests-header { flex-wrap: wrap; padding-block: 0.5rem; height: auto; }
+  html[data-guest-ui] .guest-requests-header > div:last-child { flex-wrap: wrap; }
+  html[data-guest-ui] .guest-contact-sheet { max-height: 85vh; max-height: 85dvh; }
+  html[data-guest-ui] .guest-modal-panel { border-radius: 1.5rem 1.5rem 0 0; padding-top: 1rem; }
+  html[data-guest-ui] .guest-modal-panel h2 { font-size: 1.1rem; line-height: 1.35; }
+}
+@media (min-width: 1024px) {
+  html[data-guest-ui] .guest-content,
+  html[data-guest-ui] .guest-safe-header > div { padding-left: 2.5rem; padding-right: 2.5rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-guest-ui] *, html[data-guest-ui] *::before, html[data-guest-ui] *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media (max-width: 360px) {
+  html[data-guest-ui] .guest-language-picker { max-width: 108px; gap: 4px; }
+  html[data-guest-ui] .guest-safe-header > div { padding-left: max(0.75rem, env(safe-area-inset-left, 0px)); padding-right: max(0.75rem, env(safe-area-inset-right, 0px)); }
+  html[data-guest-ui] .guest-wifi > div:first-child { align-items: flex-start; }
+  html[data-guest-ui] .guest-wifi > div:first-child > div:last-child { flex-wrap: wrap; }
+}

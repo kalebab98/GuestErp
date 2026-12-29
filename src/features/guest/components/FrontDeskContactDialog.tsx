@@ -59,15 +59,15 @@ export function FrontDeskContactDialog({ isOpen, onClose, apartmentUnit }: Front
       aria-describedby={descriptionId}
       onCancel={event => { event.preventDefault(); onClose(); }}
       onClick={event => { if (event.target === event.currentTarget) onClose(); }}
-      className="fixed inset-auto bottom-0 left-0 right-0 m-0 max-h-[85dvh] w-full max-w-none overflow-y-auto rounded-t-[1.75rem] bg-white p-0 text-slate-900 shadow-2xl backdrop:bg-slate-900/55 backdrop:backdrop-blur-sm sm:inset-0 sm:m-auto sm:max-w-md sm:rounded-2xl"
+      className="guest-contact-sheet fixed inset-auto bottom-0 left-0 right-0 m-0 max-h-[85dvh] w-full max-w-none overflow-y-auto rounded-t-[1.75rem] bg-white p-0 text-slate-900 shadow-2xl backdrop:bg-slate-900/55 backdrop:backdrop-blur-sm sm:inset-0 sm:m-auto sm:max-w-md sm:rounded-2xl"
     >
-      <div className="p-5 pb-[max(1.5rem,env(safe-area-inset-bottom))] sm:p-6">
+      <div className="guest-sheet-padding p-5 pb-[max(1.5rem,env(safe-area-inset-bottom))] sm:p-6">
         <div className="mb-5 flex items-start justify-between gap-4">
           <div>
             <h2 id={titleId} className="text-lg font-bold tracking-tight">{t("Contact Front Desk")}</h2>
             <p id={descriptionId} className="mt-1 text-sm text-slate-500">{t("Choose how you would like to get in touch.")}</p>
           </div>
-          <button type="button" autoFocus aria-label={t("Close contact options")} onClick={onClose} className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-slate-100 text-slate-600 hover:bg-slate-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#0F4C40]">
+          <button type="button" autoFocus aria-label={t("Close contact options")} onClick={onClose} className="guest-touch-target flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-slate-100 text-slate-600 hover:bg-slate-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#0F4C40]">
             <X className="h-4 w-4" />
           </button>
         </div>

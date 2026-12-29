@@ -506,6 +506,19 @@
     "hi": "अतिथि सेवाएँ",
     "ja": "ゲストサービス"
   },
+  "Search services": {
+    "am": "አገልግሎቶችን ፈልግ",
+    "ar": "ابحث عن الخدمات",
+    "zh-CN": "搜索服务",
+    "fr": "Rechercher un service",
+    "es": "Buscar servicios",
+    "de": "Dienste suchen",
+    "ru": "Поиск услуг",
+    "pt": "Buscar serviços",
+    "tr": "Hizmet ara",
+    "hi": "सेवाएँ खोजें",
+    "ja": "サービスを検索"
+  },
   "Search guest services and information": {
     "am": "አገልግሎትና መረጃ ይፈልጉ",
     "ar": "ابحث عن الخدمات والمعلومات",

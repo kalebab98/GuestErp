@@ -63,8 +63,8 @@ export const PhotoUploader:React.FC<PhotoUploaderProps>=({files,onFilesChange,ma
     <input ref={input} type="file" accept="image/*" multiple aria-label={t("Attach request photos")} onChange={select} className="sr-only" disabled={disabled||processing}/>
     <input ref={camera} type="file" accept="image/*" capture="environment" aria-label={t("Take request photo")} onChange={select} className="sr-only" disabled={disabled||processing}/>
     {files.length<maxFiles&&<div className="grid grid-cols-2 gap-2">
-      <button type="button" disabled={disabled||processing} onClick={()=>input.current?.click()} className="flex items-center justify-center gap-2 rounded-xl border border-dashed border-slate-300 p-3 text-xs font-semibold text-[#0F4C40] hover:bg-[#ECF5F2] disabled:opacity-50"><ImagePlus className="h-4 w-4"/> {t("Choose photos")}</button>
-      <button type="button" disabled={disabled||processing} onClick={()=>camera.current?.click()} className="flex items-center justify-center gap-2 rounded-xl border border-dashed border-slate-300 p-3 text-xs font-semibold text-[#0F4C40] hover:bg-[#ECF5F2] disabled:opacity-50"><Camera className="h-4 w-4"/> {t("Take photo")}</button>
+      <button type="button" disabled={disabled||processing} onClick={()=>input.current?.click()} className="guest-touch-target flex flex-wrap items-center justify-center gap-2 rounded-xl border border-dashed border-slate-300 p-3 text-xs font-semibold text-[#0F4C40] hover:bg-[#ECF5F2] disabled:opacity-50"><ImagePlus className="h-4 w-4"/> {t("Choose photos")}</button>
+      <button type="button" disabled={disabled||processing} onClick={()=>camera.current?.click()} className="guest-touch-target flex flex-wrap items-center justify-center gap-2 rounded-xl border border-dashed border-slate-300 p-3 text-xs font-semibold text-[#0F4C40] hover:bg-[#ECF5F2] disabled:opacity-50"><Camera className="h-4 w-4"/> {t("Take photo")}</button>
     </div>}
     {processing&&<p role="status" className="text-xs text-[#0F4C40]">{t("Preparing photos…")}</p>}
     {error&&<p role="alert" className="text-xs text-rose-700">{error}</p>}

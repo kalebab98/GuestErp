@@ -7,6 +7,8 @@ const chromiumOptions = executablePath ? { launchOptions: { executablePath } } :
 
 export default defineConfig({
   testDir: './tests',
+  // The dedicated mobile matrix runs on a separate protected demo server.
+  testIgnore: '**/mobile-guest.spec.ts',
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 2 : 0,

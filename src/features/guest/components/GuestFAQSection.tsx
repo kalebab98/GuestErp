@@ -18,10 +18,10 @@ export const GuestFAQSection: React.FC<GuestFAQSectionProps> = ({ faqs, compactD
     <section className="space-y-3.5 text-left">
       <div className="flex items-end justify-between px-0.5">
         <div>
-          <h2 className="text-[16px] sm:text-[18px] font-semibold text-slate-900 tracking-[-0.025em]">
+          <h2 className="text-lg font-semibold text-slate-900 tracking-[-0.025em]">
             {t("Frequently Asked Questions")}
           </h2>
-          <p className="text-[11.5px] sm:text-xs text-slate-500 mt-0.5">
+          <p className="text-[13px] text-slate-500 mt-0.5">
             {t("Quick answers about your apartment and stay")}
           </p>
         </div>
@@ -49,7 +49,7 @@ export const GuestFAQSection: React.FC<GuestFAQSectionProps> = ({ faqs, compactD
                 className="flex w-full items-center justify-between gap-3 px-4 py-3.5 text-left"
               >
                 <div className="flex items-center gap-2.5 min-w-0">
-                  <span className="text-[12.5px] sm:text-[13.5px] font-semibold tracking-[-0.01em] text-slate-900 leading-snug">
+                  <span className="text-sm font-semibold tracking-[-0.01em] text-slate-900 leading-snug">
                     {t(faq.question)}
                   </span>
                 </div>
@@ -69,7 +69,7 @@ export const GuestFAQSection: React.FC<GuestFAQSectionProps> = ({ faqs, compactD
                 }`}
               >
                 <div className="overflow-hidden">
-                  <div className="px-4 pb-4 pt-2.5 text-xs sm:text-[13px] text-slate-600 leading-relaxed border-t border-slate-100 bg-[#FAFBFD]">
+                  <div className="px-4 pb-4 pt-2.5 text-sm text-slate-600 leading-relaxed border-t border-slate-100 bg-[#FAFBFD]">
                     {t(faq.answer)}
                   </div>
                 </div>

@@ -9,7 +9,7 @@ export function GuestAccessNotice({error,onRetry,onHome}:{
   onHome:()=>void;
 }) {
   const {t}=useGuestLanguage();
-  return <main className="porcelain-canvas min-h-[100dvh] flex items-center justify-center p-5">
+  return <main className="guest-access-screen porcelain-canvas min-h-[100dvh] flex items-center justify-center p-5">
     <section className="bg-white w-full max-w-md rounded-3xl border border-slate-200 shadow-lg p-6 sm:p-8 space-y-5">
       <div className="flex items-center justify-between gap-3">
         <span className="rounded-xl p-3 bg-[#ECF5F2] text-[#0F4C40]"><QrCode aria-hidden className="h-6 w-6"/></span>

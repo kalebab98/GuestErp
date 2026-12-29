@@ -277,10 +277,11 @@ export const SimpleServiceModal: React.FC<SimpleServiceModalProps> = ({
 
         {/* 3. General Issue / Request Box (BEFORE Additional Note) */}
         <div className="space-y-1.5">
-          <label className="text-xs font-semibold text-slate-700">
+          <label htmlFor="guest-service-issue" className="text-sm font-semibold text-slate-700">
             {t("General issue / What do you need?")}
           </label>
           <input
+            id="guest-service-issue"
             type="text"
             value={isPresetText?t(generalIssue):generalIssue}
             onChange={e => {setIsPresetText(false);setGeneralIssue(e.target.value);}}
@@ -297,10 +298,11 @@ export const SimpleServiceModal: React.FC<SimpleServiceModalProps> = ({
 
         {/* 4. Additional Note (Optional) */}
         <div className="space-y-1.5">
-          <label className="text-xs font-medium text-slate-500">
+          <label htmlFor="guest-service-note" className="text-sm font-medium text-slate-600">
             {t("Additional note (optional)")}
           </label>
           <textarea
+            id="guest-service-note"
             rows={2}
             value={note}
             onChange={e => setNote(e.target.value)}
@@ -360,7 +362,7 @@ export const SimpleServiceModal: React.FC<SimpleServiceModalProps> = ({
 
         {/* Urgent Toggle (Maintenance only) */}
         {category.code === 'maintenance' && (
-          <label className="flex items-center gap-2.5 cursor-pointer text-xs text-slate-600">
+          <label className="guest-touch-target flex items-center gap-2.5 cursor-pointer text-sm text-slate-600">
             <input
               type="checkbox"
               checked={isUrgent}
@@ -379,7 +381,7 @@ export const SimpleServiceModal: React.FC<SimpleServiceModalProps> = ({
         )}
 
         {/* Submit Footer */}
-        <div className="flex items-center justify-end gap-2 pt-3 border-t border-slate-100">
+        <div className="guest-request-actions flex items-center justify-end gap-2 pt-3 border-t border-slate-100">
           <Button type="button" variant="ghost" onClick={onClose} disabled={loading||photoProcessing} className="rounded-full text-xs">
             {t("Cancel")}
           </Button>

@@ -1,7 +1,8 @@
 import React, { createContext, useContext, useEffect, useState, useCallback } from 'react';
 import { useLocation } from 'react-router-dom';
-import { Globe2 } from 'lucide-react';
+import { Globe2, ChevronDown } from 'lucide-react';
 import copy from './guest-copy.json';
+import { useGuestViewport } from '../hooks/useGuestViewport';
 import {portalConfigService} from '@/features/config/portalConfigService';
 
 import {GUEST_LANGUAGES,GuestLanguage,isGuestLanguage,languageDirection} from './languages';
@@ -29,6 +30,13 @@ export function GuestLanguageProvider({children}: {children: React.ReactNode}) {
   useEffect(()=>{const sync=()=>setTranslations(portalConfigService.getBranding().guestTranslations);sync();return portalConfigService.subscribe(sync);},[]);
   const {pathname} = useLocation();
   const isStaff = pathname === '/staff' || pathname.startsWith('/staff/');
+  const isPortal = pathname === '/portal' || pathname.startsWith('/portal/');
+  useGuestViewport(isPortal);
+  useEffect(() => {
+    if (isStaff) return;
+    document.documentElement.dataset.guestUi = isPortal ? 'portal' : 'entry';
+    return () => { delete document.documentElement.dataset.guestUi; };
+  }, [isStaff, isPortal]);
   const active = isStaff ? 'en' : language;
   useEffect(() => {
     try { localStorage.setItem(GUEST_LANGUAGE_KEY, language); } catch {}
@@ -44,10 +52,15 @@ export function GuestLanguageProvider({children}: {children: React.ReactNode}) {
 export const useGuestLanguage = () => useContext(context);
 export function LanguagePicker({dark = false}: {dark?: boolean}) {
   const {language, setLanguage, t} = useGuestLanguage();
-  return <label className={`inline-flex shrink-0 items-center gap-1.5 rounded-full border px-2.5 min-h-9 text-xs font-semibold ${dark ? 'border-white/30 bg-white/10 text-white' : 'border-slate-200 bg-white text-[#0F4C40]'}`}>
+  const selected = GUEST_LANGUAGES.find(item => item.code === language);
+  return <label className={`guest-language-picker relative inline-flex shrink-0 items-center gap-1.5 rounded-full border px-3 min-h-9 text-xs font-semibold ${dark ? 'border-white/30 bg-white/10 text-white' : 'border-slate-200 bg-white text-[#0F4C40]'}`}>
     <Globe2 aria-hidden="true" className="h-4 w-4 shrink-0"/>
-    <select aria-label={t('Language')} value={language} onChange={e => {if(isGuestLanguage(e.target.value)) setLanguage(e.target.value);}} className={`bg-transparent max-w-[108px] py-1 outline-none focus-visible:ring-2 ring-teal-500 rounded ${dark ? 'text-white' : ''}`}>
-      {GUEST_LANGUAGES.map(l => <option lang={l.code} key={l.code} value={l.code} className="bg-white text-slate-900">{l.label}</option>)}
+    <span aria-hidden="true" lang={language} className="min-w-0 truncate">{selected?.label || 'English'}</span>
+    <ChevronDown aria-hidden="true" className="h-3.5 w-3.5 shrink-0"/>
+    {/* Full pill is tappable. Keep the real native select keyboard and
+        screen-reader accessible instead of building a custom dropdown. */}
+    <select aria-label={t('Language')} value={language} onChange={e => {if(isGuestLanguage(e.target.value)) setLanguage(e.target.value);}} className="absolute inset-0 h-full w-full max-w-none cursor-pointer opacity-0">
+      {GUEST_LANGUAGES.map(l => <option lang={l.code} key={l.code} value={l.code}>{l.label}</option>)}
     </select>
   </label>;
 }

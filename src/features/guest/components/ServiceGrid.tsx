@@ -82,12 +82,12 @@ export const ServiceGrid: React.FC<ServiceGridProps> = ({
 
   return (
     <section className="space-y-3.5 text-left">
-      <div className="flex items-end justify-between px-0.5">
+      <div className="flex items-end justify-between gap-3 px-0.5">
         <div>
-          <h2 className="text-[16px] sm:text-[18px] lg:text-[23px] font-semibold text-slate-900 tracking-[-0.025em]">
+          <h2 className="text-lg lg:text-[23px] font-semibold text-slate-900 tracking-[-0.025em]">
             {t("How can we help?")}
           </h2>
-          <p className="text-[11.5px] sm:text-xs lg:text-sm text-slate-500 mt-0.5">
+          <p className="text-[13px] lg:text-sm text-slate-500 mt-0.5">
             {t("Select a category for direct dispatch to your apartment")}
           </p>
         </div>
@@ -116,9 +116,9 @@ export const ServiceGrid: React.FC<ServiceGridProps> = ({
               key={cat.id}
               type="button"
               onClick={() => onSelectCategory(cat)}
-              className="porcelain-card group relative flex h-full flex-col justify-between gap-3 rounded-2xl border border-slate-200/75 hover:border-[#0F4C40]/30 p-3.5 sm:p-4 lg:p-5 lg:min-h-[146px] text-left hover:-translate-y-0.5 active:scale-[0.98]"
+              className="guest-service-tile porcelain-card group relative min-w-0 flex h-full flex-col justify-between gap-2.5 lg:gap-3 rounded-2xl border border-slate-200/75 hover:border-[#0F4C40]/30 p-3 sm:p-4 lg:p-5 lg:min-h-[146px] text-left hover:-translate-y-0.5 active:scale-[0.98]"
             >
-              <CategoryPicture src={cat.imageUrl} className="w-full h-24 sm:h-28 lg:h-32 object-cover rounded-xl bg-slate-100" />
+              <CategoryPicture src={cat.imageUrl} className="w-full aspect-[16/10] sm:aspect-auto sm:h-28 lg:h-32 object-cover rounded-xl bg-slate-100" />
               {/* Top Row: Tinted Icon Well + Subtle ETA Pill */}
               <div className="flex items-start justify-between gap-2 w-full">
                 <div
@@ -137,12 +137,12 @@ export const ServiceGrid: React.FC<ServiceGridProps> = ({
               {/* Bottom Row: Title + Helpful 1-Line Hint + Hover Arrow */}
               <div className="space-y-1 min-w-0 w-full">
                 <div className="flex items-center justify-between gap-1">
-                  <span className="text-[13.5px] sm:text-[14.5px] lg:text-base font-semibold tracking-[-0.015em] text-slate-900 group-hover:text-[#0F4C40] transition-colors break-words">
+                  <span className="text-[15px] lg:text-base font-semibold tracking-[-0.015em] text-slate-900 group-hover:text-[#0F4C40] transition-colors break-words">
                     {t(displayLabel)}
                   </span>
                   <ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-slate-300 group-hover:text-[#0F4C40] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all duration-200" />
                 </div>
-                <p className="text-[11px] sm:text-[11.5px] lg:text-[13px] text-slate-500 leading-snug line-clamp-2">
+                <p className="text-xs lg:text-[13px] text-slate-500 leading-snug line-clamp-2">
                   {t(shortDesc)}
                 </p>
               </div>

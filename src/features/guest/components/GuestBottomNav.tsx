@@ -3,7 +3,7 @@ import React from 'react';
 import { Home, ClipboardList, PhoneCall, MessageCircle } from 'lucide-react';
 
 interface GuestBottomNavProps {
-  activeTab: 'home' | 'requests';
+  activeTab: 'home' | 'requests' | 'messages';
   activeRequestCount?: number;
   onNavigateHome: () => void;
   onNavigateRequests: () => void;
@@ -20,60 +20,38 @@ export const GuestBottomNav: React.FC<GuestBottomNavProps> = ({
   onOpenContact,
 }) => {
   const {t} = useGuestLanguage();
+  const items = [
+    {id:'home', label:'Home', Icon:Home, action:onNavigateHome},
+    {id:'requests', label:'Requests', Icon:ClipboardList, action:onNavigateRequests},
+    {id:'messages', label:'Messages', Icon:MessageCircle, action:onNavigateMessages},
+    {id:'contact', label:'Front Desk', Icon:PhoneCall, action:onOpenContact},
+  ] as const;
   return (
-    <div className="lg:hidden fixed bottom-[max(0.75rem,env(safe-area-inset-bottom))] left-3 right-3 z-40 pointer-events-none">
+    <div className="guest-mobile-dock lg:hidden fixed z-40 pointer-events-none">
       <nav
-        aria-label={t("Guest Navigation")}
-        className="pointer-events-auto mx-auto max-w-md rounded-2xl bg-white/95 backdrop-blur-2xl ring-1 ring-slate-900/[0.08] shadow-[0_12px_32px_-8px_rgba(15,23,42,0.18),0_2px_6px_rgba(15,23,42,0.06)] p-1.5"
+        aria-label={t('Guest Navigation')}
+        className="pointer-events-auto mx-auto max-w-md rounded-[1.4rem] border border-slate-200/90 bg-white shadow-[0_8px_28px_-6px_rgba(15,23,42,0.20)] p-1.5"
       >
         <div className="grid grid-cols-4 gap-1">
-          {/* Home */}
-          <button
-            type="button"
-            onClick={onNavigateHome}
-            className={`flex flex-col items-center justify-center gap-0.5 rounded-xl py-1.5 px-1 text-[10.5px] font-semibold tracking-[-0.01em] transition-all duration-200 active:scale-95 ${
-              activeTab === 'home'
-                ? 'bg-[#0F4C40] text-white shadow-[0_2px_10px_-2px_rgba(15,76,64,0.45)]'
-                : 'text-slate-500 hover:text-slate-900 hover:bg-slate-100/70'
-            }`}
-          >
-            <Home className="h-[17px] w-[17px] stroke-[1.75]" />
-            <span>{t("Home")}</span>
-          </button>
-
-          {/* Requests */}
-          <button
-            type="button"
-            onClick={onNavigateRequests}
-            className={`relative flex flex-col items-center justify-center gap-0.5 rounded-xl py-1.5 px-1 text-[10.5px] font-semibold tracking-[-0.01em] transition-all duration-200 active:scale-95 ${
-              activeTab === 'requests'
-                ? 'bg-[#0F4C40] text-white shadow-[0_2px_10px_-2px_rgba(15,76,64,0.45)]'
-                : 'text-slate-500 hover:text-slate-900 hover:bg-slate-100/70'
-            }`}
-          >
-            <ClipboardList className="h-[17px] w-[17px] stroke-[1.75]" />
-            <span>{t("Requests")}</span>
-            {activeRequestCount > 0 && activeTab !== 'requests' && (
-              <span className="absolute top-1 right-2.5 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-rose-500 px-1 text-[9px] font-bold text-white ring-2 ring-white tabular-nums">
-                {activeRequestCount}
-              </span>
-            )}
-          </button>
-
-          <button type="button" onClick={onNavigateMessages} className="flex flex-col items-center justify-center gap-0.5 rounded-xl py-1.5 px-1 text-[10px] font-semibold text-slate-500 hover:text-[#0F4C40] hover:bg-slate-100/70">
-            <MessageCircle className="h-[17px] w-[17px] stroke-[1.75]"/><span>{t("Messages")}</span>
-          </button>
-
-          {/* Front Desk */}
-          <button
-            type="button"
-            onClick={onOpenContact}
-            aria-haspopup="dialog"
-            className="flex flex-col items-center justify-center gap-0.5 rounded-xl py-1.5 px-1 text-[10.5px] font-semibold tracking-[-0.01em] text-slate-500 hover:text-[#0F4C40] hover:bg-slate-100/70 transition-all duration-200 active:scale-95"
-          >
-            <PhoneCall className="h-[17px] w-[17px] stroke-[1.75]" />
-            <span>{t("Front Desk")}</span>
-          </button>
+          {items.map(({id,label,Icon,action}) => {
+            const active = activeTab === id;
+            return <button
+              key={id}
+              type="button"
+              onClick={action}
+              aria-current={active ? 'page' : undefined}
+              aria-haspopup={id === 'contact' ? 'dialog' : undefined}
+              className={`relative flex min-w-0 min-h-[56px] flex-col items-center justify-center gap-1 rounded-xl px-1 py-2 text-[11px] leading-tight font-semibold transition-colors active:scale-95 ${active ? 'bg-[#0F4C40] text-white' : 'text-slate-600 hover:bg-slate-100 hover:text-[#0F4C40]'}`}
+            >
+              <Icon aria-hidden="true" className="h-5 w-5 shrink-0 stroke-[1.8]"/>
+              <span className="max-w-full text-center break-words">{t(label)}</span>
+              {id === 'requests' && activeRequestCount > 0 && !active && (
+                <span className="absolute top-1 end-1 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-rose-600 px-1 text-[9px] font-bold text-white ring-2 ring-white tabular-nums">
+                  {activeRequestCount > 99 ? '99+' : activeRequestCount}
+                </span>
+              )}
+            </button>;
+          })}
         </div>
       </nav>
     </div>
