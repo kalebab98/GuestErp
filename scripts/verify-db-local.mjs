@@ -20,12 +20,32 @@ CREATE TABLE storage.buckets(id text primary key, name text, public boolean, fil
 CREATE TABLE storage.objects(id uuid default gen_random_uuid(), bucket_id text, name text);
 ALTER TABLE storage.objects ENABLE ROW LEVEL SECURITY;
 CREATE PUBLICATION supabase_realtime;
+-- In-memory doubles for hosted Vault, pg_cron and pgsql-http. No network calls.
+CREATE SCHEMA vault;
+CREATE TABLE vault.decrypted_secrets(name text, decrypted_secret text, created_at timestamptz DEFAULT now());
+CREATE SCHEMA cron;
+CREATE TABLE cron.job(jobname text PRIMARY KEY,schedule text,command text,jobid bigint DEFAULT 1);
+CREATE TABLE cron.job_run_details(jobid bigint,end_time timestamptz);
+CREATE FUNCTION cron.schedule(name text,pattern text,command text) RETURNS bigint LANGUAGE plpgsql AS $$
+BEGIN INSERT INTO cron.job(jobname,schedule,command) VALUES(name,pattern,command) ON CONFLICT(jobname) DO UPDATE SET schedule=excluded.schedule,command=excluded.command; RETURN 1; END $$;
+CREATE SCHEMA extensions;
+CREATE TABLE extensions.fake_telegram_calls(payload jsonb);
+CREATE FUNCTION extensions.http_post(uri varchar,body varchar,content_type varchar)
+RETURNS TABLE(status integer,content varchar) LANGUAGE plpgsql AS $$
+BEGIN
+  IF uri NOT LIKE 'https://api.telegram.org/bot%/sendMessage' THEN RAISE EXCEPTION 'Unexpected destination'; END IF;
+  INSERT INTO extensions.fake_telegram_calls VALUES(body::jsonb);
+  status:=coalesce(nullif(current_setting('qa.telegram_http_mode',true),''),'200')::integer;
+  content:=CASE WHEN status=200 THEN '{"ok":true,"result":{"message_id":42}}'
+    WHEN status=429 THEN '{"ok":false,"parameters":{"retry_after":45}}' ELSE '{"ok":false}' END;
+  RETURN NEXT;
+END $$;
 `);
 for (const filename of readdirSync(root+'/migrations').sort()) {
   let sql=readFileSync(root+'/migrations/'+filename,'utf8');
   // PGlite doesn't bundle these optional extensions; the project uses core
   // gen_random_uuid/sha256. Auth/storage and Realtime are simulated above.
-  sql=sql.replace(/CREATE EXTENSION IF NOT EXISTS "[^"]+";/g,'');
+  sql=sql.replace(/CREATE EXTENSION IF NOT EXISTS "[^"]+"(?: WITH SCHEMA [a-z_]+)?;/g,'');
   try { await db.exec(sql); } catch(e) { console.error('FAIL', filename,e.message,e.detail,e.where,e.code); process.exit(1); }
   console.log('PASS',filename);
 }
@@ -75,4 +95,7 @@ await db.exec(languagesSql);
 const again=(await db.query("SELECT value FROM guestcare.settings WHERE key='portal_branding'")).rows[0].value;
 if(JSON.stringify(again)!==JSON.stringify(after))throw new Error('Language expansion not idempotent');
 console.log('PASS language seed adds eight locales to fourteen sections, preserves custom translations, changed fees and service mappings');
+try { await db.exec(readFileSync(root+'/tests/telegram_staff_notifications.sql','utf8')); }
+catch(e) { console.error('FAIL Telegram notification test',e.message,e.detail,e.where,e.code); process.exit(1); }
+console.log('PASS Telegram: guest-only events, disabled mode, committed queue, formatting, mock delivery/retry, group switching, and API privilege isolation');
 await db.close();
