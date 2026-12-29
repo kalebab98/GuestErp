@@ -25,7 +25,7 @@ export function Conversation({messages,ownType,canSend,onSend,loading,error}:{me
         const own=m.author_type===ownType;
         return <div key={m.id} className={`flex ${own?'justify-end':'justify-start'}`}><div className={`max-w-[88%] sm:max-w-[78%] min-w-0 rounded-2xl px-4 py-3 text-sm ${own?'bg-[#0F4C40] text-white rounded-br-sm':'bg-white border border-slate-200 text-slate-900 rounded-bl-sm'}`}>
           <div className={`flex flex-wrap gap-x-3 gap-y-1 items-center justify-between text-xs mb-1 ${own?'text-teal-100':'text-slate-500'}`}><span className="font-semibold">{own?t("You"):m.author_name}</span><span>{formatDate(m.created_at)}</span></div>
-          <p className="whitespace-pre-wrap break-words">{m.content}</p>
+          <p className="whitespace-pre-wrap break-words [overflow-wrap:anywhere]">{m.content}</p>
         </div></div>
       })}
     </div>

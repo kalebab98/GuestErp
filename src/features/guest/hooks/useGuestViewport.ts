@@ -46,18 +46,18 @@ export function useGuestViewport(isPortal: boolean) {
       cancelAnimationFrame(frame);
       frame = requestAnimationFrame(update);
     };
-    viewport.addEventListener('resize', schedule);
+    viewport.addEventListener('resize', update);
     viewport.addEventListener('scroll', schedule);
-    window.addEventListener('resize', schedule);
-    document.addEventListener('focusin', schedule);
+    window.addEventListener('resize', update);
+    document.addEventListener('focusin', update);
     document.addEventListener('focusout', schedule);
     update();
     return () => {
       cancelAnimationFrame(frame);
-      viewport.removeEventListener('resize', schedule);
+      viewport.removeEventListener('resize', update);
       viewport.removeEventListener('scroll', schedule);
-      window.removeEventListener('resize', schedule);
-      document.removeEventListener('focusin', schedule);
+      window.removeEventListener('resize', update);
+      document.removeEventListener('focusin', update);
       document.removeEventListener('focusout', schedule);
       root.removeAttribute('data-guest-keyboard');
       root.style.removeProperty('--guest-visible-height');

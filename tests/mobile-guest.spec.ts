@@ -108,3 +108,37 @@ test('service sheet, photo attachment, chat, and keyboard-sized viewport',async(
   await page.reload();
   await expect(page.getByText('Mobile QA chat',{exact:true})).toBeVisible();
 });
+
+test('guest messages keep composer above navigation and accessible at keyboard height', async ({page}, testInfo) => {
+  await page.goto('/portal?unit=1A');
+  await page.getByRole('navigation', {name:'Guest Navigation'}).getByRole('button', {name:'Messages', exact:true}).click();
+  const input = page.getByRole('textbox', {name:'Write a message'});
+  const send = page.getByRole('button', {name:'Send', exact:true});
+  await expect(input).toBeEnabled();
+  const fits = () => page.evaluate(() => {
+    const field = document.querySelector('.guest-chat-composer textarea')!.getBoundingClientRect();
+    const button = document.querySelector('.guest-chat-composer button[type="submit"]')!.getBoundingClientRect();
+    const nav = document.querySelector<HTMLElement>('.guest-mobile-dock')!;
+    const visibleTop = window.visualViewport?.offsetTop ?? 0;
+    const visibleBottom = visibleTop + (window.visualViewport?.height ?? window.innerHeight);
+    const limit = Math.min(visibleBottom, nav.getClientRects().length ? nav.getBoundingClientRect().top : visibleBottom);
+    return Math.min(field.top, button.top) >= visibleTop - 1 &&
+      Math.max(field.bottom, button.bottom) <= limit + 1;
+  });
+  await expect.poll(fits, {timeout:20000}).toBe(true);
+  await assertNoOverflow(page);
+  if(process.env.GUESTCARE_MOBILE_SCREENSHOTS==='1') await page.screenshot({path:testInfo.outputPath('guest-messages-fixed.png'),animations:'disabled'});
+  const original = page.viewportSize()!;
+  await input.fill('Mobile chat layout QA — demo only');
+  await page.setViewportSize({width:original.width,height:Math.max(300,Math.round(original.height*0.5))});
+  await expect.poll(fits, {timeout:20000}).toBe(true);
+  if(process.env.GUESTCARE_MOBILE_SCREENSHOTS==='1') await page.screenshot({path:testInfo.outputPath('guest-keyboard-fixed.png'),animations:'disabled'});
+  await send.click();
+  await expect(page.getByText('Mobile chat layout QA — demo only',{exact:true})).toBeVisible();
+  await page.setViewportSize(original);
+  await input.blur();
+  await expect.poll(fits, {timeout:20000}).toBe(true);
+  await page.reload();
+  await expect(page.getByText('Mobile chat layout QA — demo only',{exact:true})).toBeVisible();
+  await assertNoOverflow(page);
+});

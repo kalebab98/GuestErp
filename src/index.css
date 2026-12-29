@@ -371,21 +371,7 @@ html[data-guest-ui] :where(button, a, input, textarea, select, summary):focus-vi
     min-width: 44px;
     padding-inline: 0.875rem;
   }
-  html[data-guest-keyboard] .guest-chat-screen {
-    position: fixed;
-    top: var(--guest-visible-top, 0px);
-    inset-inline: 0;
-    z-index: 35;
-    height: var(--guest-visible-height, 100dvh);
-    min-height: 0;
-    overflow-y: auto;
-    overscroll-behavior: contain;
-  }
-  html[data-guest-keyboard] .guest-chat-screen .guest-chat-heading { display: none; }
-  html[data-guest-keyboard] .guest-chat-list {
-    height: clamp(5rem, calc(var(--guest-visible-height, 100vh) - 13rem), 24rem);
-  }
-  html[data-guest-keyboard] .guest-chat-content { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+
 }
 
 @media (max-width: 639px) {
@@ -418,4 +404,81 @@ html[data-guest-ui] :where(button, a, input, textarea, select, summary):focus-vi
   html[data-guest-ui] .guest-safe-header > div { padding-left: max(0.75rem, env(safe-area-inset-left, 0px)); padding-right: max(0.75rem, env(safe-area-inset-right, 0px)); }
   html[data-guest-ui] .guest-wifi > div:first-child { align-items: flex-start; }
   html[data-guest-ui] .guest-wifi > div:first-child > div:last-child { flex-wrap: wrap; }
+}
+
+/* Messages needs a real column layout, not a floating dock over a form.
+   A flex root accounts for the existing connection/demo banner automatically. */
+@media (max-width: 1023px) {
+  html[data-guest-chat] #root {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    height: 100dvh;
+    height: min(100dvh, var(--guest-visible-height, 100dvh));
+  }
+  html[data-guest-chat] #root > :not(.guest-chat-screen) { flex-shrink: 0; }
+  html[data-guest-chat] .guest-chat-screen {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 0;
+    min-height: 0;
+    padding-bottom: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  html[data-guest-chat] .guest-chat-screen > header { flex: none; }
+  html[data-guest-chat] .guest-chat-content {
+    flex: 1 0 0;
+    min-height: 11.5rem;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding-block: 0.75rem;
+  }
+  html[data-guest-chat] .guest-chat-content > * { margin: 0; }
+  html[data-guest-chat] .guest-chat-heading { flex: none; }
+  html[data-guest-chat] .guest-chat-conversation {
+    flex: 1 1 0;
+    min-height: 0;
+    overflow: auto;
+  }
+  html[data-guest-chat] .guest-chat-list {
+    flex: 1 1 0;
+    height: auto;
+    min-height: 2.5rem;
+    max-height: none;
+  }
+  html[data-guest-chat] .guest-chat-composer {
+    flex: none;
+    background: white;
+    padding: 0.75rem;
+  }
+  html[data-guest-chat] .guest-chat-composer textarea { scroll-margin-block: 0.75rem; }
+  html[data-guest-chat] .guest-chat-composer p { overflow-wrap: anywhere; }
+  html[data-guest-chat] .guest-chat-screen > .guest-mobile-dock {
+    position: relative;
+    inset: auto;
+    flex: none;
+    padding: 0.25rem max(0.75rem, env(safe-area-inset-right, 0px))
+      max(0.625rem, env(safe-area-inset-bottom, 0px))
+      max(0.75rem, env(safe-area-inset-left, 0px));
+  }
+  /* iOS may pan the visual viewport instead of resizing the layout viewport. */
+  html[data-guest-chat][data-guest-keyboard] .guest-chat-screen {
+    position: fixed;
+    top: var(--guest-visible-top, 0px);
+    inset-inline: 0;
+    z-index: 35;
+    height: 100dvh;
+    height: min(100dvh, var(--guest-visible-height, 100dvh));
+  }
+  html[data-guest-chat][data-guest-keyboard] .guest-chat-heading { display: none; }
+  html[data-guest-chat][data-guest-keyboard] .guest-chat-content { padding-block: 0.5rem; }
+}
+@media (max-width: 1023px) and (max-height: 480px) {
+  html[data-guest-chat] .guest-chat-heading { display: none; }
+  html[data-guest-chat] .guest-chat-content { padding-block: 0.5rem; min-height: 10.5rem; }
+  html[data-guest-chat] .guest-chat-list { padding: 0.5rem; }
+  html[data-guest-chat] .guest-chat-empty { padding-block: 0.5rem; }
 }

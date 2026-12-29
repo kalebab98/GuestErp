@@ -2,6 +2,7 @@ import { isDemoMode, supabase } from '@/lib/supabase';
 import { PortalSession } from '@/types/guestcare';
 import { mockPMSAdapter } from '@/features/pms/mockAdapter';
 import { tokenService } from '@/lib/tokenService';
+import { hasMessages } from './staffInbox';
 
 export interface StayMessage {
   id: string;
@@ -52,7 +53,7 @@ export const stayMessagingService = {
     storeDemo([...demoRows(),m]); return m;
   },
   async staffThreads(): Promise<StayThread[]> {
-    if (!isDemoMode) return rpc<StayThread[]>('staff_stay_threads');
+    if (!isDemoMode) return (await rpc<StayThread[]>('staff_stay_threads')).filter(hasMessages);
     const rows = demoRows();
     const active = (await mockPMSAdapter.listActiveReservations()).filter(r => new Date(r.checkInDate).getTime()<=Date.now() && new Date(r.checkOutDate).getTime()>Date.now());
     const threads = new Map<string,StayThread>();
@@ -60,7 +61,7 @@ export const stayMessagingService = {
     active.forEach(r => threads.set(r.id,{...threads.get(r.id),reservation_ref:r.id,apartment_ref:r.apartment.unitNumber+' - '+r.apartment.name,guest_name:r.primaryGuest.fullName,active:true,unread_count:0}));
     for(const s of await tokenService.listDemoQrSessions())threads.set(s.reservationRef,{...threads.get(s.reservationRef),reservation_ref:s.reservationRef,apartment_ref:s.apartmentRef,guest_name:s.guestName,active:true,unread_count:0});
     rows.forEach(m => {if(m.author_type==='guest'&&!m.staff_read_at) threads.get(m.reservation_ref)!.unread_count++;});
-    return [...threads.values()].sort((a,b)=>Number(b.active)-Number(a.active)||b.unread_count-a.unread_count||(b.last_at||'').localeCompare(a.last_at||''));
+    return [...threads.values()].filter(hasMessages).sort((a,b)=>Number(b.active)-Number(a.active)||b.unread_count-a.unread_count||(b.last_at||'').localeCompare(a.last_at||''));
   },
   async staffMessages(ref: string) { return isDemoMode ? demoMessages(ref) : rpc<StayMessage[]>('staff_stay_messages',{stay_ref:ref}); },
   async markRead(ref:string, through:string) {

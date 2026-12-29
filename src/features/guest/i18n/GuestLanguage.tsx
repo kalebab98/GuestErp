@@ -31,12 +31,17 @@ export function GuestLanguageProvider({children}: {children: React.ReactNode}) {
   const {pathname} = useLocation();
   const isStaff = pathname === '/staff' || pathname.startsWith('/staff/');
   const isPortal = pathname === '/portal' || pathname.startsWith('/portal/');
+  const isGuestChat = pathname === '/portal/messages';
   useGuestViewport(isPortal);
   useEffect(() => {
     if (isStaff) return;
     document.documentElement.dataset.guestUi = isPortal ? 'portal' : 'entry';
-    return () => { delete document.documentElement.dataset.guestUi; };
-  }, [isStaff, isPortal]);
+    document.documentElement.toggleAttribute('data-guest-chat', isGuestChat);
+    return () => {
+      delete document.documentElement.dataset.guestUi;
+      document.documentElement.removeAttribute('data-guest-chat');
+    };
+  }, [isStaff, isPortal, isGuestChat]);
   const active = isStaff ? 'en' : language;
   useEffect(() => {
     try { localStorage.setItem(GUEST_LANGUAGE_KEY, language); } catch {}
